@@ -113,11 +113,34 @@ begin
       'parent_id', c.parent_id,
       'body', c.body,
       'display_name', coalesce(nullif(u.raw_user_meta_data->>'display_name',''), 'Trader'),
+      'avatar_url', coalesce(nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture','')),
       'created_at', c.created_at,
       'likes', (select count(*) from public.journal_share_comment_likes l where l.comment_id = c.id),
-      'liked', exists(select 1 from public.journal_share_comment_likes l where l.comment_id = c.id and l.user_id = auth.uid())
+      'liked', exists(select 1 from public.journal_share_comment_likes l where l.comment_id = c.id and l.user_id = auth.uid()),
+      'can_delete', (c.user_id = auth.uid() or exists(select 1 from public.journal_shares owner_check where owner_check.id = v_share_id and owner_check.owner_id = auth.uid()))
     ) order by c.created_at asc) from public.journal_share_comments c join auth.users u on u.id = c.user_id where c.share_id = v_share_id), '[]'::jsonb)
   );
+end;
+$$;
+
+create or replace function public.delete_public_share_comment(p_token text, p_comment_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare v_share_id uuid; v_comment_user uuid; v_owner_id uuid;
+begin
+  if auth.uid() is null then raise exception 'Sign in required'; end if;
+  select id, owner_id into v_share_id, v_owner_id from public.journal_shares
+    where token = trim(p_token) and revoked_at is null;
+  if v_share_id is null then raise exception 'Share not found'; end if;
+  select user_id into v_comment_user from public.journal_share_comments
+    where id = p_comment_id and share_id = v_share_id;
+  if v_comment_user is null then raise exception 'Comment not found'; end if;
+  if v_comment_user <> auth.uid() and v_owner_id <> auth.uid() then raise exception 'Only the author or share owner can delete this comment'; end if;
+  delete from public.journal_share_comments where id = p_comment_id and share_id = v_share_id;
+  return jsonb_build_object('deleted', true);
 end;
 $$;
 
@@ -179,5 +202,6 @@ $$;
 grant execute on function public.get_public_journal_share(text) to anon, authenticated;
 grant execute on function public.get_public_share_social(text) to anon, authenticated;
 grant execute on function public.create_public_share_comment(text,text,uuid) to authenticated;
+grant execute on function public.delete_public_share_comment(text,uuid) to authenticated;
 grant execute on function public.rate_public_share(text,integer) to authenticated;
 grant execute on function public.toggle_public_share_comment_like(text,uuid) to authenticated;
