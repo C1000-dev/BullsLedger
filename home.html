@@ -382,6 +382,7 @@ select option{background:var(--s2);}
 .pf-picture-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
 .pf-name-line{display:flex;align-items:center;gap:7px;min-width:0;}
 .account-id-badge{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid var(--b2);border-radius:5px;background:var(--s2);color:var(--tq);font-size:10px;font-weight:600;line-height:1.35;white-space:nowrap;letter-spacing:.1px;}
+.founder-badge{width:16px;height:16px;display:inline-block;object-fit:contain;vertical-align:-3px;margin-left:4px;filter:drop-shadow(0 0 3px rgba(251,191,36,.28));}
 .pf-status{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:500;}
 .pf-status.in{background:var(--greenbg);color:var(--greend);}
 .pf-status.guest{background:var(--s3);color:var(--tt);}
@@ -3434,6 +3435,12 @@ function toggleProfileEmail(){
 function accountIdText(){
   return accountProfile&&accountProfile.account_id ? '[ID: '+String(accountProfile.account_id)+']' : '';
 }
+function accountIdBadgeMarkup(){
+  var aid=accountProfile&&accountProfile.account_id?String(accountProfile.account_id):'';
+  if(!aid)return '';
+  var founder=aid==='1'?'<img class="founder-badge" src="/founder-badge.png" alt="Founder" title="Founder" aria-label="Founder">':'';
+  return esc('[ID: '+aid+']')+founder;
+}
 function loadAccountProfile(){
   if(!sbClient||!authUser||accountProfileBusy)return;
   accountProfileBusy=true;
@@ -3462,7 +3469,7 @@ function renderProfile(){
   setAvatarElement($('pf-avatar'),settings.avatar,initialOf(name));
   $('pf-title').textContent=name;
   var accountBadge=$('pf-account-id');
-  if(accountBadge){var aid=accountIdText();accountBadge.textContent=aid;accountBadge.classList.toggle('hidden',!aid);}
+  if(accountBadge){var aid=accountIdText();accountBadge.innerHTML=accountIdBadgeMarkup();accountBadge.classList.toggle('hidden',!aid);}
   $('pf-name').value=settings.name||'';
   var st=$('pf-status');
   if(authUser){
