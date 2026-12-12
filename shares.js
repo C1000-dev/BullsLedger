@@ -75,9 +75,9 @@
 
   function renderShares() {
     var box=document.getElementById('share-owner-content'); if(!box)return;
-    if(!user()){box.innerHTML='<div class="workspace-empty"><div style="font-size:15px;color:var(--ts);margin-bottom:6px">Sign in to create shares</div><div>Sharing is account-only so your journal remains tied to you.</div></div>';return;}
     var tabs='<div class="share-tabs"><button class="share-tab '+(shareTab==='own'?'active':'')+'" data-share-tab="own" type="button">Share your journal</button><button class="share-tab '+(shareTab==='view'?'active':'')+'" data-share-tab="view" type="button">View shared journals</button></div>';
     if(shareTab==='view'){renderViewTab(box,tabs);return;}
+    if(!user()){box.innerHTML=tabs+'<div class="workspace-empty"><div style="font-size:15px;color:var(--ts);margin-bottom:6px">Sign in to share your journal</div><div>Your shared journals stay connected to your account. You can still view someone else’s journal with a code.</div></div>';wireShareTabs(box);return;}
     var ws=workspaces();
     var options=ws.map(function(w){return '<option value="'+esc(w.id)+'" '+(w.id===window.activeWorkspaceId?'selected':'')+'>'+esc(w.name||'Workspace')+'</option>';}).join('');
     box.innerHTML=tabs+'<div class="share-create"><select id="share-workspace-select">'+options+'</select><input id="share-title-input" maxlength="80" placeholder="Share title (optional)"><button class="btn btn-primary" id="share-create-btn" type="button">Share workspace</button></div><div class="share-note">Choose a workspace to create a read-only journal share. You will receive a 10-digit code and a link.</div><div id="share-list" class="share-list" style="margin-top:14px"><div class="share-empty">Loading shares…</div></div>';
