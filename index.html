@@ -350,6 +350,23 @@ select option{background:var(--s2);}
 .auth-msg.err{background:var(--redbg);color:var(--redd);border:1px solid rgba(248,113,113,.18);}
 .auth-msg.ok{background:var(--greenbg);color:var(--greend);border:1px solid rgba(74,222,128,.18);}
 .auth-submit{width:100%;justify-content:center;padding:11px;font-size:13.5px;margin-top:4px;}
+.auth-captcha{margin:2px 0 12px;padding:12px;border:1px solid var(--b2);border-radius:8px;background:var(--s2);}
+.auth-captcha-title{font-size:11.5px;font-weight:600;color:var(--ts);margin-bottom:3px;}
+.auth-captcha-help{font-size:11px;color:var(--tq);line-height:1.45;margin-bottom:8px;}
+.auth-captcha-question{font-size:13px;font-weight:600;color:var(--tp);margin-bottom:8px;}
+.auth-captcha-row{display:flex;align-items:center;gap:7px;}
+.auth-captcha-row input{min-width:0;flex:1;}
+.auth-captcha-refresh{flex-shrink:0;padding:7px 9px;border:1px solid var(--b2);border-radius:5px;background:transparent;color:var(--tt);font:inherit;font-size:11px;cursor:pointer;}
+.auth-captcha-refresh:hover{background:var(--s3);color:var(--ts);}
+.auth-captcha-status{font-size:11px;color:var(--tq);margin-top:7px;min-height:16px;}
+.auth-captcha-status.ok{color:var(--greend);}
+.auth-captcha-status.err{color:var(--redd);}
+.auth-terms{display:flex;align-items:flex-start;gap:8px;margin:2px 0 12px;color:var(--tt);font-size:11px;line-height:1.5;}
+.auth-terms label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;}
+.auth-terms input{width:15px;height:15px;flex:0 0 auto;margin-top:1px;accent-color:var(--acc);}
+.auth-terms input:disabled{cursor:not-allowed;opacity:.45;}
+.auth-terms a{color:var(--ts);text-decoration:underline;text-underline-offset:2px;}
+.auth-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;}
 .auth-links{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
 .auth-link{background:none;border:none;color:var(--tt);font-size:12px;cursor:pointer;font-family:inherit;padding:4px 0;outline:none;text-decoration:underline;text-underline-offset:3px;}
 .auth-link:hover{color:var(--ts);}
@@ -1368,6 +1385,20 @@ select option{background:var(--s2);}
         <div class="auth-field hidden" id="auth-f-confirm">
           <label for="auth-confirm">Confirm password</label>
           <input type="password" id="auth-confirm" autocomplete="new-password" placeholder="Repeat password">
+        </div>
+        <div class="auth-captcha hidden" id="auth-signup-security">
+          <div class="auth-captcha-title">Quick human check</div>
+          <div class="auth-captcha-help">Solve this small puzzle before creating your account.</div>
+          <div class="auth-captcha-question" id="auth-captcha-question">What is 4 + 7?</div>
+          <div class="auth-captcha-row">
+            <input type="text" id="auth-captcha-answer" inputmode="numeric" autocomplete="off" placeholder="Answer" aria-label="Captcha answer">
+            <button class="auth-captcha-refresh" id="auth-captcha-refresh" type="button">New puzzle</button>
+          </div>
+          <div class="auth-captcha-status" id="auth-captcha-status" aria-live="polite"></div>
+          <input class="auth-honeypot" id="auth-company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </div>
+        <div class="auth-terms hidden" id="auth-signup-terms">
+          <label><input type="checkbox" id="auth-terms"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms of Service</a>.</span></label>
         </div>
         <button class="btn btn-primary auth-submit" id="auth-submit" type="submit">Sign in</button>
       </form>
@@ -3332,6 +3363,7 @@ var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_KEY && isSafeBrowserAuthKey(SU
 var SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';
 var GUEST_KEY = 'forge_guest';
 var sbClient = null, authUser = null, authMode = 'signin', authIsGate = false, authBusy = false;
+var authCaptcha = {a:0,b:0,solved:false};
 var profileEmailVisible = false;
 
 function loadSupabaseLib(cb){
@@ -3438,6 +3470,26 @@ var AUTH_COPY={
   forgot:  {title:'Reset your password',sub:"Enter your email and we'll send you a reset link.",btn:'Send reset link'},
   recovery:{title:'Choose a new password',sub:'Enter a new password for your account.',btn:'Update password',pw:'New password (8+ characters)',autoc:'new-password'}
 };
+function resetSignupCaptcha(){
+  var q=$('auth-captcha-question');if(!q)return;
+  authCaptcha.a=Math.floor(Math.random()*8)+2;authCaptcha.b=Math.floor(Math.random()*8)+2;authCaptcha.solved=false;
+  q.textContent='What is '+authCaptcha.a+' + '+authCaptcha.b+'?';
+  $('auth-captcha-answer').value='';$('auth-terms').checked=false;$('auth-terms').disabled=true;
+  var status=$('auth-captcha-status');status.textContent='Complete the puzzle to enable the agreement checkbox.';status.className='auth-captcha-status';
+  updateSignupReady();
+}
+function checkSignupCaptcha(){
+  var value=$('auth-captcha-answer').value.trim(),status=$('auth-captcha-status');
+  authCaptcha.solved=value!==''&&Number(value)===authCaptcha.a+authCaptcha.b;
+  $('auth-terms').disabled=!authCaptcha.solved;
+  if(authCaptcha.solved){status.textContent='Human check complete. You can agree to the Terms of Service.';status.className='auth-captcha-status ok';}
+  else{status.textContent=value?'That answer is not correct yet.':'Complete the puzzle to enable the agreement checkbox.';status.className='auth-captcha-status'+(value?' err':'');}
+  updateSignupReady();
+}
+function updateSignupReady(){
+  var submit=$('auth-submit');if(!submit)return;
+  submit.disabled=authBusy||(authMode==='signup'&&!(authCaptcha.solved&&$('auth-terms').checked));
+}
 function setAuthMsg(text,kind){
   var el=$('auth-msg');
   if(!text){el.classList.add('hidden');el.textContent='';return;}
@@ -3457,6 +3509,9 @@ function setAuthMode(mode,keepMsg){
   $('auth-forgot-link').classList.toggle('hidden',mode!=='signin');
   $('auth-back-link').classList.toggle('hidden',mode!=='forgot');
   $('auth-guest-row').classList.toggle('hidden',mode==='recovery');
+  $('auth-signup-security').classList.toggle('hidden',mode!=='signup');
+  $('auth-signup-terms').classList.toggle('hidden',mode!=='signup');
+  if(mode==='signup')resetSignupCaptcha();else updateSignupReady();
   if(c.pw){$('auth-pw-label').textContent=c.pw;$('auth-password').setAttribute('autocomplete',c.autoc);}
   if(!keepMsg)setAuthMsg('');
   $('auth-password').type='password';$('auth-eye').textContent='Show';
@@ -3503,6 +3558,11 @@ function submitAuth(){
     var passwordIssue=strongPasswordMessage(pw);if(passwordIssue){setAuthMsg(passwordIssue);return;}
     if(pw!==pw2){setAuthMsg("Passwords don't match.");return;}
   }
+  if(authMode==='signup'){
+    if($('auth-company').value){setAuthMsg('Unable to create the account.');return;}
+    if(!authCaptcha.solved){setAuthMsg('Complete the human check first.');return;}
+    if(!$('auth-terms').checked){setAuthMsg('Please agree to the Terms of Service before creating an account.');return;}
+  }
   if(!sbClient){
     setAuthMsg(AUTH_CONFIGURED?'Still connecting. Try again in a moment.':"Accounts aren't connected yet. Paste your Supabase URL and key into the config block at the top of the file.");
     return;
@@ -3534,7 +3594,7 @@ function submitAuth(){
       authIsGate=false;closeAuth();toast('Password updated');
     });
   }
-  p.catch(function(e){setAuthMsg(friendlyAuthError(e));}).then(function(){authBusy=false;$('auth-submit').disabled=false;});
+  p.catch(function(e){setAuthMsg(friendlyAuthError(e));}).then(function(){authBusy=false;updateSignupReady();});
 }
 
 function saveProfile(){
@@ -4073,6 +4133,9 @@ document.addEventListener('DOMContentLoaded',function(){
   // ACCOUNTS + PROFILE
   $('sb-profile-btn').addEventListener('click',function(){showPage('profile');});
   $('auth-form').addEventListener('submit',function(e){e.preventDefault();submitAuth();});
+  $('auth-captcha-answer').addEventListener('input',checkSignupCaptcha);
+  $('auth-captcha-refresh').addEventListener('click',resetSignupCaptcha);
+  $('auth-terms').addEventListener('change',updateSignupReady);
   $('auth-tab-signin').addEventListener('click',function(){setAuthMode('signin');});
   $('auth-tab-signup').addEventListener('click',function(){setAuthMode('signup');});
   $('auth-forgot-link').addEventListener('click',function(){setAuthMode('forgot');});
