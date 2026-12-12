@@ -7,6 +7,7 @@
   var socialTimer = null;
   var syncTimer = null;
   var shareReplyParentId = null;
+  var shareTab = 'own';
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>'"]/g, function (c) {
@@ -30,16 +31,19 @@
   }
   function shareUrl(token) { return location.origin + '/home?share=' + encodeURIComponent(token); }
   function randomToken() {
-    var bytes = new Uint8Array(24);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
-    else for (var i=0;i<bytes.length;i++) bytes[i]=Math.floor(Math.random()*256);
-    return Array.from(bytes).map(function (b) { return b.toString(16).padStart(2,'0'); }).join('');
+    var n;
+    if (window.crypto && crypto.getRandomValues) n = Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296) * 9000000000) + 1000000000;
+    else n = Math.floor(1000000000 + Math.random() * 9000000000);
+    return String(n);
   }
+  function joinedKey() { return 'bl_shared_journals_' + (user() ? user().id : 'guest'); }
+  function joinedJournals() { try { return JSON.parse(localStorage.getItem(joinedKey()) || '[]') || []; } catch (e) { return []; } }
+  function saveJoined(list) { try { localStorage.setItem(joinedKey(), JSON.stringify(list)); } catch (e) {} }
   function toast(message) { if (typeof window.toast === 'function') window.toast(message); else alert(message); }
 
   function addStyles() {
     var style = document.createElement('style');
-    style.textContent = '.share-shell{width:min(980px,100%);margin:0 auto}.share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}.share-sub{color:var(--tq);font-size:12px;margin-top:3px}.share-create{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px}.share-list{display:grid;gap:10px}.share-row{border:1px solid var(--b1);background:var(--s1);border-radius:10px;padding:13px}.share-row-top{display:flex;justify-content:space-between;gap:10px}.share-row-title{font-weight:600;color:var(--tp)}.share-row-meta{font-size:11px;color:var(--tq);margin-top:4px}.share-row-link{display:block;color:var(--greend);font-size:11px;word-break:break-all;margin-top:9px}.share-row-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}.share-muted{color:var(--tq);font-size:12px}.share-public{min-height:100vh;background:var(--bg,#090a0b);color:var(--tp,#f4f5f7);padding:32px 18px 70px}.share-public-inner{width:min(1000px,100%);margin:0 auto}.share-public-header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--b1,#24272a);padding-bottom:18px;margin-bottom:22px}.share-brand{font-size:18px;font-weight:700;letter-spacing:-.4px}.share-brand span{color:#4ade80}.share-public-title{font-size:26px;margin:0}.share-public-sub{color:#969da7;margin:6px 0 0;font-size:13px}.share-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.share-stat{border:1px solid var(--b1,#24272a);background:#101214;border-radius:10px;padding:13px}.share-stat-label{color:#969da7;font-size:11px}.share-stat-value{font-size:20px;font-weight:650;margin-top:6px}.share-section{border:1px solid var(--b1,#24272a);background:#101214;border-radius:10px;margin-top:14px;overflow:hidden}.share-section h2{font-size:14px;margin:0;padding:14px 16px;border-bottom:1px solid var(--b1,#24272a)}.share-table{width:100%;border-collapse:collapse;font-size:12px}.share-table th,.share-table td{text-align:left;padding:11px 14px;border-bottom:1px solid #202326}.share-table th{color:#969da7;font-weight:500}.share-positive{color:#4ade80}.share-negative{color:#f87171}.share-social{padding:14px 16px}.share-rating{display:flex;align-items:center;gap:4px;margin-bottom:12px}.share-star{border:0;background:transparent;color:#626973;font-size:22px;cursor:pointer;padding:1px}.share-star.on{color:#fbbf24}.share-comment{border-top:1px solid #202326;padding:12px 0}.share-comment-meta{font-size:11px;color:#969da7}.share-comment-body{font-size:13px;margin:5px 0;white-space:pre-wrap}.share-comment-actions{display:flex;gap:8px}.share-small-btn{border:1px solid #30343a;background:transparent;color:#b9c0ca;border-radius:5px;padding:4px 8px;font-size:11px;cursor:pointer}.share-comment-form{display:grid;gap:8px;margin-top:12px}.share-comment-form textarea{min-height:70px;resize:vertical}.share-empty{padding:24px;text-align:center;color:#969da7}.share-note{color:#969da7;font-size:11px;margin-top:10px}.bl-share-mode>body{}body.bl-share-mode> :not(#bl-share-public){display:none!important}@media(max-width:720px){.share-create{grid-template-columns:1fr}.share-stat-grid{grid-template-columns:repeat(2,1fr)}.share-public{padding:20px 12px 50px}.share-public-header{align-items:flex-start;flex-direction:column}.share-table{font-size:11px}.share-table th:nth-child(4),.share-table td:nth-child(4){display:none}}';
+    style.textContent = '.share-shell{width:min(980px,100%);margin:0 auto}.share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}.share-sub{color:var(--tq);font-size:12px;margin-top:3px}.share-tabs{display:flex;gap:6px;border-bottom:1px solid var(--b1);margin-bottom:14px}.share-tab{border:0;background:transparent;color:var(--tq);padding:9px 11px;font:inherit;font-size:12px;cursor:pointer;border-bottom:2px solid transparent}.share-tab.active{color:var(--ts);border-bottom-color:var(--greend)}.share-create{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:14px}.share-list{display:grid;gap:10px}.share-row{border:1px solid var(--b1);background:var(--s1);border-radius:10px;padding:13px}.share-row-top{display:flex;justify-content:space-between;gap:10px}.share-row-title{font-weight:600;color:var(--tp)}.share-row-meta{font-size:11px;color:var(--tq);margin-top:4px}.share-row-link{display:block;color:var(--greend);font-size:11px;word-break:break-all;margin-top:9px}.share-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.5px;color:var(--ts);font-size:13px;margin-top:9px}.share-row-actions{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}.share-muted{color:var(--tq);font-size:12px}.share-public{min-height:100vh;background:var(--bg,#090a0b);color:var(--tp,#f4f5f7);padding:32px 18px 70px}.share-public-inner{width:min(1000px,100%);margin:0 auto}.share-public-header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--b1,#24272a);padding-bottom:18px;margin-bottom:22px}.share-brand{font-size:18px;font-weight:700;letter-spacing:-.4px}.share-brand span{color:#4ade80}.share-public-title{font-size:26px;margin:0}.share-public-sub{color:#969da7;margin:6px 0 0;font-size:13px}.share-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.share-stat{border:1px solid var(--b1,#24272a);background:#101214;border-radius:10px;padding:13px}.share-stat-label{color:#969da7;font-size:11px}.share-stat-value{font-size:20px;font-weight:650;margin-top:6px}.share-section{border:1px solid var(--b1,#24272a);background:#101214;border-radius:10px;margin-top:14px;overflow:hidden}.share-section h2{font-size:14px;margin:0;padding:14px 16px;border-bottom:1px solid var(--b1,#24272a)}.share-table{width:100%;border-collapse:collapse;font-size:12px}.share-table th,.share-table td{text-align:left;padding:11px 14px;border-bottom:1px solid #202326}.share-table th{color:#969da7;font-weight:500}.share-positive{color:#4ade80}.share-negative{color:#f87171}.share-social{padding:14px 16px}.share-rating{display:flex;align-items:center;gap:4px;margin-bottom:12px}.share-star{border:0;background:transparent;color:#626973;font-size:22px;cursor:pointer;padding:1px}.share-star.on{color:#fbbf24}.share-comment{border-top:1px solid #202326;padding:12px 0}.share-comment-meta{font-size:11px;color:#969da7}.share-comment-body{font-size:13px;margin:5px 0;white-space:pre-wrap}.share-comment-actions{display:flex;gap:8px}.share-small-btn{border:1px solid #30343a;background:transparent;color:#b9c0ca;border-radius:5px;padding:4px 8px;font-size:11px;cursor:pointer}.share-comment-form{display:grid;gap:8px;margin-top:12px}.share-comment-form textarea{min-height:70px;resize:vertical}.share-empty{padding:24px;text-align:center;color:#969da7}.share-note{color:var(--tq);font-size:11px;margin-top:10px}.share-reset-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:rgba(0,0,0,.72);padding:18px}.share-reset-card{width:min(440px,100%);background:var(--s1,#151719);border:1px solid rgba(248,113,113,.35);border-radius:10px;padding:20px}.share-reset-card h2{margin:0 0 8px;color:var(--redd,#f87171);font-size:17px}.share-reset-card p{color:var(--tq);font-size:12px;line-height:1.5}.share-reset-card label{display:flex;gap:8px;align-items:flex-start;color:var(--ts);font-size:12px;margin:16px 0}.share-reset-actions{display:flex;justify-content:flex-end;gap:7px}.bl-share-mode>body{}body.bl-share-mode> :not(#bl-share-public){display:none!important}@media(max-width:720px){.share-create{grid-template-columns:1fr}.share-stat-grid{grid-template-columns:repeat(2,1fr)}.share-public{padding:20px 12px 50px}.share-public-header{align-items:flex-start;flex-direction:column}.share-table{font-size:11px}.share-table th:nth-child(4),.share-table td:nth-child(4){display:none}}';
     document.head.appendChild(style);
   }
 
@@ -50,13 +54,13 @@
       nav.className = 'nav-btn workspace-nav-btn'; nav.id = 'nav-shares'; nav.dataset.page = 'shares'; nav.type = 'button';
       nav.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 13.5 6.6 4M8.7 10.5l6.6-4"/></svg> Shares';
       workspaceNav.parentNode.insertBefore(nav, workspaceNav.nextSibling);
-      nav.addEventListener('click', function(){ if (typeof window.showPage === 'function') window.showPage('shares'); renderShares(); });
+      nav.addEventListener('click', function(){ if (typeof window.showPage === 'function') window.showPage('shares'); var title=document.getElementById('topbar-title'); if(title)title.textContent='Shares'; renderShares(); });
     }
     var mobGrid=document.querySelector('.mob-drawer-grid');
     if(mobGrid&&!mobGrid.querySelector('[data-mob-page="shares"]')){
       var mob=document.createElement('button'); mob.className='mob-drawer-item'; mob.dataset.mobPage='shares'; mob.type='button';
       mob.innerHTML='<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 13.5 6.6 4M8.7 10.5l6.6-4"/></svg> Shares';
-      mobGrid.appendChild(mob); mob.addEventListener('click',function(){if(typeof window.showPage==='function')window.showPage('shares');renderShares();var d=document.getElementById('mob-drawer');if(d)d.classList.remove('open');});
+      mobGrid.appendChild(mob); mob.addEventListener('click',function(){if(typeof window.showPage==='function')window.showPage('shares');var title=document.getElementById('topbar-title');if(title)title.textContent='Shares';renderShares();var d=document.getElementById('mob-drawer');if(d)d.classList.remove('open');});
     }
     if (!document.getElementById('page-shares')) {
       var ref = document.getElementById('page-workspaces') || document.querySelector('[id^="page-"]');
@@ -71,18 +75,38 @@
   function renderShares() {
     var box=document.getElementById('share-owner-content'); if(!box)return;
     if(!user()){box.innerHTML='<div class="workspace-empty"><div style="font-size:15px;color:var(--ts);margin-bottom:6px">Sign in to create shares</div><div>Sharing is account-only so your journal remains tied to you.</div></div>';return;}
+    var tabs='<div class="share-tabs"><button class="share-tab '+(shareTab==='own'?'active':'')+'" data-share-tab="own" type="button">Share your journal</button><button class="share-tab '+(shareTab==='view'?'active':'')+'" data-share-tab="view" type="button">View shared journals</button></div>';
+    if(shareTab==='view'){renderViewTab(box,tabs);return;}
     var ws=workspaces();
     var options=ws.map(function(w){return '<option value="'+esc(w.id)+'" '+(w.id===window.activeWorkspaceId?'selected':'')+'>'+esc(w.name||'Workspace')+'</option>';}).join('');
-    box.innerHTML='<div class="share-create"><select id="share-workspace-select">'+options+'</select><input id="share-title-input" maxlength="80" placeholder="Share title (optional)"><button class="btn btn-primary" id="share-create-btn" type="button">Create share</button></div><div class="share-note">Anyone with the link can view the selected workspace. Only signed-in viewers can comment, reply, like comments, or rate it.</div><div id="share-list" class="share-list" style="margin-top:14px"><div class="share-empty">Loading shares…</div></div>';
+    box.innerHTML=tabs+'<div class="share-create"><select id="share-workspace-select">'+options+'</select><input id="share-title-input" maxlength="80" placeholder="Share title (optional)"><button class="btn btn-primary" id="share-create-btn" type="button">Share workspace</button></div><div class="share-note">Choose a workspace to create a read-only journal share. You will receive a 10-digit code and a link.</div><div id="share-list" class="share-list" style="margin-top:14px"><div class="share-empty">Loading shares…</div></div>';
+    wireShareTabs(box);
     document.getElementById('share-create-btn').addEventListener('click', createShare);
     loadShares();
+  }
+  function wireShareTabs(box){box.querySelectorAll('[data-share-tab]').forEach(function(b){b.addEventListener('click',function(){shareTab=b.dataset.shareTab;renderShares();});});}
+  function renderViewTab(box,tabs){
+    var joined=joinedJournals();
+    box.innerHTML=tabs+'<div class="share-create"><input id="share-join-code" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit share code"><button class="btn btn-primary" id="share-join-btn" type="button">Add shared journal</button></div><div class="share-note">Enter a code someone shared with you. Shared journals remain read-only and can be removed from your list at any time.</div><div id="joined-share-list" class="share-list" style="margin-top:14px"></div>';
+    wireShareTabs(box);
+    var list=document.getElementById('joined-share-list');
+    list.innerHTML=joined.length?joined.map(function(s){return '<div class="share-row"><div class="share-row-top"><div><div class="share-row-title">'+esc(s.title||'Shared journal')+'</div><div class="share-row-meta">Added '+new Date(s.added_at||Date.now()).toLocaleDateString()+'</div></div><div class="share-row-actions"><button class="share-small-btn" data-joined-open="'+esc(s.token)+'">Open</button><button class="share-small-btn" data-joined-remove="'+esc(s.token)+'">Remove</button></div></div><div class="share-code">Code: '+esc(s.token)+'</div></div>';}).join(''):'<div class="share-empty">No shared journals saved yet.</div>';
+    document.getElementById('share-join-btn').addEventListener('click',joinShareCode);
+    list.querySelectorAll('[data-joined-open]').forEach(function(b){b.addEventListener('click',function(){location.href=shareUrl(b.dataset.joinedOpen);});});
+    list.querySelectorAll('[data-joined-remove]').forEach(function(b){b.addEventListener('click',function(){saveJoined(joined.filter(function(s){return s.token!==b.dataset.joinedRemove;}));renderShares();});});
+  }
+  function joinShareCode(){
+    var code=(document.getElementById('share-join-code').value||'').replace(/\D/g,'');
+    if(!/^\d{10}$/.test(code)){toast('Enter the 10-digit share code');return;}
+    var c=client(), btn=document.getElementById('share-join-btn'); if(!c)return; btn.disabled=true;
+    c.rpc('get_public_journal_share',{p_token:code}).then(function(r){btn.disabled=false;if(r.error||!r.data){toast('That share code is invalid or has been revoked');return;}var list=joinedJournals().filter(function(s){return s.token!==code;});list.unshift({token:code,title:r.data.title||'Shared journal',added_at:new Date().toISOString()});saveJoined(list);renderShares();toast('Shared journal added');});
   }
   function loadShares(){
     var c=client(), list=document.getElementById('share-list'); if(!c||!user()||!list)return;
     c.from('journal_shares').select('id,token,workspace_id,title,created_at,updated_at,revoked_at').eq('owner_id',user().id).order('created_at',{ascending:false}).then(function(r){
       if(r.error){list.innerHTML='<div class="share-empty">Sharing is not enabled yet. Run share-feature.sql in Supabase.</div>';return;}
       shareCache=r.data||[]; if(!shareCache.length){list.innerHTML='<div class="share-empty">No shares yet. Create one when you are ready to show a workspace.</div>';return;}
-      list.innerHTML=shareCache.map(function(s){var w=workspaces().filter(function(x){return x.id===s.workspace_id;})[0];var revoked=!!s.revoked_at;return '<div class="share-row"><div class="share-row-top"><div><div class="share-row-title">'+esc(s.title||'Shared journal')+'</div><div class="share-row-meta">'+esc(w?w.name:'Workspace')+' · '+(revoked?'Revoked':'Active')+'</div></div><div class="share-row-meta">'+new Date(s.updated_at||s.created_at).toLocaleDateString()+'</div></div>'+(revoked?'':'<a class="share-row-link" target="_blank" rel="noopener" href="'+esc(shareUrl(s.token))+'">'+esc(shareUrl(s.token))+'</a><div class="share-row-actions"><button class="share-small-btn" data-share-copy="'+esc(s.token)+'">Copy link</button><button class="share-small-btn" data-share-revoke="'+esc(s.id)+'">Revoke</button></div>')+'</div>';}).join('');
+      list.innerHTML=shareCache.map(function(s){var w=workspaces().filter(function(x){return x.id===s.workspace_id;})[0];var revoked=!!s.revoked_at;return '<div class="share-row"><div class="share-row-top"><div><div class="share-row-title">'+esc(s.title||'Shared journal')+'</div><div class="share-row-meta">'+esc(w?w.name:'Workspace')+' · '+(revoked?'Revoked':'Active')+'</div></div><div class="share-row-meta">'+new Date(s.updated_at||s.created_at).toLocaleDateString()+'</div></div>'+(revoked?'':'<div class="share-code">Code: '+esc(s.token)+'</div><a class="share-row-link" target="_blank" rel="noopener" href="'+esc(shareUrl(s.token))+'">'+esc(shareUrl(s.token))+'</a><div class="share-row-actions"><button class="share-small-btn" data-share-copy="'+esc(s.token)+'">Copy link</button><button class="share-small-btn" data-share-revoke="'+esc(s.id)+'">Revoke</button></div>')+'</div>';}).join('');
       list.querySelectorAll('[data-share-copy]').forEach(function(b){b.addEventListener('click',function(){var u=shareUrl(b.dataset.shareCopy);navigator.clipboard?navigator.clipboard.writeText(u).then(function(){toast('Share link copied');}):prompt('Copy this link',u);});});
       list.querySelectorAll('[data-share-revoke]').forEach(function(b){b.addEventListener('click',function(){if(!confirm('Revoke this share link?'))return;c.from('journal_shares').update({revoked_at:new Date().toISOString()}).eq('id',b.dataset.shareRevoke).eq('owner_id',user().id).then(function(){renderShares();toast('Share link revoked');});});});
     });
@@ -92,6 +116,22 @@
     var w=workspaces().filter(function(x){return x.id===sel.value;})[0]; if(!w){toast('Create a workspace first');return;}
     var label=(title.value||w.name||'Shared journal').trim(); var b=document.getElementById('share-create-btn'); b.disabled=true;
     c.from('journal_shares').insert({owner_id:user().id,workspace_id:w.id,token:randomToken(),title:label,snapshot:snapshotFor(w)}).select('token').single().then(function(r){b.disabled=false;if(r.error){toast(r.error.message||'Could not create share');return;}renderShares();toast('Read-only share created');});
+  }
+
+  function installResetGuard(){
+    var old=document.getElementById('reset-btn'); if(!old||old.dataset.blResetGuard)return;
+    var btn=old.cloneNode(true); btn.dataset.blResetGuard='1'; old.parentNode.replaceChild(btn,old); btn.addEventListener('click',openResetGuard);
+  }
+  function openResetGuard(){
+    var existing=document.getElementById('share-reset-modal'); if(existing){existing.remove();}
+    var modal=document.createElement('div'); modal.id='share-reset-modal'; modal.className='share-reset-modal';
+    modal.innerHTML='<div class="share-reset-card" role="dialog" aria-modal="true"><h2>Reset all data</h2><p>This permanently deletes your trades, notes, psychology logs, settings, workspaces, and cloud journal data. There is no undo or recovery.</p><label><input id="share-reset-confirm" type="checkbox"> I understand that everything will be permanently deleted.</label><div class="share-reset-actions"><button class="btn btn-ghost" id="share-reset-cancel" type="button">Cancel</button><button class="btn btn-danger" id="share-reset-submit" type="button" disabled>Wait 15 seconds</button></div></div>';
+    document.body.appendChild(modal);
+    var check=modal.querySelector('#share-reset-confirm'), submit=modal.querySelector('#share-reset-submit'), remaining=15;
+    var tick=setInterval(function(){remaining--;submit.textContent=remaining>0?'Wait '+remaining+' seconds':'Reset everything';if(remaining<=0){clearInterval(tick);submit.disabled=!check.checked;}},1000);
+    check.addEventListener('change',function(){if(remaining<=0)submit.disabled=!check.checked;});
+    modal.querySelector('#share-reset-cancel').addEventListener('click',function(){clearInterval(tick);modal.remove();});
+    submit.addEventListener('click',function(){if(submit.disabled)return;clearInterval(tick);var u=user(),c=client();if(typeof window.resetAll==='function')window.resetAll();try{localStorage.removeItem(joinedKey());}catch(e){}if(c&&u)c.from('journal_shares').update({revoked_at:new Date().toISOString()}).eq('owner_id',u.id).is('revoked_at',null);modal.remove();toast('Everything was reset');});
   }
 
   function statData(snapshot){var ts=Array.isArray(snapshot.trades)?snapshot.trades:[], pnl=ts.reduce(function(a,t){return a+(Number(t.pnl)||0);},0), wins=ts.filter(function(t){return t.result==='Win';}).length;return{trades:ts,pnl:pnl,win:ts.length?Math.round(wins/ts.length*100):0,wins:wins};}
@@ -113,5 +153,5 @@
   function syncShares(){var c=client();if(!c||!user()||syncTimer)return;syncTimer=setTimeout(function(){syncTimer=null;},3000);c.from('journal_shares').select('id,workspace_id').eq('owner_id',user().id).is('revoked_at',null).then(function(r){if(r.error)return;(r.data||[]).forEach(function(s){var w=workspaces().filter(function(x){return x.id===s.workspace_id;})[0];if(w)c.from('journal_shares').update({snapshot:snapshotFor(w),updated_at:new Date().toISOString()}).eq('id',s.id).eq('owner_id',user().id);});});}
   addStyles();
   if(shareToken){var root=publicShell();waitForClient(function(){loadPublic(root);socialTimer=setInterval(function(){if(publicShare)refreshPublic(root);},BL_SHARE_POLL);});}
-  else {addOwnerUI();document.addEventListener('DOMContentLoaded',function(){setInterval(syncShares,12000);});}
+  else {addOwnerUI();document.addEventListener('DOMContentLoaded',function(){setInterval(syncShares,12000);installResetGuard();});}
 })();
