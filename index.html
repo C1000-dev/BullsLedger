@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="BullsLedger">
 <script src="config.js"></script>
 <script>
-  // â•â•â• BULLSLEDGER CONFIG â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+  // ═══ BULLSLEDGER CONFIG ═════════════════════════════════════════════════
   // On the live site the Supabase values live in config.js (one tiny file next to this one), so turning on
   // sign-up / sign-in never means editing this big file. The values below are only the empty fallback.
   window.BULLSLEDGER_CONFIG = window.BULLSLEDGER_CONFIG || { supabaseUrl: 'https://wztmhrwogwkktnzvvogd.supabase.co', supabaseKey: 'sb_publishable_WNAs6chWCg8nIduBij-qZQ_QXOc6pwu' };
@@ -215,14 +216,14 @@ select option{background:var(--s2);}
 .notes-editor{min-height:120px;resize:vertical;line-height:1.6;}
 .hidden{display:none!important;}
 
-/* â”€â”€ PAGE TRANSITIONS â”€â”€ */
+/* ── PAGE TRANSITIONS ── */
 @keyframes pageEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes pageExit{from{opacity:1}to{opacity:0}}
 .page-enter{animation:pageEnter .2s cubic-bezier(.22,.61,.36,1) forwards;}
 .page-exit{animation:pageExit .1s ease forwards;}
 .fade-in{animation:pageEnter .2s cubic-bezier(.22,.61,.36,1) forwards;}
 
-/* â”€â”€ EMPTY STATES â”€â”€ */
+/* ── EMPTY STATES ── */
 .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 24px;text-align:center;}
 .empty-icon{width:52px;height:52px;border-radius:12px;background:var(--s3);border:1px solid var(--b2);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:22px;}
 .empty-title{font-size:14px;font-weight:500;color:var(--tp);margin-bottom:5px;letter-spacing:-.2px;}
@@ -230,7 +231,7 @@ select option{background:var(--s2);}
 .chart-box[data-msg]::after,.chart-sm[data-msg]::after{content:attr(data-msg);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;color:var(--tq);font-size:12px;}
 .empty-desc{font-size:12.5px;color:var(--tq);max-width:280px;line-height:1.6;margin-bottom:18px;}
 
-/* â”€â”€ MOBILE NAV â”€â”€ */
+/* ── MOBILE NAV ── */
 .mob-topbar{display:none;align-items:center;justify-content:space-between;padding:0 16px;height:56px;min-height:56px;background:var(--s1);border-bottom:1px solid var(--b1);position:sticky;top:0;z-index:100;}
 .mob-nav-bottom{display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none;}
 .mob-nav-pill{display:flex;align-items:center;background:var(--s2);border:1px solid var(--b2);border-radius:999px;height:60px;padding:4px 6px;box-shadow:0 8px 32px rgba(0,0,0,.6);pointer-events:auto;width:100%;}
@@ -299,7 +300,7 @@ select option{background:var(--s2);}
 .hamburger{width:30px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--b1);background:var(--s2);outline:none;padding:0;font-family:inherit;}
 .sidebar-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;}
 
-/* â”€â”€ ACCOUNTS: sign in / sign up screen + profile â”€â”€ */
+/* ── ACCOUNTS: sign in / sign up screen + profile ── */
 .auth-ov{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;padding:20px;overflow-y:auto;}
 .auth-card{width:100%;max-width:392px;margin:auto;}
 .auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:22px;}
@@ -347,7 +348,7 @@ select option{background:var(--s2);}
   /* cards */
   .card-hdr{padding:12px 14px 10px;}
   .card-body{padding:13px 14px;}
-  /* metrics â€” 2 col */
+  /* metrics — 2 col */
   .metric-grid{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
   .metric{padding:11px 12px;}
   .metric-val{font-size:19px;}
@@ -368,7 +369,7 @@ select option{background:var(--s2);}
   /* charts */
   .chart-box{height:180px;}
   .chart-sm{height:140px;}
-  /* modal â€” bottom sheet */
+  /* modal — bottom sheet */
   .overlay{align-items:flex-end;padding:0;}
   .modal{max-width:100%;width:100%;border-radius:16px 16px 0 0;position:fixed;bottom:0;left:0;right:0;max-height:92vh;overflow-y:auto;}
   .modal-hdr{padding:16px 18px 14px;position:sticky;top:0;background:var(--s1);z-index:1;}
@@ -426,7 +427,7 @@ select option{background:var(--s2);}
 }
 
 
-/* â”€â”€ Loading screen (Shimmer) â”€â”€ */
+/* ── Loading screen (Shimmer) ── */
 #boot{position:fixed;inset:0;z-index:99999;overflow:hidden;background:#08090a;color:#f7f8f8;font-family:Inter,system-ui,sans-serif;--u:4px;--p:0;--H:800px;--rgb:1,237,96;transition:opacity .55s ease,visibility .55s}
 #boot.out{opacity:0;visibility:hidden;pointer-events:none}
 #boot img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
@@ -449,7 +450,7 @@ select option{background:var(--s2);}
 @keyframes bt-zm{to{transform:scale(1.7);opacity:0}}
 @media(prefers-reduced-motion:reduce){#boot *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-/* â”€â”€ tags "+N" circle, saved reviews, rules, burned challenge, achievement popup â”€â”€ */
+/* ── tags "+N" circle, saved reviews, rules, burned challenge, achievement popup ── */
 .tag-more{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.3);color:#4ade80;font-size:10.5px;font-weight:600;cursor:pointer;font-family:inherit;outline:none;vertical-align:middle}
 .tag-more:hover{background:rgba(74,222,128,.2)}
 .badge.bw{background:rgba(251,191,36,.12);color:#fbbf24}
@@ -674,7 +675,7 @@ select option{background:var(--s2);}
       <div id="sb-avatar" style="width:24px;height:24px;border-radius:50%;background:var(--greenbg);border:1px solid rgba(74,222,128,.25);color:var(--greend);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;flex-shrink:0;">T</div>
       <div style="min-width:0;flex:1;">
         <div style="font-size:12px;font-weight:500;color:var(--tp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="sb-name">Trader</div>
-        <div style="font-size:10.5px;color:var(--tq);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="sb-status">Local mode Â· Sign in</div>
+        <div style="font-size:10.5px;color:var(--tq);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="sb-status">Local mode · Sign in</div>
       </div>
     </button>
   </div>
@@ -783,7 +784,7 @@ select option{background:var(--s2);}
     <div style="display:flex;align-items:center;gap:7px;">
       <div class="search-wrap">
         <svg class="search-ico" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input class="search-inp" type="text" id="global-search" placeholder="Search tradesâ€¦" style="width:220px;">
+        <input class="search-inp" type="text" id="global-search" placeholder="Search trades…" style="width:220px;">
       </div>
       <button class="btn btn-ghost" id="top-add-btn" type="button">
         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -825,7 +826,7 @@ select option{background:var(--s2);}
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;" class="a-grid dash-bot-grid">
-      <div class="card"><div class="card-hdr"><div class="card-title">Daily P&L â€” 14d</div></div><div class="card-body"><div class="chart-sm"><canvas id="chart-daily"></canvas></div></div></div>
+      <div class="card"><div class="card-hdr"><div class="card-title">Daily P&L — 14d</div></div><div class="card-body"><div class="chart-sm"><canvas id="chart-daily"></canvas></div></div></div>
       <div class="card"><div class="card-hdr"><div class="card-title">Top Symbols</div></div><div class="card-body" id="top-syms"></div></div>
       <div class="card"><div class="card-hdr"><div class="card-title">Recent Trades</div></div><div id="recent-mini"></div></div>
     </div>
@@ -838,7 +839,7 @@ select option{background:var(--s2);}
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
           <div class="search-wrap" style="flex:1;min-width:140px;">
             <svg class="search-ico" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input class="search-inp" type="text" id="trade-search" placeholder="Search tradesâ€¦" style="width:100%;">
+            <input class="search-inp" type="text" id="trade-search" placeholder="Search trades…" style="width:100%;">
           </div>
           <button class="btn btn-ghost btn-sm" id="export-csv-btn" type="button">Export CSV</button>
         </div>
@@ -851,14 +852,14 @@ select option{background:var(--s2);}
       <div class="tbl-wrap">
         <table>
           <thead><tr>
-            <th class="scol" data-sort="date">Date â†•</th>
-            <th data-sort="symbol">Symbol â†•</th>
+            <th class="scol" data-sort="date">Date ↕</th>
+            <th data-sort="symbol">Symbol ↕</th>
             <th>Side</th>
-            <th data-sort="pnl">P&L â†•</th>
-            <th data-sort="rr">R:R â†•</th>
+            <th data-sort="pnl">P&L ↕</th>
+            <th data-sort="rr">R:R ↕</th>
             <th class="col-m">Session</th>
             <th class="col-m">Setup</th>
-            <th data-sort="result">Result â†•</th>
+            <th data-sort="result">Result ↕</th>
             <th class="col-m">Tags</th>
             <th></th>
           </tr></thead>
@@ -873,9 +874,9 @@ select option{background:var(--s2);}
   <div id="page-calendar" class="pc fade-in hidden">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
       <div style="display:flex;align-items:center;gap:9px;">
-        <button class="btn btn-ghost" id="cal-prev" type="button">â†</button>
+        <button class="btn btn-ghost" id="cal-prev" type="button">←</button>
         <span style="font-size:14px;font-weight:500;min-width:130px;text-align:center;" id="cal-label">Nov 2026</span>
-        <button class="btn btn-ghost" id="cal-next" type="button">â†’</button>
+        <button class="btn btn-ghost" id="cal-next" type="button">→</button>
       </div>
       <div id="cal-summary" style="display:flex;gap:12px;font-size:12.5px;"></div>
     </div>
@@ -886,7 +887,7 @@ select option{background:var(--s2);}
       </div>
     </div>
     <div class="card hidden" id="cal-detail">
-      <div class="card-hdr"><div class="card-title" id="cal-detail-date">â€”</div></div>
+      <div class="card-hdr"><div class="card-title" id="cal-detail-date">—</div></div>
       <div id="cal-detail-body" class="card-body"></div>
     </div>
   </div>
@@ -935,10 +936,10 @@ select option{background:var(--s2);}
         <div class="emo-row" id="emo-picker"></div>
         <div id="emo-panel" class="hidden"></div>
         <div class="frow" style="margin-top:14px;margin-bottom:12px;">
-          <div class="fgrp"><label class="flbl">Discipline (1â€“10)</label><div id="disc-picker" style="display:flex;gap:4px;flex-wrap:wrap;"></div></div>
+          <div class="fgrp"><label class="flbl">Discipline (1–10)</label><div id="disc-picker" style="display:flex;gap:4px;flex-wrap:wrap;"></div></div>
           <div class="fgrp"><label class="flbl">Date</label><input type="date" id="psych-date"></div>
         </div>
-        <div class="fgrp" style="margin-bottom:13px;"><label class="flbl">Session notes</label><textarea class="notes-editor" id="psych-notes" placeholder="Your intentions and mindset for todayâ€¦"></textarea></div>
+        <div class="fgrp" style="margin-bottom:13px;"><label class="flbl">Session notes</label><textarea class="notes-editor" id="psych-notes" placeholder="Your intentions and mindset for today…"></textarea></div>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button class="btn btn-ghost btn-sm" id="clear-psych-btn" type="button">Clear log</button>
           <button class="btn btn-primary" id="save-psych-btn" type="button">Save Entry</button>
@@ -969,7 +970,7 @@ select option{background:var(--s2);}
   <div id="page-propfirm" class="pc fade-in hidden">
     <div class="card" id="pp-intro" style="max-width:560px;">
       <div class="card-body" style="padding:30px 24px;text-align:center;">
-        <div class="empty-icon" style="margin:0 auto 14px;">ðŸ›¡</div>
+        <div class="empty-icon" style="margin:0 auto 14px;">🛡</div>
         <div class="empty-title">Practice with prop-firm rules?</div>
         <div class="empty-desc" style="max-width:400px;margin:0 auto 18px;">Optional. Set up a challenge (account size, daily loss limit, max drawdown, profit target) and BullsLedger tracks your trades against it. Only trades from the start date you choose count.</div>
         <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;"><button class="btn btn-primary" id="pp-yes" type="button">Yes, set up a challenge</button><button class="btn btn-ghost" id="pp-no" type="button">Not now</button></div>
@@ -1029,7 +1030,7 @@ select option{background:var(--s2);}
         <div class="card-hdr"><div class="card-title">Tags</div></div>
         <div class="card-body">
           <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;" id="settings-tags"></div>
-          <div style="display:flex;gap:7px;"><input type="text" id="new-tag-input" placeholder="Add tagâ€¦"><button class="btn btn-ghost btn-sm" id="add-tag-btn" type="button" style="white-space:nowrap;width:auto;">Add</button></div>
+          <div style="display:flex;gap:7px;"><input type="text" id="new-tag-input" placeholder="Add tag…"><button class="btn btn-ghost btn-sm" id="add-tag-btn" type="button" style="white-space:nowrap;width:auto;">Add</button></div>
         </div>
       </div>
       <div class="card">
@@ -1070,9 +1071,9 @@ select option{background:var(--s2);}
   <div id="page-weekly" class="pc fade-in hidden">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
       <div style="display:flex;align-items:center;gap:9px;">
-        <button class="btn btn-ghost" id="wr-prev" type="button">â†</button>
+        <button class="btn btn-ghost" id="wr-prev" type="button">←</button>
         <span style="font-size:14px;font-weight:500;min-width:160px;text-align:center;" id="wr-label">Week of Nov 11</span>
-        <button class="btn btn-ghost" id="wr-next" type="button">â†’</button>
+        <button class="btn btn-ghost" id="wr-next" type="button">→</button>
       </div>
       <div style="display:flex;gap:7px;">
         <button class="btn btn-ghost btn-sm" id="wr-use-template" type="button">Use Template</button>
@@ -1098,9 +1099,9 @@ select option{background:var(--s2);}
       <div class="card" id="import-drop-card">
         <div class="card-body" style="padding:0;">
           <div id="csv-drop-zone" style="border:2px dashed var(--b2);border-radius:10px;padding:52px 24px;text-align:center;cursor:pointer;transition:all .2s;margin:20px;">
-            <div style="font-size:36px;margin-bottom:14px;">ðŸ“‚</div>
+            <div style="font-size:36px;margin-bottom:14px;">📂</div>
             <div style="font-size:15px;font-weight:600;color:var(--tp);margin-bottom:6px;">Drop your CSV file here</div>
-            <div style="font-size:13px;color:var(--tq);margin-bottom:18px;">or click to browse â€” works with any broker export</div>
+            <div style="font-size:13px;color:var(--tq);margin-bottom:18px;">or click to browse — works with any broker export</div>
             <button class="btn btn-primary" id="csv-browse-btn" type="button" style="font-size:13px;padding:9px 20px;">Browse File</button>
           </div>
           <input type="file" id="csv-file-input" accept=".csv,.txt,.tsv" style="display:none;">
@@ -1110,7 +1111,7 @@ select option{background:var(--s2);}
             <div style="flex:1;height:1px;background:var(--b1);"></div>
           </div>
           <div style="padding:0 20px 20px;">
-            <textarea id="csv-paste-area" style="width:100%;height:90px;resize:none;" placeholder="Paste your trade data hereâ€¦"></textarea>
+            <textarea id="csv-paste-area" style="width:100%;height:90px;resize:none;" placeholder="Paste your trade data here…"></textarea>
             <button class="btn btn-ghost" id="csv-paste-btn" type="button" style="margin-top:8px;width:100%;justify-content:center;">Import Pasted Data</button>
             <div style="margin-top:12px;font-size:11.5px;color:var(--tq);text-align:center;line-height:1.5;">Not on the list below? Any CSV with date, symbol and P&amp;L columns will import.</div>
           </div>
@@ -1140,11 +1141,11 @@ select option{background:var(--s2);}
       </div>
       <div style="margin-top:12px;padding:12px 14px;background:var(--s1);border:1px solid var(--b1);border-radius:8px;">
         <div style="font-size:12px;font-weight:500;color:var(--tt);margin-bottom:4px;">Supported</div>
-        <div style="font-size:11.5px;color:var(--tq);line-height:1.6;"><b style="color:var(--ts);font-weight:500;">TradingView</b> (strategy tester â€œList of tradesâ€ and paper-trading history that includes a P&amp;L column).<br>Likely to work, same column names but not tested one by one: Interactive Brokers Â· TradeStation Â· Tastytrade Â· Webull Â· NinjaTrader Â· Rithmic.</div>
+        <div style="font-size:11.5px;color:var(--tq);line-height:1.6;"><b style="color:var(--ts);font-weight:500;">TradingView</b> (strategy tester “List of trades” and paper-trading history that includes a P&amp;L column).<br>Likely to work, same column names but not tested one by one: Interactive Brokers · TradeStation · Tastytrade · Webull · NinjaTrader · Rithmic.</div>
       </div>
       <div style="margin-top:12px;padding:12px 14px;background:var(--s1);border:1px solid var(--b1);border-radius:8px;">
         <div style="font-size:12px;font-weight:500;color:var(--tt);margin-bottom:4px;">Not supported yet</div>
-        <div style="font-size:11.5px;color:var(--tq);line-height:1.6;">Excel files (.xlsx / .xls) Â· PDF statements Â· HTML reports (for example MetaTrader) Â· exports that only list order fills with no P&amp;L column (for example TradingView order history).<br>Using another broker? Tell me and I'll add its format.</div>
+        <div style="font-size:11.5px;color:var(--tq);line-height:1.6;">Excel files (.xlsx / .xls) · PDF statements · HTML reports (for example MetaTrader) · exports that only list order fills with no P&amp;L column (for example TradingView order history).<br>Using another broker? Tell me and I'll add its format.</div>
       </div>
     </div>
   </div>
@@ -1197,7 +1198,7 @@ select option{background:var(--s2);}
   <div id="page-profile" class="pc fade-in hidden">
     <div style="max-width:560px;">
       <div class="card" style="margin-bottom:13px;">
-        <div class="card-hdr"><div class="card-title">Profile</div><span class="pf-status guest" id="pf-status">Guest Â· this device only</span></div>
+        <div class="card-hdr"><div class="card-title">Profile</div><span class="pf-status guest" id="pf-status">Guest · this device only</span></div>
         <div class="card-body">
           <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
             <div class="pf-avatar" id="pf-avatar">T</div>
@@ -1217,7 +1218,7 @@ select option{background:var(--s2);}
         <div class="card-hdr"><div class="card-title">Account</div></div>
         <div class="card-body">
           <div style="font-size:12.5px;color:var(--ts);line-height:1.65;margin-bottom:6px;">Create a free account to keep your progress tied to you. BullsLedger stays free: no ads, no popups, no subscriptions.</div>
-          <div style="font-size:12px;color:var(--tq);line-height:1.6;margin-bottom:14px;">For now your journal is stored in this browser. Use Settings â†’ Export JSON for a backup.</div>
+          <div style="font-size:12px;color:var(--tq);line-height:1.6;margin-bottom:14px;">For now your journal is stored in this browser. Use Settings → Export JSON for a backup.</div>
           <div id="pf-notconfigured" class="hidden" style="padding:10px 13px;background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2);border-radius:7px;font-size:12px;color:#fbbf24;line-height:1.55;margin-bottom:14px;">Accounts aren't connected yet. Paste your Supabase URL and key into the config block at the top of the file to turn sign-in on.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary" id="pf-open-signup" type="button">Create account</button>
@@ -1250,7 +1251,7 @@ select option{background:var(--s2);}
   <div class="auth-card">
     <div class="auth-brand"><img class="auth-logo" src="data:image/png;base64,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" alt="BullsLedger"></div>
     <div class="auth-panel">
-      <button class="btn btn-ghost btn-sm auth-close" id="auth-close-btn" type="button" aria-label="Close">âœ•</button>
+      <button class="btn btn-ghost btn-sm auth-close" id="auth-close-btn" type="button" aria-label="Close">✕</button>
       <div class="auth-tabs" id="auth-tabs">
         <button class="auth-tab active" id="auth-tab-signin" type="button">Sign in</button>
         <button class="auth-tab" id="auth-tab-signup" type="button">Sign up</button>
@@ -1270,25 +1271,25 @@ select option{background:var(--s2);}
         <div class="auth-field" id="auth-f-pw">
           <label for="auth-password" id="auth-pw-label">Password</label>
           <div class="auth-pw">
-            <input type="password" id="auth-password" autocomplete="current-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢">
+            <input type="password" id="auth-password" autocomplete="current-password" placeholder="••••••••">
             <button class="auth-eye" id="auth-eye" type="button">Show</button>
           </div>
         </div>
         <div class="auth-field hidden" id="auth-f-confirm">
           <label for="auth-confirm">Confirm password</label>
-          <input type="password" id="auth-confirm" autocomplete="new-password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢">
+          <input type="password" id="auth-confirm" autocomplete="new-password" placeholder="••••••••">
         </div>
         <button class="btn btn-primary auth-submit" id="auth-submit" type="submit">Sign in</button>
       </form>
       <div class="auth-links">
         <button class="auth-link" id="auth-forgot-link" type="button">Forgot password?</button>
-        <button class="auth-link hidden" id="auth-back-link" type="button">â† Back to sign in</button>
+        <button class="auth-link hidden" id="auth-back-link" type="button">← Back to sign in</button>
       </div>
       <div class="auth-guest" id="auth-guest-row">
         <button class="auth-link" id="auth-guest-btn" type="button">Continue without an account</button>
       </div>
     </div>
-    <div class="auth-foot">Free forever Â· no ads Â· no subscriptions</div>
+    <div class="auth-foot">Free forever · no ads · no subscriptions</div>
   </div>
 </div>
 
@@ -1300,7 +1301,7 @@ select option{background:var(--s2);}
         <div class="modal-title" style="color:#aeb8ff;">BullsLedger Community</div>
         <div style="font-size:11.5px;color:var(--tq);margin-top:2px;">Connect, learn, and trade together</div>
       </div>
-      <button class="btn btn-ghost btn-sm" id="close-community-btn" type="button">âœ•</button>
+      <button class="btn btn-ghost btn-sm" id="close-community-btn" type="button">✕</button>
     </div>
     <div class="modal-body" style="padding:0;">
       <div style="padding:18px 20px;background:rgba(88,101,242,0.06);border-bottom:1px solid var(--b1);">
@@ -1316,9 +1317,9 @@ select option{background:var(--s2);}
       </div>
       <div style="padding:18px 20px;">
         <div style="font-size:12.5px;font-weight:600;color:var(--tp);margin-bottom:8px;">Inside the server</div>
-        <div style="font-size:12px;color:var(--tt);line-height:1.75;margin-bottom:16px;">â€¢ Community conversations and trader support<br>â€¢ BullsLedger updates and announcements<br>â€¢ Feedback, ideas, and feature discussions</div>
+        <div style="font-size:12px;color:var(--tt);line-height:1.75;margin-bottom:16px;">• Community conversations and trader support<br>• BullsLedger updates and announcements<br>• Feedback, ideas, and feature discussions</div>
         <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-          <a href="https://discord.gg/CUCRxNbx3y" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="color:#aeb8ff;border-color:rgba(88,101,242,0.38);background:rgba(88,101,242,0.08);">Join Discord â†—</a>
+          <a href="https://discord.gg/CUCRxNbx3y" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" style="color:#aeb8ff;border-color:rgba(88,101,242,0.38);background:rgba(88,101,242,0.08);">Join Discord ↗</a>
         </div>
         <div style="font-size:10.5px;color:var(--tq);text-align:center;margin-top:10px;">BullsLedger stays free for everyone.</div>
       </div>
@@ -1334,19 +1335,19 @@ select option{background:var(--s2);}
         <div class="modal-title" style="color:#4ade80;">Support BullsLedger</div>
         <div style="font-size:11.5px;color:var(--tq);margin-top:2px;">Every contribution keeps this 100% free</div>
       </div>
-      <button class="btn btn-ghost btn-sm" id="close-support-btn" type="button">âœ•</button>
+      <button class="btn btn-ghost btn-sm" id="close-support-btn" type="button">✕</button>
     </div>
     <div class="modal-body" style="padding:0;">
 
       <!-- Mission statement -->
       <div style="padding:18px 20px;background:rgba(74,222,128,0.04);border-bottom:1px solid var(--b1);">
         <div style="display:flex;gap:10px;align-items:flex-start;">
-          <div style="font-size:20px;flex-shrink:0;">ðŸ“–</div>
+          <div style="font-size:20px;flex-shrink:0;">📖</div>
           <div>
             <div style="font-size:13px;font-weight:600;color:var(--tp);margin-bottom:5px;">Where your contribution goes</div>
             <div style="font-size:12.5px;color:var(--ts);line-height:1.65;">
-              BullsLedger was built from scratch as a 100% free trading journal â€” no ads, no popups, no subscriptions, no paywalls. Every feature is available to everyone.<br><br>
-              Contributions go directly toward purchasing a custom domain, better hosting infrastructure, and professional development to expand BullsLedger into a full-scale platform. You're not donating â€” you're investing in a tool built for traders, by a trader.
+              BullsLedger was built from scratch as a 100% free trading journal — no ads, no popups, no subscriptions, no paywalls. Every feature is available to everyone.<br><br>
+              Contributions go directly toward purchasing a custom domain, better hosting infrastructure, and professional development to expand BullsLedger into a full-scale platform. You're not donating — you're investing in a tool built for traders, by a trader.
             </div>
           </div>
         </div>
@@ -1359,7 +1360,7 @@ select option{background:var(--s2);}
         <!-- Bitcoin -->
         <div style="margin-bottom:12px;">
           <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;">
-            <div style="width:22px;height:22px;border-radius:5px;background:#f7931a22;border:1px solid #f7931a33;display:flex;align-items:center;justify-content:center;font-size:12px;">â‚¿</div>
+            <div style="width:22px;height:22px;border-radius:5px;background:#f7931a22;border:1px solid #f7931a33;display:flex;align-items:center;justify-content:center;font-size:12px;">₿</div>
             <span style="font-size:12.5px;font-weight:500;color:var(--tp);">Bitcoin</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:9px 12px;">
@@ -1371,7 +1372,7 @@ select option{background:var(--s2);}
         <!-- Solana -->
         <div style="margin-bottom:12px;">
           <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;">
-            <div style="width:22px;height:22px;border-radius:5px;background:#9945ff22;border:1px solid #9945ff33;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9945ff;font-weight:700;">â—Ž</div>
+            <div style="width:22px;height:22px;border-radius:5px;background:#9945ff22;border:1px solid #9945ff33;display:flex;align-items:center;justify-content:center;font-size:11px;color:#9945ff;font-weight:700;">◎</div>
             <span style="font-size:12.5px;font-weight:500;color:var(--tp);">Solana</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:9px 12px;">
@@ -1383,7 +1384,7 @@ select option{background:var(--s2);}
         <!-- Ethereum -->
         <div style="margin-bottom:4px;">
           <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;">
-            <div style="width:22px;height:22px;border-radius:5px;background:#627eea22;border:1px solid #627eea33;display:flex;align-items:center;justify-content:center;font-size:12px;color:#627eea;font-weight:700;">Îž</div>
+            <div style="width:22px;height:22px;border-radius:5px;background:#627eea22;border:1px solid #627eea33;display:flex;align-items:center;justify-content:center;font-size:12px;color:#627eea;font-weight:700;">Ξ</div>
             <span style="font-size:12.5px;font-weight:500;color:var(--tp);">Ethereum</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--b2);border-radius:6px;padding:9px 12px;">
@@ -1394,7 +1395,7 @@ select option{background:var(--s2);}
       </div>
 
       <div style="padding:14px 20px 20px;border-top:1px solid var(--b1);text-align:center;">
-        <div style="font-size:11.5px;color:var(--tq);line-height:1.6;">Thank you for believing in a free, independent trading tool.<br>Every contribution â€” no matter the size â€” matters. ðŸ™</div>
+        <div style="font-size:11.5px;color:var(--tq);line-height:1.6;">Thank you for believing in a free, independent trading tool.<br>Every contribution — no matter the size — matters. 🙏</div>
       </div>
 
     </div>
@@ -1406,11 +1407,11 @@ select option{background:var(--s2);}
   <div class="modal">
     <div class="modal-hdr">
       <span class="modal-title" id="modal-trade-title">Log Trade</span>
-      <button class="btn btn-ghost btn-sm" id="close-trade-modal-btn" type="button">âœ•</button>
+      <button class="btn btn-ghost btn-sm" id="close-trade-modal-btn" type="button">✕</button>
     </div>
     <div class="modal-body">
       <div class="frow" style="margin-bottom:11px;">
-        <div class="fgrp"><label class="flbl">Symbol *</label><input type="text" id="t-sym" placeholder="NQ, ES, AAPLâ€¦" style="text-transform:uppercase;"></div>
+        <div class="fgrp"><label class="flbl">Symbol *</label><input type="text" id="t-sym" placeholder="NQ, ES, AAPL…" style="text-transform:uppercase;"></div>
         <div class="fgrp"><label class="flbl">Date *</label><input type="date" id="t-date"></div>
       </div>
       <div class="frow frow3" style="margin-bottom:11px;">
@@ -1424,7 +1425,7 @@ select option{background:var(--s2);}
         <div class="fgrp"><label class="flbl">Size</label><input type="number" id="t-size" step="0.01" placeholder="1"></div>
       </div>
       <div class="frow" style="margin-bottom:11px;">
-        <div class="fgrp"><label class="flbl">P&L ($) *</label><input type="number" id="t-pnl" step="0.01" placeholder="+500 or âˆ’200"></div>
+        <div class="fgrp"><label class="flbl">P&L ($) *</label><input type="number" id="t-pnl" step="0.01" placeholder="+500 or −200"></div>
         <div class="fgrp"><label class="flbl">R:R</label><input type="number" id="t-rr" step="0.01" placeholder="2.5"></div>
       </div>
       <div class="fgrp" style="margin-bottom:11px;">
@@ -1436,7 +1437,7 @@ select option{background:var(--s2);}
         <div style="display:flex;gap:5px;flex-wrap:wrap;" id="modal-emo"></div>
         <div id="modal-emo-panel" class="hidden"></div>
       </div>
-      <div class="fgrp" style="margin-bottom:11px;"><label class="flbl">Notes</label><textarea class="notes-editor" id="t-notes" placeholder="Entry rationaleâ€¦" style="min-height:70px;"></textarea></div>
+      <div class="fgrp" style="margin-bottom:11px;"><label class="flbl">Notes</label><textarea class="notes-editor" id="t-notes" placeholder="Entry rationale…" style="min-height:70px;"></textarea></div>
       <div class="fgrp">
         <label class="flbl">Chart Screenshot (optional)</label>
         <div id="screenshot-area" style="border:1px dashed var(--b2);border-radius:6px;padding:12px;text-align:center;cursor:pointer;transition:border-color .15s;min-height:60px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--tq);font-size:12px;">
@@ -1446,7 +1447,7 @@ select option{background:var(--s2);}
         <input type="file" id="screenshot-file" accept="image/*" style="display:none;">
         <div id="screenshot-preview" style="display:none;margin-top:8px;position:relative;">
           <img id="screenshot-img" style="width:100%;border-radius:5px;border:1px solid var(--b1);max-height:200px;object-fit:contain;" src="" alt="Chart">
-          <button type="button" id="screenshot-remove" style="position:absolute;top:5px;right:5px;background:rgba(0,0,0,.6);border:none;color:#fff;border-radius:4px;padding:3px 7px;font-size:11px;cursor:pointer;">âœ• Remove</button>
+          <button type="button" id="screenshot-remove" style="position:absolute;top:5px;right:5px;background:rgba(0,0,0,.6);border:none;color:#fff;border-radius:4px;padding:3px 7px;font-size:11px;cursor:pointer;">✕ Remove</button>
         </div>
       </div>
     </div>
@@ -1472,13 +1473,13 @@ select option{background:var(--s2);}
 <!-- RULE BROKEN popup -->
 <div class="overlay hidden" id="modal-break" style="z-index:450;">
   <div class="confirm-box brk-box" role="alertdialog" aria-labelledby="brk-title">
-    <div class="brk-ic">âš ï¸</div>
+    <div class="brk-ic">⚠️</div>
     <div class="brk-t" id="brk-title">You broke one of your rules</div>
     <div class="brk-rule" id="brk-rule"></div>
     <div class="brk-detail" id="brk-detail"></div>
     <div class="brk-why" id="brk-why"></div>
     <div class="brk-bar"><i id="brk-bar"></i></div>
-    <button class="btn btn-primary" id="brk-ok" type="button" disabled style="width:100%;justify-content:center;padding:11px;">â€¦</button>
+    <button class="btn btn-primary" id="brk-ok" type="button" disabled style="width:100%;justify-content:center;padding:11px;">…</button>
   </div>
 </div>
 <div id="ach-host" aria-live="polite"></div>
@@ -1490,14 +1491,14 @@ select option{background:var(--s2);}
 (function(){
 'use strict';
 
-// â”€â”€ STORAGE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── STORAGE ──────────────────────────────────────────────
 var K={T:'forge_trades',N:'forge_notes',S:'forge_settings',P:'forge_psych',PR:'forge_prop'};
 function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
 var storageWarned = false;
 function sd(k, v) {
   try { localStorage.setItem(k, JSON.stringify(v)); }
   catch (e) {
-    if (!storageWarned) { storageWarned = true; try { toast('âš  Could not save: browser storage is full. Export a backup in Settings.'); } catch (x) {} }
+    if (!storageWarned) { storageWarned = true; try { toast('⚠ Could not save: browser storage is full. Export a backup in Settings.'); } catch (x) {} }
     console.warn('[BullsLedger] save failed for', k, e); return false;
   }
   schedBadges();
@@ -1505,7 +1506,7 @@ function sd(k, v) {
   return true;
 }
 
-// â”€â”€ Update safety â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── Update safety ──────────────────────────────────────────────────────────
 // Your data lives in this browser under the "forge_*" keys. A new app version replaces the CODE only, so the data
 // stays, as long as (1) the keys keep their names (they never change) and (2) the site address stays the same.
 // Any future data change goes through migrate(): it first copies everything into forge_backup_before_vN, then upgrades
@@ -1550,7 +1551,7 @@ var psychLog=ld(K.P,[]);
 var propCfg=ld(K.PR,{name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30});
 var rules=ld('forge_rules',[]);var breaks=ld('forge_breaks',[]);
 
-// â”€â”€ CLOUD JOURNAL SYNC â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CLOUD JOURNAL SYNC ─────────────────────────────────────────────────────
 var cloudSyncUserId = '';
 var cloudSyncTimer = null;
 var cloudSyncBusy = false;
@@ -1663,7 +1664,7 @@ function clearJournalLocal() {
   propCfg={name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30};
 }
 
-// â”€â”€ SAMPLE DATA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── SAMPLE DATA ───────────────────────────────────────────
 function genSample(){
   if(trades.length>0)return;
   var syms=['NQ','ES','MNQ','AAPL','TSLA','NVDA','SPY','QQQ','EURUSD','BTC'];
@@ -1691,7 +1692,7 @@ function genSample(){
   sd(K.T,trades);
   notes=[
     {id:'n1',title:'Week 1 Review',date:'2026-09-07',content:'Strong week. FOMO entries on fast moves hurt. Best trade: NQ breakout on Tuesday, 2.3R. Worst: chasing TSLA after news. Rule: never trade within 5 mins of news.'},
-    {id:'n2',title:'Revenge Trading Pattern',date:'2026-09-14',content:'Revenge trade after two consecutive losses every time. Need a 2-loss rule â€” session over after two losses.'},
+    {id:'n2',title:'Revenge Trading Pattern',date:'2026-09-14',content:'Revenge trade after two consecutive losses every time. Need a 2-loss rule — session over after two losses.'},
     {id:'n3',title:'NQ Strategy Notes',date:'2026-09-20',content:'Best NQ breakout conditions:\n- After 9:30 open, 30min consolidation\n- Volume spike on the break\n- VIX under 20\n- Clear HTF trend'}
   ];
   sd(K.N,notes);
@@ -1703,41 +1704,41 @@ function genSample(){
   }
   sd(K.P,psychLog);
 }
-// genSample(); // disabled â€” start fresh
+// genSample(); // disabled — start fresh
 
-// â”€â”€ EMOTION ADVICE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── EMOTION ADVICE ────────────────────────────────────────
 var EMO_ADVICE={
-  Focused:{emoji:'ðŸŽ¯',msg:"You're in the right state. Your edge works when you execute it consistently.",warn:"Stick to your plan. Don't add size just because it feels easy.",type:'ok',
-    quotes:["\"The market doesn't care how focused you feel â€” it only rewards what you execute.\"","\"Discipline is choosing between what you want now and what you want most.\"","\"Plan the trade, trade the plan. Focus is what makes that possible.\""]},
-  Calm:{emoji:'ðŸ˜Œ',msg:"Calm is one of the best states to enter the market with. You'll see setups clearly.",warn:"One risk: calm can drift into passive. Stay active on your setups.",type:'ok',
-    quotes:["\"The goal of a successful trader is to make the best trades. Money is secondary.\" â€” Alexander Elder","\"In trading, the calmest mind usually wins â€” not the fastest.\"","\"Patience is not the ability to wait, but the ability to keep a good attitude while waiting.\""]},
-  Excited:{emoji:'âš¡',msg:"Excitement before the open often comes from expecting a big move. That expectation is dangerous.",warn:"Reduce planned size by 25%. Excited traders overtrade and chase entries.",type:'caution',
-    quotes:["\"The market is a device for transferring money from the impatient to the patient.\" â€” Warren Buffett","\"Excitement is not a strategy. Your checklist is.\"","\"The four most dangerous words in trading: this time it's different.\" â€” Sir John Templeton"]},
-  Anxious:{emoji:'ðŸ˜°',msg:"Anxiety usually means your size is too large or you haven't reset after recent losses.",warn:"Drop to minimum size today. Anxiety causes early exits on winners and late exits on losers.",type:'caution',
-    quotes:["\"Risk comes from not knowing what you're doing.\" â€” Warren Buffett","\"If you can't sleep at night because of your position size, it's too big.\" â€” Jesse Livermore","\"The trader's biggest enemy isn't the market â€” it's the anxiety of being wrong.\""]},
-  Frustrated:{emoji:'ðŸ˜¤',msg:"Frustration is loss of control. Something went wrong and you haven't processed it yet.",warn:"Do not open a trade. Take 30 mins away from the screen. Frustrated traders force setups.",type:'danger',
-    quotes:["\"He who angers you, controls you.\" â€” Elizabeth Kenny","\"The market can stay irrational longer than you can stay solvent.\" â€” John Maynard Keynes","\"Never trade angry. The market will always be there tomorrow â€” your capital might not be.\""]},
-  Tired:{emoji:'ðŸ˜´',msg:"Fatigue degrades decision-making in ways you can't feel in the moment.",warn:"Cut size in half. Set hard stops before every entry. Better option: skip today.",type:'danger',
-    quotes:["\"Amateurs think about how much money they can make. Professionals think about how much they can lose.\" â€” Jack Schwager","\"The best trade is sometimes the one you don't take.\"","\"A tired trader with a strategy is still a liability.\""]},
-  Confident:{emoji:'ðŸ’ª',msg:"Confidence after a good run is earned â€” but it's also when traders give back profits by risking too much.",warn:"Keep sizing exactly the same. The market doesn't care about your streak.",type:'caution',
-    quotes:["\"The moment you feel invincible is the moment the market humbles you.\"","\"Pride goes before a margin call.\"","\"Stay consistent in good times â€” that's when most traders get careless.\""]},
-  Revenge:{emoji:'ðŸ˜¡',msg:"You're about to try to get money back from the market. The market does not owe you anything.",warn:"Close this journal. Walk away. Revenge trading almost always results in a second larger loss. Come back tomorrow.",type:'danger',
-    quotes:["\"The market is not your enemy, and revenge is not a strategy.\"","\"Cut your losses short and let your profits run â€” never the other way around.\" â€” Jesse Livermore","\"The desire to get even is what destroys most trading accounts, not the first loss.\""]},
-  Disciplined:{emoji:'ðŸ§˜',msg:"You're following your plan instead of your mood. This is the state that compounds.",warn:"Protect it: take only your A+ setups and stop when your daily rules say stop.",type:'ok',
+  Focused:{emoji:'🎯',msg:"You're in the right state. Your edge works when you execute it consistently.",warn:"Stick to your plan. Don't add size just because it feels easy.",type:'ok',
+    quotes:["\"The market doesn't care how focused you feel — it only rewards what you execute.\"","\"Discipline is choosing between what you want now and what you want most.\"","\"Plan the trade, trade the plan. Focus is what makes that possible.\""]},
+  Calm:{emoji:'😌',msg:"Calm is one of the best states to enter the market with. You'll see setups clearly.",warn:"One risk: calm can drift into passive. Stay active on your setups.",type:'ok',
+    quotes:["\"The goal of a successful trader is to make the best trades. Money is secondary.\" — Alexander Elder","\"In trading, the calmest mind usually wins — not the fastest.\"","\"Patience is not the ability to wait, but the ability to keep a good attitude while waiting.\""]},
+  Excited:{emoji:'⚡',msg:"Excitement before the open often comes from expecting a big move. That expectation is dangerous.",warn:"Reduce planned size by 25%. Excited traders overtrade and chase entries.",type:'caution',
+    quotes:["\"The market is a device for transferring money from the impatient to the patient.\" — Warren Buffett","\"Excitement is not a strategy. Your checklist is.\"","\"The four most dangerous words in trading: this time it's different.\" — Sir John Templeton"]},
+  Anxious:{emoji:'😰',msg:"Anxiety usually means your size is too large or you haven't reset after recent losses.",warn:"Drop to minimum size today. Anxiety causes early exits on winners and late exits on losers.",type:'caution',
+    quotes:["\"Risk comes from not knowing what you're doing.\" — Warren Buffett","\"If you can't sleep at night because of your position size, it's too big.\" — Jesse Livermore","\"The trader's biggest enemy isn't the market — it's the anxiety of being wrong.\""]},
+  Frustrated:{emoji:'😤',msg:"Frustration is loss of control. Something went wrong and you haven't processed it yet.",warn:"Do not open a trade. Take 30 mins away from the screen. Frustrated traders force setups.",type:'danger',
+    quotes:["\"He who angers you, controls you.\" — Elizabeth Kenny","\"The market can stay irrational longer than you can stay solvent.\" — John Maynard Keynes","\"Never trade angry. The market will always be there tomorrow — your capital might not be.\""]},
+  Tired:{emoji:'😴',msg:"Fatigue degrades decision-making in ways you can't feel in the moment.",warn:"Cut size in half. Set hard stops before every entry. Better option: skip today.",type:'danger',
+    quotes:["\"Amateurs think about how much money they can make. Professionals think about how much they can lose.\" — Jack Schwager","\"The best trade is sometimes the one you don't take.\"","\"A tired trader with a strategy is still a liability.\""]},
+  Confident:{emoji:'💪',msg:"Confidence after a good run is earned — but it's also when traders give back profits by risking too much.",warn:"Keep sizing exactly the same. The market doesn't care about your streak.",type:'caution',
+    quotes:["\"The moment you feel invincible is the moment the market humbles you.\"","\"Pride goes before a margin call.\"","\"Stay consistent in good times — that's when most traders get careless.\""]},
+  Revenge:{emoji:'😡',msg:"You're about to try to get money back from the market. The market does not owe you anything.",warn:"Close this journal. Walk away. Revenge trading almost always results in a second larger loss. Come back tomorrow.",type:'danger',
+    quotes:["\"The market is not your enemy, and revenge is not a strategy.\"","\"Cut your losses short and let your profits run — never the other way around.\" — Jesse Livermore","\"The desire to get even is what destroys most trading accounts, not the first loss.\""]},
+  Disciplined:{emoji:'🧘',msg:"You're following your plan instead of your mood. This is the state that compounds.",warn:"Protect it: take only your A+ setups and stop when your daily rules say stop.",type:'ok',
     quotes:["\"Consistency beats intensity, one rule-following trade at a time.\"","\"The plan is the edge. Your job is to execute it.\"","\"Boring and profitable beats exciting and broke.\""]},
-  Bored:{emoji:'ðŸ¥±',msg:"Boredom makes you trade just to feel something. The market isn't obliged to give you a setup.",warn:"No A+ setup, no trade. Take a walk, review old trades, or journal instead.",type:'caution',
+  Bored:{emoji:'🥱',msg:"Boredom makes you trade just to feel something. The market isn't obliged to give you a setup.",warn:"No A+ setup, no trade. Take a walk, review old trades, or journal instead.",type:'caution',
     quotes:["\"No setup, no trade. Waiting is a position.\"","\"Overtrading is boredom with a margin account.\"","\"Fewer, better trades.\""]},
-  Greedy:{emoji:'ðŸ¤‘',msg:"Greed shows up as oversized positions, moved targets and refusing to take profit.",warn:"Keep size and targets exactly as planned. Taking the planned profit is a win, not a missed opportunity.",type:'danger',
+  Greedy:{emoji:'🤑',msg:"Greed shows up as oversized positions, moved targets and refusing to take profit.",warn:"Keep size and targets exactly as planned. Taking the planned profit is a win, not a missed opportunity.",type:'danger',
     quotes:["\"Planned targets get paid. Moved targets get stopped out.\"","\"Your target was a plan. Moving it is a feeling.\"","\"Missed profit is cheaper than a blown account.\""]},
-  FOMO:{emoji:'ðŸ˜±',msg:"Fear of missing out leads to chasing price after the move already happened.",warn:"If you didn't plan the trade before it moved, it's not your setup. Let it go.",type:'caution',
+  FOMO:{emoji:'😱',msg:"Fear of missing out leads to chasing price after the move already happened.",warn:"If you didn't plan the trade before it moved, it's not your setup. Let it go.",type:'caution',
     quotes:["\"There will always be another trade. There is only one you.\"","\"Chasing a move that's already happened is how traders buy tops and sell bottoms.\"","\"FOMO is expensive. Missing a trade costs nothing. Chasing one can cost everything.\""]}
 };
 var EMO_LIST=['Focused','Calm','Excited','Anxious','Frustrated','Tired','Confident','Revenge','Disciplined','Bored','Greedy'];
-var EMO_EMOJIS={Focused:'ðŸŽ¯',Calm:'ðŸ˜Œ',Excited:'âš¡',Anxious:'ðŸ˜°',Frustrated:'ðŸ˜¤',Tired:'ðŸ˜´',Confident:'ðŸ’ª',Revenge:'ðŸ˜¡',Disciplined:'ðŸ§˜',Bored:'ðŸ¥±',Greedy:'ðŸ¤‘'};
+var EMO_EMOJIS={Focused:'🎯',Calm:'😌',Excited:'⚡',Anxious:'😰',Frustrated:'😤',Tired:'😴',Confident:'💪',Revenge:'😡',Disciplined:'🧘',Bored:'🥱',Greedy:'🤑'};
 var TRADE_EMOS=['Focused','Calm','Excited','Anxious','Confident','Revenge','FOMO','Tired','Disciplined','Bored','Greedy'];
-var TRADE_EMO_EMOJIS={Focused:'ðŸŽ¯',Calm:'ðŸ˜Œ',Excited:'âš¡',Anxious:'ðŸ˜°',Confident:'ðŸ’ª',Revenge:'ðŸ˜¡',FOMO:'ðŸ˜±',Tired:'ðŸ˜´',Disciplined:'ðŸ§˜',Bored:'ðŸ¥±',Greedy:'ðŸ¤‘'};
+var TRADE_EMO_EMOJIS={Focused:'🎯',Calm:'😌',Excited:'⚡',Anxious:'😰',Confident:'💪',Revenge:'😡',FOMO:'😱',Tired:'😴',Disciplined:'🧘',Bored:'🥱',Greedy:'🤑'};
 
-// â”€â”€ STATE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── STATE ─────────────────────────────────────────────────
 var currentPage='dashboard';
 var ecMode='all';
 var sortField='date',sortDir=-1;
@@ -1751,15 +1752,15 @@ var calY=new Date().getFullYear(),calM=new Date().getMonth();
 var confirmCb=null;
 var charts={};
 
-// â”€â”€ HELPERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function fmt(n,d){if(n==null)return'â€”';d=d===undefined?2:d;var v=parseFloat(n);var s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return(v>=0?'+':'-')+'$'+s;}
-function fmtD(s){if(!s)return'â€”';return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
-function fmtDs(s){if(!s)return'â€”';return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+// ── HELPERS ───────────────────────────────────────────────
+function fmt(n,d){if(n==null)return'—';d=d===undefined?2:d;var v=parseFloat(n);var s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return(v>=0?'+':'-')+'$'+s;}
+function fmtD(s){if(!s)return'—';return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function fmtDs(s){if(!s)return'—';return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});}
 function cc(v){return parseFloat(v)>0?'pnl-pos':parseFloat(v)<0?'pnl-neg':'neutral';}
 function $(id){return document.getElementById(id);}
 function toast(msg){var el=$('toast');el.textContent=msg;el.style.opacity='1';el.style.transform='translateX(-50%) translateY(0)';clearTimeout(toast._t);toast._t=setTimeout(function(){el.style.opacity='0';el.style.transform='translateX(-50%) translateY(16px)';},2400);}
 
-// â”€â”€ CONFIRM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CONFIRM ───────────────────────────────────────────────
 function confirm(msg,label,cb){
   $('confirm-msg').textContent=msg;
   $('confirm-ok-btn').textContent=label||'Confirm';
@@ -1768,7 +1769,7 @@ function confirm(msg,label,cb){
 }
 function closeConfirm(){$('modal-confirm').classList.add('hidden');confirmCb=null;}
 
-// â”€â”€ STATS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── STATS ─────────────────────────────────────────────────
 function stats(ts){
   if(!ts||!ts.length)return{total:0,totalPnl:0,winRate:0,wins:0,losses:0,be:0,avgWin:0,avgLoss:0,pf:0,best:0,worst:0,avgRR:0,maxDD:0,streak:{cur:0,type:'',max:0}};
   var wins=ts.filter(function(t){return t.result==='Win';}),losses=ts.filter(function(t){return t.result==='Loss';});
@@ -1802,10 +1803,10 @@ function dailyMap(){
   var m={};trades.forEach(function(t){m[t.date]=(m[t.date]||0)+t.pnl;});return m;
 }
 
-// â”€â”€ CHARTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CHARTS ────────────────────────────────────────────────
 var chartsPending=false;
 // Chart.js loads asynchronously from <head> so a slow CDN can no longer block the whole page.
-// Until it arrives the chart boxes say "Loading chartsâ€¦"; when it arrives the current page is redrawn.
+// Until it arrives the chart boxes say "Loading charts…"; when it arrives the current page is redrawn.
 window.__chartReady=function(){ if(chartsPending||window.__chartFailed){chartsPending=false;try{showPage(currentPage);}catch(e){}} };
 function mkChart(id,type,data,opts){
   if(charts[id]){try{charts[id].destroy();}catch(e){}}
@@ -1813,7 +1814,7 @@ function mkChart(id,type,data,opts){
   opts=opts||{};
   if(typeof Chart==='undefined'){
     chartsPending=!window.__chartFailed;
-    if(ctx.parentNode)ctx.parentNode.setAttribute('data-msg',window.__chartFailed?'Charts unavailable: the chart library could not be loaded':'Loading chartsâ€¦');
+    if(ctx.parentNode)ctx.parentNode.setAttribute('data-msg',window.__chartFailed?'Charts unavailable: the chart library could not be loaded':'Loading charts…');
     return;
   }
   if(ctx.parentNode)ctx.parentNode.removeAttribute('data-msg');
@@ -1829,7 +1830,7 @@ function mkChart(id,type,data,opts){
   return charts[id];
 }
 
-// â”€â”€ NAVIGATION â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── NAVIGATION ────────────────────────────────────────────
 var PAGE_TITLES={
   profile:'Profile',
   rules:'My Rules',
@@ -1885,7 +1886,7 @@ function showPage(name){
   });
 }
 
-// â”€â”€ DASHBOARD â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── DASHBOARD ─────────────────────────────────────────────
 function renderDash(){
   // FIX 2: the empty state used to overwrite #page-dashboard's innerHTML, which destroyed the dashboard
   // markup; after an import the "restore" line then called showPage() -> renderDash() forever (stack overflow).
@@ -1898,7 +1899,7 @@ function renderDash(){
       emptyEl=document.createElement('div');
       emptyEl.id='dash-empty';
       emptyEl.className='empty-state';
-      emptyEl.innerHTML='<div class="empty-icon">ðŸ“ˆ</div>'+
+      emptyEl.innerHTML='<div class="empty-icon">📈</div>'+
         '<div class="empty-title">No trades yet</div>'+
         '<div class="empty-desc">Log your first trade to start tracking your performance, equity curve, and analytics.</div>'+
         '<button class="btn btn-primary" id="empty-dash-add" type="button">Log your first trade</button>';
@@ -1909,13 +1910,13 @@ function renderDash(){
   }
   pg.classList.remove('dash-empty-mode');
   if(emptyEl)emptyEl.remove();
-  // FIX 2: safety net â€” never recurse; just report if the markup is somehow missing
+  // FIX 2: safety net — never recurse; just report if the markup is somehow missing
   if(!$('dash-metrics')){console.error('[BullsLedger] dashboard markup missing');return;}
   var s=stats(trades);
   $('dash-metrics').innerHTML=
     '<div class="metric"><div class="metric-label">Total P&L</div><div class="metric-val '+cc(s.totalPnl)+' mono">'+fmt(s.totalPnl)+'</div><div class="metric-sub">'+s.total+' trades</div></div>'+
-    '<div class="metric"><div class="metric-label">Win Rate</div><div class="metric-val mono">'+s.winRate.toFixed(1)+'<span style="font-size:13px;color:var(--tt);">%</span></div><div class="metric-sub">'+s.wins+'W Â· '+s.losses+'L Â· '+s.be+'BE</div></div>'+
-    '<div class="metric"><div class="metric-label">Profit Factor</div><div class="metric-val mono '+(s.pf>=1.5?'pnl-pos':s.pf>0&&s.pf<1?'pnl-neg':'')+'">'+(!isFinite(s.pf)?'âˆž':s.pf.toFixed(2))+'</div><div class="metric-sub">â‰¥ 1.5 is healthy</div></div>'+
+    '<div class="metric"><div class="metric-label">Win Rate</div><div class="metric-val mono">'+s.winRate.toFixed(1)+'<span style="font-size:13px;color:var(--tt);">%</span></div><div class="metric-sub">'+s.wins+'W · '+s.losses+'L · '+s.be+'BE</div></div>'+
+    '<div class="metric"><div class="metric-label">Profit Factor</div><div class="metric-val mono '+(s.pf>=1.5?'pnl-pos':s.pf>0&&s.pf<1?'pnl-neg':'')+'">'+(!isFinite(s.pf)?'∞':s.pf.toFixed(2))+'</div><div class="metric-sub">≥ 1.5 is healthy</div></div>'+
     '<div class="metric"><div class="metric-label">Avg Win / Loss</div><div class="metric-val mono" style="font-size:16px;">'+fmt(s.avgWin,0)+' / '+fmt(s.avgLoss,0)+'</div><div class="metric-sub">Avg R:R '+s.avgRR.toFixed(2)+'</div></div>'+
     '<div class="metric"><div class="metric-label">Max Drawdown</div><div class="metric-val pnl-neg mono">'+fmt(-s.maxDD)+'</div><div class="metric-sub">From peak equity</div></div>'+
     '<div class="metric"><div class="metric-label">Streak</div><div class="metric-val mono '+(s.streak.type==='Win'?'pnl-pos':s.streak.type==='Loss'?'pnl-neg':'')+'">'+s.streak.cur+'<span style="font-size:13px;color:var(--tt);"> '+esc(s.streak.type)+'</span></div><div class="metric-sub">Best: '+s.streak.max+'</div></div>';
@@ -1952,7 +1953,7 @@ function renderDash(){
   $('recent-mini').innerHTML=rec.length===0?'<div class="tbl-empty">No trades yet.</div>':rec.map(function(t){return'<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--b1);font-size:12px;"><div style="display:flex;gap:7px;"><span style="font-weight:500;color:var(--tp);">'+esc(t.symbol)+'</span><span style="color:var(--tq);">'+fmtDs(t.date)+'</span></div><span class="'+cc(t.pnl)+' mono">'+fmt(t.pnl)+'</span></div>';}).join('');
 }
 
-// â”€â”€ TRADES TABLE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── TRADES TABLE ──────────────────────────────────────────
 function getFiltered(){
   var q=($('trade-search')?$('trade-search').value:'').toLowerCase();
   var side=$('f-side')?$('f-side').value:'';
@@ -1980,8 +1981,8 @@ function renderTrades(){
     if(ts.length===0){
       var noFilter=!($('trade-search').value||$('f-side').value||$('f-result').value||$('f-session').value);
       empty.innerHTML=noFilter
-        ?'<div class="empty-state"><div class="empty-icon">ðŸ“‹</div><div class="empty-title">No trades logged</div><div class="empty-desc">Start logging your trades to track your performance and spot patterns.</div><button class="btn btn-primary" id="empty-trades-add" type="button">Log first trade</button></div>'
-        :'<div class="empty-state"><div class="empty-icon">ðŸ”</div><div class="empty-title">No trades match</div><div class="empty-desc">Try adjusting your filters to see more results.</div></div>';
+        ?'<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">No trades logged</div><div class="empty-desc">Start logging your trades to track your performance and spot patterns.</div><button class="btn btn-primary" id="empty-trades-add" type="button">Log first trade</button></div>'
+        :'<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-title">No trades match</div><div class="empty-desc">Try adjusting your filters to see more results.</div></div>';
       var btn=$('empty-trades-add');if(btn)btn.addEventListener('click',openAddTrade);
     }
   }
@@ -1992,12 +1993,12 @@ function renderTrades(){
       '<td style="font-weight:500;color:var(--tp);">'+esc(t.symbol)+'</td>'+
       '<td><span class="badge '+(t.side==='Long'?'bp':'bl')+'">'+esc(t.side)+'</span></td>'+
       '<td class="'+cc(t.pnl)+' mono" style="font-weight:500;">'+fmt(t.pnl)+'</td>'+
-      '<td class="'+(parseFloat(t.rr)>=0?'neutral':'pnl-neg')+' mono">'+(t.rr?esc(t.rr)+'R':'â€”')+'</td>'+
-      '<td class="col-m"><span class="sess '+sClass+'">'+esc(t.session||'â€”')+'</span></td>'+
-      '<td class="col-m" style="color:var(--tt);font-size:11.5px;">'+esc(t.setup||'â€”')+'</td>'+
+      '<td class="'+(parseFloat(t.rr)>=0?'neutral':'pnl-neg')+' mono">'+(t.rr?esc(t.rr)+'R':'—')+'</td>'+
+      '<td class="col-m"><span class="sess '+sClass+'">'+esc(t.session||'—')+'</span></td>'+
+      '<td class="col-m" style="color:var(--tt);font-size:11.5px;">'+esc(t.setup||'—')+'</td>'+
       '<td><span class="badge '+(t.result==='Win'?'bp':t.result==='Loss'?'bl':'bn')+'">'+esc(t.result)+'</span></td>'+
       '<td class="col-m">'+tagPills(t.tags)+'</td>'+
-      '<td class="col-m">'+(t.screenshot?'<span title="Has screenshot" style="font-size:13px;cursor:pointer;" class="view-ss-btn" data-id="'+esc(t.id)+'">ðŸ–¼</span>':'')+'</td>'+
+      '<td class="col-m">'+(t.screenshot?'<span title="Has screenshot" style="font-size:13px;cursor:pointer;" class="view-ss-btn" data-id="'+esc(t.id)+'">🖼</span>':'')+'</td>'+
       '<td><div style="display:flex;gap:5px;">'+
         '<button class="btn btn-ghost btn-sm edit-trade-btn" data-id="'+esc(t.id)+'" type="button">Edit</button>'+
         '<button class="btn btn-danger btn-sm del-trade-btn" data-id="'+esc(t.id)+'" data-sym="'+esc(t.symbol)+'" type="button">Del</button>'+
@@ -2006,7 +2007,7 @@ function renderTrades(){
   });
   if(totalRows>ts.length){
     var more=document.createElement('tr');
-    more.innerHTML='<td colspan="10" style="text-align:center;padding:14px;color:var(--tq);font-size:12px;">Showing '+ts.length.toLocaleString()+' of '+totalRows.toLocaleString()+' trades &nbsp;Â·&nbsp; <button class="btn btn-ghost btn-sm" id="trades-more-btn" type="button">Show '+Math.min(TRADES_PAGE,totalRows-ts.length)+' more</button></td>';
+    more.innerHTML='<td colspan="10" style="text-align:center;padding:14px;color:var(--tq);font-size:12px;">Showing '+ts.length.toLocaleString()+' of '+totalRows.toLocaleString()+' trades &nbsp;·&nbsp; <button class="btn btn-ghost btn-sm" id="trades-more-btn" type="button">Show '+Math.min(TRADES_PAGE,totalRows-ts.length)+' more</button></td>';
     tbody.appendChild(more);
     $('trades-more-btn').addEventListener('click',function(){tradesLimit+=TRADES_PAGE;renderTrades();});
   }
@@ -2032,7 +2033,7 @@ function renderTrades(){
   });
 }
 
-// â”€â”€ CALENDAR â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── CALENDAR ─────────────────────────────────────────────
 function renderCal(){
   var mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
   $('cal-label').textContent=mn[calM]+' '+calY;
@@ -2063,13 +2064,13 @@ function renderCal(){
 }
 function showCalDay(ds,pnl){
   var det=$('cal-detail');det.classList.remove('hidden');
-  $('cal-detail-date').textContent=fmtD(ds)+' â€” '+fmt(pnl);
+  $('cal-detail-date').textContent=fmtD(ds)+' — '+fmt(pnl);
   var dayTrades=trades.filter(function(t){return t.date===ds;});
   $('cal-detail-body').innerHTML='<table><thead><tr><th>Symbol</th><th>Side</th><th>P&L</th><th>Setup</th><th>Result</th></tr></thead><tbody>'+
-    dayTrades.map(function(t){return'<tr><td style="font-weight:500;color:var(--tp);">'+esc(t.symbol)+'</td><td><span class="badge '+(t.side==='Long'?'bp':'bl')+'">'+esc(t.side)+'</span></td><td class="'+cc(t.pnl)+' mono">'+fmt(t.pnl)+'</td><td style="color:var(--tt);">'+esc(t.setup||'â€”')+'</td><td><span class="badge '+(t.result==='Win'?'bp':t.result==='Loss'?'bl':'bn')+'">'+esc(t.result)+'</span></td></tr>';}).join('')+'</tbody></table>';
+    dayTrades.map(function(t){return'<tr><td style="font-weight:500;color:var(--tp);">'+esc(t.symbol)+'</td><td><span class="badge '+(t.side==='Long'?'bp':'bl')+'">'+esc(t.side)+'</span></td><td class="'+cc(t.pnl)+' mono">'+fmt(t.pnl)+'</td><td style="color:var(--tt);">'+esc(t.setup||'—')+'</td><td><span class="badge '+(t.result==='Win'?'bp':t.result==='Loss'?'bl':'bn')+'">'+esc(t.result)+'</span></td></tr>';}).join('')+'</tbody></table>';
 }
 
-// â”€â”€ ANALYTICS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── ANALYTICS ────────────────────────────────────────────
 function renderAnalytics(){renderAOverview();}
 function aTab(tab,el){
   document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
@@ -2094,15 +2095,15 @@ function renderAOverview(){
   var peak=0,run=0,dds=[];
   sorted.forEach(function(t){run+=t.pnl;if(run>peak)peak=run;dds.push(-(peak-run));});
   mkChart('chart-dd','line',{labels:sorted.map(function(t,i){return i%Math.ceil(sorted.length/8)===0?fmtDs(t.date):''}),datasets:[{data:dds,borderColor:'rgba(248,113,113,.55)',borderWidth:1.5,fill:true,backgroundColor:'rgba(248,113,113,.06)',tension:.3,pointRadius:0}]},{});
-  var rb={'<-1':0,'-1â€“0':0,'0â€“1':0,'1â€“2':0,'2â€“3':0,'>3':0};
-  trades.forEach(function(t){var r=parseFloat(t.rr)||0;if(r<-1)rb['<-1']++;else if(r<0)rb['-1â€“0']++;else if(r<1)rb['0â€“1']++;else if(r<2)rb['1â€“2']++;else if(r<3)rb['2â€“3']++;else rb['>3']++;});
+  var rb={'<-1':0,'-1–0':0,'0–1':0,'1–2':0,'2–3':0,'>3':0};
+  trades.forEach(function(t){var r=parseFloat(t.rr)||0;if(r<-1)rb['<-1']++;else if(r<0)rb['-1–0']++;else if(r<1)rb['0–1']++;else if(r<2)rb['1–2']++;else if(r<3)rb['2–3']++;else rb['>3']++;});
   var rl=Object.keys(rb),rv=Object.values(rb);
-  mkChart('chart-rrdist','bar',{labels:rl,datasets:[{data:rv,backgroundColor:rl.map(function(l){return l.startsWith('<')||l==='-1â€“0'?'rgba(248,113,113,.18)':'rgba(74,222,128,.18)';}),borderColor:rl.map(function(l){return l.startsWith('<')||l==='-1â€“0'?'rgba(248,113,113,.45)':'rgba(74,222,128,.45)';}),borderWidth:1,borderRadius:3}]},{noXGrid:true,yCb:function(v){return v;}});
+  mkChart('chart-rrdist','bar',{labels:rl,datasets:[{data:rv,backgroundColor:rl.map(function(l){return l.startsWith('<')||l==='-1–0'?'rgba(248,113,113,.18)':'rgba(74,222,128,.18)';}),borderColor:rl.map(function(l){return l.startsWith('<')||l==='-1–0'?'rgba(248,113,113,.45)':'rgba(74,222,128,.45)';}),borderWidth:1,borderRadius:3}]},{noXGrid:true,yCb:function(v){return v;}});
 }
 function renderASymbols(){
   var sm={};
   trades.forEach(function(t){if(!sm[t.symbol])sm[t.symbol]={trades:[],wins:0,losses:0,pnl:0,wt:0,lt:0,best:-Infinity,worst:Infinity};var m=sm[t.symbol];m.trades.push(t);m.pnl+=t.pnl;if(t.result==='Win'){m.wins++;m.wt+=t.pnl;}else if(t.result==='Loss'){m.losses++;m.lt+=t.pnl;}if(t.pnl>m.best)m.best=t.pnl;if(t.pnl<m.worst)m.worst=t.pnl;});
-  $('sym-tbody').innerHTML=Object.keys(sm).sort(function(a,b){return sm[b].pnl-sm[a].pnl;}).map(function(sym){var d=sm[sym];return'<tr><td style="font-weight:500;color:var(--tp);">'+esc(sym)+'</td><td>'+d.trades.length+'</td><td class="'+(d.wins/d.trades.length>=.5?'pnl-pos':'pnl-neg')+'">'+((d.wins/d.trades.length*100).toFixed(0))+'%</td><td class="'+cc(d.pnl)+' mono">'+fmt(d.pnl)+'</td><td class="pnl-pos mono">'+(d.wins?fmt(d.wt/d.wins):'â€”')+'</td><td class="pnl-neg mono">'+(d.losses?fmt(d.lt/d.losses):'â€”')+'</td><td class="pnl-pos mono">'+fmt(d.best)+'</td><td class="pnl-neg mono">'+fmt(d.worst)+'</td></tr>';}).join('');
+  $('sym-tbody').innerHTML=Object.keys(sm).sort(function(a,b){return sm[b].pnl-sm[a].pnl;}).map(function(sym){var d=sm[sym];return'<tr><td style="font-weight:500;color:var(--tp);">'+esc(sym)+'</td><td>'+d.trades.length+'</td><td class="'+(d.wins/d.trades.length>=.5?'pnl-pos':'pnl-neg')+'">'+((d.wins/d.trades.length*100).toFixed(0))+'%</td><td class="'+cc(d.pnl)+' mono">'+fmt(d.pnl)+'</td><td class="pnl-pos mono">'+(d.wins?fmt(d.wt/d.wins):'—')+'</td><td class="pnl-neg mono">'+(d.losses?fmt(d.lt/d.losses):'—')+'</td><td class="pnl-pos mono">'+fmt(d.best)+'</td><td class="pnl-neg mono">'+fmt(d.worst)+'</td></tr>';}).join('');
 }
 function renderATime(){
   var hm={};for(var h=7;h<=17;h++)hm[h]=0;
@@ -2112,7 +2113,7 @@ function renderATime(){
   mkChart('chart-hour','bar',{labels:hs.map(function(h){return h+':00';}),datasets:[{data:hv,backgroundColor:hv.map(function(v){return v>=0?'rgba(74,222,128,.18)':'rgba(248,113,113,.18)';}),borderColor:hv.map(function(v){return v>=0?'rgba(74,222,128,.45)':'rgba(248,113,113,.45)';}),borderWidth:1,borderRadius:3}]},{noXGrid:true});
 }
 
-// â”€â”€ PSYCHOLOGY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── PSYCHOLOGY ────────────────────────────────────────────
 function randomQuote(adv){
   if(!adv||!adv.quotes||!adv.quotes.length)return'';
   return adv.quotes[Math.floor(Math.random()*adv.quotes.length)];
@@ -2186,13 +2187,13 @@ function renderPsych(){
   var rec=psychLog.slice(0,20).reverse();
   mkChart('chart-disc','line',{labels:rec.map(function(p){return fmtDs(p.date);}),datasets:[{data:rec.map(function(p){return p.discipline;}),borderColor:'rgba(90,92,240,.65)',borderWidth:1.8,fill:false,tension:.4,pointRadius:3}]},{noXGrid:true,yCb:function(v){return v+'/10';}});
   var dm=dailyMap();
-  $('psych-tbody').innerHTML=psychLog.slice(0,30).map(function(p){var dp=dm[p.date];return'<tr><td style="color:var(--tt);font-size:11.5px;">'+fmtD(p.date)+'</td><td>'+esc(p.emotion)+'</td><td><div style="display:flex;align-items:center;gap:5px;"><div style="width:'+(Number(p.discipline)||0)*9+'px;height:4px;background:var(--acc);border-radius:2px;"></div><span style="font-size:11.5px;">'+esc(p.discipline)+'/10</span></div></td><td class="'+(dp!=null?cc(dp):'neutral')+'">'+(dp!=null?fmt(dp):'â€”')+'</td><td class="col-m" style="color:var(--tq);font-size:11.5px;">'+esc(p.notes||'â€”')+'</td></tr>';}).join('')||'<tr><td colspan="5"><div class="empty-state" style="padding:40px;"><div class="empty-icon">ðŸ§˜</div><div class="empty-title">No psychology entries yet</div><div class="empty-desc">Track your emotional state before each session to find patterns between mindset and performance.</div></div></td></tr>';
+  $('psych-tbody').innerHTML=psychLog.slice(0,30).map(function(p){var dp=dm[p.date];return'<tr><td style="color:var(--tt);font-size:11.5px;">'+fmtD(p.date)+'</td><td>'+esc(p.emotion)+'</td><td><div style="display:flex;align-items:center;gap:5px;"><div style="width:'+(Number(p.discipline)||0)*9+'px;height:4px;background:var(--acc);border-radius:2px;"></div><span style="font-size:11.5px;">'+esc(p.discipline)+'/10</span></div></td><td class="'+(dp!=null?cc(dp):'neutral')+'">'+(dp!=null?fmt(dp):'—')+'</td><td class="col-m" style="color:var(--tq);font-size:11.5px;">'+esc(p.notes||'—')+'</td></tr>';}).join('')||'<tr><td colspan="5"><div class="empty-state" style="padding:40px;"><div class="empty-icon">🧘</div><div class="empty-title">No psychology entries yet</div><div class="empty-desc">Track your emotional state before each session to find patterns between mindset and performance.</div></div></td></tr>';
 }
 
-// â”€â”€ NOTES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── NOTES ─────────────────────────────────────────────────
 function renderNotes(){
   var list=$('notes-list');
-  list.innerHTML=notes.length===0?'<div class="empty-state" style="padding:36px 16px;"><div class="empty-icon">ðŸ““</div><div class="empty-title">No notes yet</div><div class="empty-desc">Use notes to document your observations, patterns you notice, and trading rules.</div></div>':notes.map(function(n){return'<div class="note-item" data-id="'+esc(n.id)+'" style="padding:11px 14px;border-bottom:1px solid var(--b1);cursor:pointer;background:'+(activeNote===n.id?'var(--s3)':'transparent')+'"><div style="font-size:12.5px;font-weight:500;color:var(--tp);margin-bottom:2px;">'+esc(n.title)+'</div><div style="font-size:11px;color:var(--tq);">'+fmtD(n.date)+'</div></div>';}).join('');
+  list.innerHTML=notes.length===0?'<div class="empty-state" style="padding:36px 16px;"><div class="empty-icon">📓</div><div class="empty-title">No notes yet</div><div class="empty-desc">Use notes to document your observations, patterns you notice, and trading rules.</div></div>':notes.map(function(n){return'<div class="note-item" data-id="'+esc(n.id)+'" style="padding:11px 14px;border-bottom:1px solid var(--b1);cursor:pointer;background:'+(activeNote===n.id?'var(--s3)':'transparent')+'"><div style="font-size:12.5px;font-weight:500;color:var(--tp);margin-bottom:2px;">'+esc(n.title)+'</div><div style="font-size:11px;color:var(--tq);">'+fmtD(n.date)+'</div></div>';}).join('');
   list.querySelectorAll('.note-item').forEach(function(el){
     el.addEventListener('click',function(){openNote(el.dataset.id);});
   });
@@ -2210,9 +2211,9 @@ function openNote(id){
 function saveNote(id){var n=notes.find(function(n){return n.id===id;});if(!n)return;n.title=$('note-t').value||'Untitled';n.date=$('note-d').value;n.content=$('note-c').value;sd(K.N,notes);renderNotes();toast('Note saved');}
 function deleteNote(id){notes=notes.filter(function(n){return n.id!==id;});sd(K.N,notes);activeNote=null;$('note-editor-title').textContent='Select a note';$('note-editor-body').innerHTML='<div style="color:var(--tq);font-size:12.5px;text-align:center;padding:36px 0;">Select a note to edit it.</div>';renderNotes();toast('Note deleted');}
 
-// â”€â”€ PROP FIRM â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── PROP FIRM ─────────────────────────────────────────────
 
-// â”€â”€ SETTINGS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── SETTINGS ──────────────────────────────────────────────
 function renderSettings(){
   $('set-name').value=settings.name||'';
   $('set-cur').value=settings.currency||'USD';
@@ -2222,7 +2223,7 @@ function renderTagList(){
   var el=$('settings-tags');el.innerHTML='';
   (settings.tags||[]).forEach(function(tag){
     var span=document.createElement('span');span.className='tag-pill';span.style.cursor='pointer';span.title='Click to remove';
-    span.textContent=tag+' âœ•';
+    span.textContent=tag+' ✕';
     span.addEventListener('click',function(){confirm('Remove tag: '+tag+'?','Remove',function(){removeTag(tag);});});
     el.appendChild(span);
   });
@@ -2234,7 +2235,7 @@ function exportData(){var a=document.createElement('a');a.href='data:application
 function importData(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(d.trades){trades=d.trades;sd(K.T,trades);}if(d.notes){notes=d.notes;sd(K.N,notes);}if(d.settings){settings=d.settings;sd(K.S,settings);}if(d.psychLog){psychLog=d.psychLog;sd(K.P,psychLog);}if(d.propCfg){propCfg=d.propCfg;sd(K.PR,propCfg);}showPage(currentPage);toast('Imported');}catch(err){toast('Invalid file');}};r.readAsText(f);}
 function resetAll(){for(var ri=localStorage.length-1;ri>=0;ri--){var rk=localStorage.key(ri);if(/^forge_/.test(rk)&&rk!=='forge_guest'&&rk!=='forge_schema')localStorage.removeItem(rk);}rules=[];breaks=[];weeklyReviews={};playbook=[];activeSetup=null;trades=[];notes=[];psychLog=[];propCfg={name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30};settings={name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']};showPage('dashboard');toast('Reset complete');;if(typeof queueCloudSave==='function')queueCloudSave();}
 
-// â”€â”€ TRADE MODAL â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── TRADE MODAL ───────────────────────────────────────────
 function buildModalTags(){
   var el=$('modal-tags');el.innerHTML='';
   (settings.tags||[]).forEach(function(tag){
@@ -2306,9 +2307,9 @@ function saveTrade(){
 }
 function deleteTrade(id){if(breaks.some(function(b){return b.tradeId===id;})){breaks=breaks.filter(function(b){return b.tradeId!==id;});sd('forge_breaks',breaks);}trades=trades.filter(function(t){return t.id!==id;});sd(K.T,trades);$('trade-count').textContent=trades.length;renderTrades();toast('Trade deleted');}
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 // FEATURE 1: SCREENSHOT ATTACHMENT
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 var currentScreenshot = '';
 
 function initScreenshot() {
@@ -2367,9 +2368,9 @@ function loadScreenshotForEdit(dataUrl) {
   $('screenshot-preview').style.display = 'block';
 }
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 // FEATURE 2: PLAYBOOK
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 var playbook = ld('forge_playbook', []);
 var activeSetup = null;
 
@@ -2380,9 +2381,9 @@ function genSamplePlaybook() {
       id: 'pb1', name: 'Opening Range Breakout', market: 'Futures (NQ/ES)', timeframe: '5m / 15m',
       direction: 'Both', winRate: '', tags: ['Breakout','Momentum'],
       description: 'Trade the break of the first 30-minute range after the open. Wait for consolidation, then enter on the first clean break with volume confirmation.',
-      entry: '1. Mark the high and low of 9:30â€“10:00 AM range\n2. Wait for a candle close above/below the range on 5m\n3. Enter on the retest of the broken level\n4. Volume must be above 20-period average on breakout candle',
+      entry: '1. Mark the high and low of 9:30–10:00 AM range\n2. Wait for a candle close above/below the range on 5m\n3. Enter on the retest of the broken level\n4. Volume must be above 20-period average on breakout candle',
       exit: '1. Take profit at 2R minimum\n2. Scale 50% at 1.5R, move stop to BE\n3. Trail remainder by 15-min structure',
-      invalidation: '1. Price closes back inside the range\n2. VIX above 30 â€” skip the trade\n3. Major news event within 30 mins of entry',
+      invalidation: '1. Price closes back inside the range\n2. VIX above 30 — skip the trade\n3. Major news event within 30 mins of entry',
       notes: 'Best results on trending days. Avoid on FOMC, NFP and CPI days. Works best when premarket trend aligns with breakout direction.'
     },
     {
@@ -2391,23 +2392,23 @@ function genSamplePlaybook() {
       description: 'Enter long when price reclaims VWAP after a dip below it, with momentum confirmation.',
       entry: '1. Price must be below VWAP\n2. Wait for a full candle close back above VWAP\n3. Volume spike on the reclaim candle\n4. Enter on first pullback to VWAP after reclaim',
       exit: '1. First target: prior high of day\n2. Stop below the low of the dip candle',
-      invalidation: '1. Price fails to hold VWAP on second test\n2. Overall market (SPY) trending down hard\n3. After 2 PM â€” avoid low-volume afternoon setups',
-      notes: 'Most reliable in first 2 hours of session. High win rate but small R:R â€” keep size appropriate.'
+      invalidation: '1. Price fails to hold VWAP on second test\n2. Overall market (SPY) trending down hard\n3. After 2 PM — avoid low-volume afternoon setups',
+      notes: 'Most reliable in first 2 hours of session. High win rate but small R:R — keep size appropriate.'
     }
   ];
   sd('forge_playbook', playbook);
 }
-// genSamplePlaybook(); // disabled â€” start fresh
+// genSamplePlaybook(); // disabled — start fresh
 
 function renderPlaybook() {
   var list = $('playbook-list');
   if (!list) return;
   list.innerHTML = playbook.length === 0
-    ? '<div class="empty-state" style="padding:36px 16px;"><div class="empty-icon">ðŸ“š</div><div class="empty-title">No setups yet</div><div class="empty-desc">Document your trading setups with entry rules, exit rules, and invalidation criteria.</div></div>'
+    ? '<div class="empty-state" style="padding:36px 16px;"><div class="empty-icon">📚</div><div class="empty-title">No setups yet</div><div class="empty-desc">Document your trading setups with entry rules, exit rules, and invalidation criteria.</div></div>'
     : playbook.map(function(s) {
         var tradeStat = trades.filter(function(t) { return t.setup === s.name; });
-        var wr = tradeStat.length ? (tradeStat.filter(function(t){return t.result==='Win';}).length / tradeStat.length * 100).toFixed(0)+'%' : 'â€”';
-        return '<div class="pb-item'+(activeSetup===s.id?' active':'')+'" data-pbid="'+esc(s.id)+'"><div class="pb-item-name">'+esc(s.name)+'</div><div class="pb-item-meta">'+esc(s.market)+' Â· '+tradeStat.length+' trades Â· '+wr+' win rate</div></div>';
+        var wr = tradeStat.length ? (tradeStat.filter(function(t){return t.result==='Win';}).length / tradeStat.length * 100).toFixed(0)+'%' : '—';
+        return '<div class="pb-item'+(activeSetup===s.id?' active':'')+'" data-pbid="'+esc(s.id)+'"><div class="pb-item-name">'+esc(s.name)+'</div><div class="pb-item-meta">'+esc(s.market)+' · '+tradeStat.length+' trades · '+wr+' win rate</div></div>';
       }).join('');
   list.querySelectorAll('.pb-item').forEach(function(el) {
     el.addEventListener('click', function() { openSetup(el.dataset.pbid); });
@@ -2420,7 +2421,7 @@ function openSetup(id) {
   var s = playbook.find(function(p) { return p.id === id; });
   if (!s) return;
   var tradeStat = trades.filter(function(t) { return t.setup === s.name; });
-  var wr = tradeStat.length ? (tradeStat.filter(function(t){return t.result==='Win';}).length / tradeStat.length * 100).toFixed(0)+'%' : 'â€”';
+  var wr = tradeStat.length ? (tradeStat.filter(function(t){return t.result==='Win';}).length / tradeStat.length * 100).toFixed(0)+'%' : '—';
   $('pb-editor-title').textContent = s.name;
   $('pb-editor-actions').innerHTML = '<button class="btn btn-ghost btn-sm" id="edit-setup-btn" type="button">Edit</button><button class="btn btn-danger btn-sm" id="del-setup-btn" type="button">Delete</button>';
   $('edit-setup-btn').addEventListener('click', function() { editSetupForm(id); });
@@ -2436,7 +2437,7 @@ function openSetup(id) {
   });
   $('pb-editor-body').innerHTML =
     '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;">'+(s.tags||[]).map(function(t){return'<span class="setup-tag" style="color:var(--acc);border-color:var(--accbd);">'+esc(t)+'</span>';}).join('')+'<span class="setup-tag">'+esc(s.market)+'</span><span class="setup-tag">'+esc(s.timeframe)+'</span><span class="setup-tag '+(s.direction==='Long'?'bp':s.direction==='Short'?'bl':'bn')+'">'+esc(s.direction)+'</span></div>'+
-    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px;"><div class="metric" style="padding:10px 12px;"><div class="metric-label">Trades Logged</div><div class="metric-val" style="font-size:17px;">'+tradeStat.length+'</div></div><div class="metric" style="padding:10px 12px;"><div class="metric-label">Win Rate</div><div class="metric-val '+(parseFloat(wr)>=50?'pnl-pos':'pnl-neg')+'" style="font-size:17px;">'+wr+'</div></div><div class="metric" style="padding:10px 12px;"><div class="metric-label">Avg P&L</div><div class="metric-val" style="font-size:17px;">'+(tradeStat.length?fmt(tradeStat.reduce(function(a,t){return a+t.pnl;},0)/tradeStat.length):'â€”')+'</div></div></div>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:16px;"><div class="metric" style="padding:10px 12px;"><div class="metric-label">Trades Logged</div><div class="metric-val" style="font-size:17px;">'+tradeStat.length+'</div></div><div class="metric" style="padding:10px 12px;"><div class="metric-label">Win Rate</div><div class="metric-val '+(parseFloat(wr)>=50?'pnl-pos':'pnl-neg')+'" style="font-size:17px;">'+wr+'</div></div><div class="metric" style="padding:10px 12px;"><div class="metric-label">Avg P&L</div><div class="metric-val" style="font-size:17px;">'+(tradeStat.length?fmt(tradeStat.reduce(function(a,t){return a+t.pnl;},0)/tradeStat.length):'—')+'</div></div></div>'+
     '<div style="margin-bottom:14px;"><div style="font-size:11.5px;font-weight:500;color:var(--tt);margin-bottom:5px;">Description</div><div style="font-size:13px;color:var(--ts);line-height:1.7;">'+esc(s.description)+'</div></div>'+
     section_pb('Entry Rules', s.entry)+
     section_pb('Exit Rules', s.exit)+
@@ -2484,19 +2485,19 @@ function esc(s) { return String(s === null || s === undefined ? '' : s).replace(
 // YYYY-MM-DD for a Date in the user's LOCAL timezone (toISOString() is UTC and gave "yesterday"/"tomorrow" near midnight).
 function localDateStr(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 // FEATURE 3: WEEKLY REVIEW
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 var weeklyReviews = ld('forge_weekly', {});
 var wrOffset = 0;
 
 var WR_TEMPLATE = [
-  {id:'what_worked', label:'What worked this week?', placeholder:'Setups that played out well, good decisions, discipline momentsâ€¦'},
-  {id:'what_didnt', label:'What didn\'t work?', placeholder:'Mistakes made, setups avoided but shouldn\'t have, discipline breaksâ€¦'},
-  {id:'biggest_lesson', label:'Biggest lesson learned', placeholder:'The single most important takeaway from this weekâ€¦'},
+  {id:'what_worked', label:'What worked this week?', placeholder:'Setups that played out well, good decisions, discipline moments…'},
+  {id:'what_didnt', label:'What didn\'t work?', placeholder:'Mistakes made, setups avoided but shouldn\'t have, discipline breaks…'},
+  {id:'biggest_lesson', label:'Biggest lesson learned', placeholder:'The single most important takeaway from this week…'},
   {id:'rules_broken', label:'Rules broken (if any)', placeholder:'Be honest. What rule did you break and why?'},
-  {id:'next_week_focus', label:'Focus for next week', placeholder:'One or two specific things to improve or watch forâ€¦'},
-  {id:'market_notes', label:'Market observations', placeholder:'Overall market conditions, themes, notable movesâ€¦'},
+  {id:'next_week_focus', label:'Focus for next week', placeholder:'One or two specific things to improve or watch for…'},
+  {id:'market_notes', label:'Market observations', placeholder:'Overall market conditions, themes, notable moves…'},
 ];
 
 function getWeekStart(offset) {
@@ -2514,22 +2515,22 @@ function useWrTemplate() {
   WR_TEMPLATE.forEach(function(q) {
     var el = $('wr-'+q.id); if(el && !el.value) el.value = '';
   });
-  toast('Template ready â€” fill in your reflections');
+  toast('Template ready — fill in your reflections');
 }
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 // FEATURE 4: CSV IMPORT
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 var csvParsed = [];
 var csvHeaders = [];
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-// IMPORT CSV â€” zero-friction, fully automatic
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════
+// IMPORT CSV — zero-friction, fully automatic
+// ═══════════════════════════════════════════════
 var importPageReady = false;
 var pendingImportRows = [];
 
-// All known column name aliases â€” the more the better
+// All known column name aliases — the more the better
 var COL_ALIASES = {
   date:    ['date','Date','DATE','trade date','tradedate','close date','closedate','time','Time','datetime','closed','entry date','exit date','open date'],
   symbol:  ['symbol','Symbol','SYMBOL','ticker','Ticker','instrument','Instrument','asset','Asset','contract','Contract','market','security','name','underlying'],
@@ -2572,7 +2573,7 @@ function findColumn(headers, field) {
     if (field === 'pnl' && PNL_EXCLUDE.test(headers[i])) continue;
     var nh = normalizeHeader(headers[i]);
     for (var j = 0; j < normAliases.length; j++) {
-      // FIX 1: aliases shorter than 3 chars ("P&L" -> "pl", "RR") only count as exact matches â€” as a substring
+      // FIX 1: aliases shorter than 3 chars ("P&L" -> "pl", "RR") only count as exact matches — as a substring
       // they matched inside unrelated words ("Placing Time" was being picked as the P&L column).
       // A header may only "be contained in" an alias if it is 5+ chars ("Type" must not claim the "note type" alias).
       if (normAliases[j].length < 3) continue;
@@ -2623,7 +2624,7 @@ function countOutsideQuotes(line, ch) {
   return n;
 }
 
-// FIX 1: auto-detect the delimiter from the first few lines â€” the one that splits the header AND
+// FIX 1: auto-detect the delimiter from the first few lines — the one that splits the header AND
 // the following rows into the same number of columns wins. Falls back to comma.
 function detectDelimiter(text) {
   var lines = text.split('\n').filter(function(l){ return l.trim(); }).slice(0, 6);
@@ -2649,13 +2650,13 @@ function decodeCSVBuffer(buf) {
   try {
     return new TextDecoder('utf-8', { fatal: true }).decode(u8);
   } catch (e) {
-    console.warn('[BullsLedger] CSV is not valid UTF-8 â€” decoding as Latin-1 (windows-1252).');
+    console.warn('[BullsLedger] CSV is not valid UTF-8 — decoding as Latin-1 (windows-1252).');
     return new TextDecoder('windows-1252').decode(u8);
   }
 }
 
-// FIX 1: stricter number parsing. Handles $1,234.56 Â· (1,234.56) Â· 1.234,56 Â· 1234,56 Â· unicode minus.
-// Anything that is not clearly a number returns NaN (callers skip the row â€” never substitute 0).
+// FIX 1: stricter number parsing. Handles $1,234.56 · (1,234.56) · 1.234,56 · 1234,56 · unicode minus.
+// Anything that is not clearly a number returns NaN (callers skip the row — never substitute 0).
 function parsePnl(raw) {
   if (raw === null || raw === undefined) return NaN;
   var s = String(raw).trim().replace(/[\u2212\u2012\u2013\u2014]/g, '-');
@@ -2682,7 +2683,7 @@ function parseTzOffset(tz) {
 function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
 // FIX 1: normalise any supported date/time to "YYYY-MM-DD HH:MM:SS" (or null if it cannot be read).
-// Supports: YYYY-MM-DD[ T]HH:MM[:SS[.fff]] Â· MM/DD/YYYY HH:MM[:SS] [AM|PM] Â· date-only forms Â·
+// Supports: YYYY-MM-DD[ T]HH:MM[:SS[.fff]] · MM/DD/YYYY HH:MM[:SS] [AM|PM] · date-only forms ·
 // 10/13-digit unix timestamps. A timezone offset (Z, UTC, +02:00, -0500) is converted to UTC; times
 // without an offset are kept exactly as written. Never falls back to "today" or to a zero date.
 function normalizeDateTime(raw) {
@@ -2733,7 +2734,7 @@ function detectSide(raw) {
   return /\b(short|sell|sold)\b/i.test(raw) ? 'Short' : 'Long';
 }
 
-// â”€â”€ FIX 1: symbol resolution â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── FIX 1: symbol resolution ─────────────────────────────────────────────
 // Symbols are stored fully qualified (EXCHANGE:TICKER). A plain ticker is resolved from the tables below.
 // If it can't be resolved with confidence the row is FLAGGED and not imported (never stored with a guess).
 // Add your own tickers here, e.g.  SYMBOL_OVERRIDES = { ES: 'CME_MINI:ES1!', CL: 'NYMEX:CL1!' }
@@ -2774,13 +2775,13 @@ function resolveSymbol(raw) {
   if (/^[A-Z]{6}$/.test(s) && FX_CODES.indexOf(s.slice(0, 3)) !== -1 && FX_CODES.indexOf(s.slice(3)) !== -1) return { symbol: 'FX:' + s };
   var root = s.replace(/1!$/, '');
   if (FUTURES_EXCHANGE[root]) {
-    if (FUTURES_AMBIGUOUS[root] && root === s) return { flag: '"' + s + '" could be a stock or a future â€” write it as ' + FUTURES_EXCHANGE[root] + ':' + root + '1! or add it to SYMBOL_OVERRIDES' };
+    if (FUTURES_AMBIGUOUS[root] && root === s) return { flag: '"' + s + '" could be a stock or a future — write it as ' + FUTURES_EXCHANGE[root] + ':' + root + '1! or add it to SYMBOL_OVERRIDES' };
     return { symbol: FUTURES_EXCHANGE[root] + ':' + root + '1!' };
   }
-  return { flag: 'no exchange known for "' + s + '" â€” use EXCHANGE:TICKER in the CSV or add it to SYMBOL_OVERRIDES' };
+  return { flag: 'no exchange known for "' + s + '" — use EXCHANGE:TICKER in the CSV or add it to SYMBOL_OVERRIDES' };
 }
 
-// â”€â”€ FIX 1: one CSV row -> trade, or the reason it can't be imported â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── FIX 1: one CSV row -> trade, or the reason it can't be imported ──────────
 // Returns exactly one of: { trade } | { flag } symbol unresolved | { partial } incomplete history |
 // { skip } unusable row | { skip, quiet:true } expected non-trade row (e.g. TradingView "Entry" rows).
 var ENTRY_RE = /^\s*entry\b/i, EXIT_RE = /^\s*exit\b/i;
@@ -2867,7 +2868,7 @@ function groupReasons(list) {
     if (g[it.reason].lines.length < 3) g[it.reason].lines.push(it.line);
   });
   return order.map(function(r) {
-    return r + ' â€” ' + g[r].n + ' row' + (g[r].n === 1 ? '' : 's') + ' (e.g. row ' + g[r].lines.join(', ') + ')';
+    return r + ' — ' + g[r].n + ' row' + (g[r].n === 1 ? '' : 's') + ' (e.g. row ' + g[r].lines.join(', ') + ')';
   });
 }
 
@@ -2884,7 +2885,7 @@ function autoImportCSV(text) {
   text = String(text || '').replace(/^\uFEFF/, '');
   var delim = detectDelimiter(text);               // FIX 1: comma vs semicolon (vs tab / pipe)
   var lines = splitCSVLines(text);
-  if (lines.length < 2) { toast('File looks empty â€” need at least a header row and one trade'); return; }
+  if (lines.length < 2) { toast('File looks empty — need at least a header row and one trade'); return; }
 
   var headers = parseCSVLine(lines[0], delim);
 
@@ -2894,7 +2895,7 @@ function autoImportCSV(text) {
     col[field] = findColumn(headers, field);
   });
 
-  // Build rows. FIX 1: a row whose column count doesn't match the header is skipped and reported â€” it never crashes the import.
+  // Build rows. FIX 1: a row whose column count doesn't match the header is skipped and reported — it never crashes the import.
   var rows = [], rowLines = [], badShape = [];
   for (var i = 1; i < lines.length; i++) {
     var cells = parseCSVLine(lines[i], delim);
@@ -2921,7 +2922,7 @@ function autoImportCSV(text) {
 
   var n = plan.trades.length;
   $('import-result-title').textContent = n + ' trade' + (n===1?'':'s') + ' ready to import';
-  $('import-result-sub').textContent = (rows.length + badShape.length) + ' data rows read Â· delimiter "' + (delim === '\t' ? 'tab' : delim) + '"';
+  $('import-result-sub').textContent = (rows.length + badShape.length) + ' data rows read · delimiter "' + (delim === '\t' ? 'tab' : delim) + '"';
 
   // FIX 1: tell the user exactly what will NOT be imported and why (also logged to the console).
   var notes = summarizeImportPlan(plan);
@@ -2933,7 +2934,7 @@ function autoImportCSV(text) {
     });
     var w = $('import-warn');
     w.style.whiteSpace = 'pre-line';
-    w.textContent = 'âš  ' + notes.join('\nâš  ');
+    w.textContent = '⚠ ' + notes.join('\n⚠ ');
     w.classList.remove('hidden');
   } else {
     $('import-warn').classList.add('hidden');
@@ -2943,7 +2944,7 @@ function autoImportCSV(text) {
   $('import-result-card').classList.remove('hidden');
 }
 
-// FIX 3: dev check â€” confirms the in-memory trades array and the saved copy agree (and ids are unique).
+// FIX 3: dev check — confirms the in-memory trades array and the saved copy agree (and ids are unique).
 // Open the browser console (F12) to see the result after every import / manual save.
 function devCheckTrades(label, expected) {
   var stored = ld(K.T, []);
@@ -2951,14 +2952,14 @@ function devCheckTrades(label, expected) {
   trades.forEach(function(t){ if (seen[t.id]) dup++; seen[t.id] = 1; });
   var ok = Array.isArray(trades) && stored.length === trades.length && (expected === undefined || trades.length === expected) && !dup;
   console[ok ? 'log' : 'warn']('[BullsLedger] ' + label + ': state=' + trades.length + ' saved=' + stored.length +
-    (expected !== undefined ? ' expected=' + expected : '') + (dup ? ' DUPLICATE IDS=' + dup : '') + (ok ? ' âœ“' : ' âœ— MISMATCH'));
+    (expected !== undefined ? ' expected=' + expected : '') + (dup ? ' DUPLICATE IDS=' + dup : '') + (ok ? ' ✓' : ' ✗ MISMATCH'));
   return ok;
 }
 
 function executeImport() {
   if (!pendingImportRows || !pendingImportRows.plan) { toast('Nothing to import'); return; }
   var plan = pendingImportRows.plan;
-  if (!plan.trades.length) { toast('No valid trades to import â€” see the notes above'); return; }
+  if (!plan.trades.length) { toast('No valid trades to import — see the notes above'); return; }
   var before = trades.length;
   var stamp = Date.now();
   var incoming = plan.trades.map(function(t, i){ t.id = 't' + stamp + 'i' + i; return t; });
@@ -2975,7 +2976,7 @@ function executeImport() {
   var excluded = plan.flagged.length + plan.partial.length + plan.skipped.length;
   pendingImportRows = null;
   resetImportUI();
-  toast(incoming.length + ' trade' + (incoming.length===1?'':'s') + ' imported' + (excluded?' ('+excluded+' rows not imported â€” see console)':''));
+  toast(incoming.length + ' trade' + (incoming.length===1?'':'s') + ' imported' + (excluded?' ('+excluded+' rows not imported — see console)':''));
   renderDash();            // FIX 2: recalculate the dashboard right away, from the same trades array
   showPage('trades');
 }
@@ -3028,28 +3029,28 @@ function initImportPage() {
 
 
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 // FEATURE 5: STREAKS & BADGES
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 var BADGES = [
-  {id:'first_trade',   icon:'ðŸŽ¯', name:'First Trade',      desc:'Log your very first trade',                     check:function(s,t){return t.length>=1;}},
-  {id:'ten_trades',    icon:'ðŸ“Š', name:'Getting Started',  desc:'Log 10 trades',                                 check:function(s,t){return t.length>=10;}},
-  {id:'fifty_trades',  icon:'ðŸ“ˆ', name:'Consistent Logger',desc:'Log 50 trades',                                 check:function(s,t){return t.length>=50;}},
-  {id:'hun_trades',    icon:'ðŸ’¯', name:'Century Club',     desc:'Log 100 trades',                                check:function(s,t){return t.length>=100;}},
-  {id:'win_streak_3',  icon:'ðŸ”¥', name:'On Fire',          desc:'3 wins in a row',                               check:function(s){return s.streak.type==='Win'&&s.streak.cur>=3;}},
-  {id:'win_streak_5',  icon:'âš¡', name:'Hot Streak',       desc:'5 wins in a row',                               check:function(s){return s.streak.type==='Win'&&s.streak.cur>=5;}},
-  {id:'win_streak_10', icon:'ðŸŒŠ', name:'In The Zone',      desc:'10 wins in a row',                              check:function(s){return s.streak.type==='Win'&&s.streak.cur>=10;}},
-  {id:'pf_1',          icon:'âœ…', name:'Profitable',       desc:'Achieve profit factor above 1.0',               check:function(s){return s.pf>1&&isFinite(s.pf);}},
-  {id:'pf_15',         icon:'ðŸ’š', name:'Healthy Edge',     desc:'Achieve profit factor above 1.5',               check:function(s){return s.pf>=1.5&&isFinite(s.pf);}},
-  {id:'pf_2',          icon:'ðŸ†', name:'Sharp Edge',       desc:'Achieve profit factor above 2.0',               check:function(s){return s.pf>=2&&isFinite(s.pf);}},
-  {id:'wr_50',         icon:'ðŸŽ²', name:'Coin Flip+',       desc:'Win rate above 50%',                            check:function(s){return s.winRate>=50&&s.total>=10;}},
-  {id:'wr_60',         icon:'ðŸ§ ', name:'Sharp Shooter',    desc:'Win rate above 60% (min 20 trades)',            check:function(s){return s.winRate>=60&&s.total>=20;}},
-  {id:'big_win',       icon:'ðŸ’°', name:'Big Winner',       desc:'Single trade profit over $1,000',               check:function(s){return s.best>=1000;}},
-  {id:'no_revenge',    icon:'ðŸ§˜', name:'Disciplined',      desc:'No trades tagged Revenge in last 20',           check:function(s,t){var r=t.slice(0,20);return r.length>=10&&!r.some(function(tr){return(tr.tags||[]).includes('Revenge');});}},
-  {id:'planned_only',  icon:'ðŸ“‹', name:'Planned Trader',   desc:'Last 10 trades all tagged Planned',             check:function(s,t){var r=t.slice(0,10);return r.length>=10&&r.every(function(tr){return(tr.tags||[]).includes('Planned');});}},
-  {id:'journaler',     icon:'ðŸ““', name:'The Journaler',    desc:'Write 10 weekly reviews',                       check:function(){return Object.keys(weeklyReviews).length>=10;}},
-  {id:'playbook_5',    icon:'ðŸ“š', name:'Playbook Built',   desc:'Document 5 setups in your Playbook',           check:function(){return playbook.length>=5;}},
-  {id:'green_week',    icon:'ðŸŒ¿', name:'Green Week',       desc:'Finish a full trading week in profit',          check:function(s,t){
+  {id:'first_trade',   icon:'🎯', name:'First Trade',      desc:'Log your very first trade',                     check:function(s,t){return t.length>=1;}},
+  {id:'ten_trades',    icon:'📊', name:'Getting Started',  desc:'Log 10 trades',                                 check:function(s,t){return t.length>=10;}},
+  {id:'fifty_trades',  icon:'📈', name:'Consistent Logger',desc:'Log 50 trades',                                 check:function(s,t){return t.length>=50;}},
+  {id:'hun_trades',    icon:'💯', name:'Century Club',     desc:'Log 100 trades',                                check:function(s,t){return t.length>=100;}},
+  {id:'win_streak_3',  icon:'🔥', name:'On Fire',          desc:'3 wins in a row',                               check:function(s){return s.streak.type==='Win'&&s.streak.cur>=3;}},
+  {id:'win_streak_5',  icon:'⚡', name:'Hot Streak',       desc:'5 wins in a row',                               check:function(s){return s.streak.type==='Win'&&s.streak.cur>=5;}},
+  {id:'win_streak_10', icon:'🌊', name:'In The Zone',      desc:'10 wins in a row',                              check:function(s){return s.streak.type==='Win'&&s.streak.cur>=10;}},
+  {id:'pf_1',          icon:'✅', name:'Profitable',       desc:'Achieve profit factor above 1.0',               check:function(s){return s.pf>1&&isFinite(s.pf);}},
+  {id:'pf_15',         icon:'💚', name:'Healthy Edge',     desc:'Achieve profit factor above 1.5',               check:function(s){return s.pf>=1.5&&isFinite(s.pf);}},
+  {id:'pf_2',          icon:'🏆', name:'Sharp Edge',       desc:'Achieve profit factor above 2.0',               check:function(s){return s.pf>=2&&isFinite(s.pf);}},
+  {id:'wr_50',         icon:'🎲', name:'Coin Flip+',       desc:'Win rate above 50%',                            check:function(s){return s.winRate>=50&&s.total>=10;}},
+  {id:'wr_60',         icon:'🧠', name:'Sharp Shooter',    desc:'Win rate above 60% (min 20 trades)',            check:function(s){return s.winRate>=60&&s.total>=20;}},
+  {id:'big_win',       icon:'💰', name:'Big Winner',       desc:'Single trade profit over $1,000',               check:function(s){return s.best>=1000;}},
+  {id:'no_revenge',    icon:'🧘', name:'Disciplined',      desc:'No trades tagged Revenge in last 20',           check:function(s,t){var r=t.slice(0,20);return r.length>=10&&!r.some(function(tr){return(tr.tags||[]).includes('Revenge');});}},
+  {id:'planned_only',  icon:'📋', name:'Planned Trader',   desc:'Last 10 trades all tagged Planned',             check:function(s,t){var r=t.slice(0,10);return r.length>=10&&r.every(function(tr){return(tr.tags||[]).includes('Planned');});}},
+  {id:'journaler',     icon:'📓', name:'The Journaler',    desc:'Write 10 weekly reviews',                       check:function(){return Object.keys(weeklyReviews).length>=10;}},
+  {id:'playbook_5',    icon:'📚', name:'Playbook Built',   desc:'Document 5 setups in your Playbook',           check:function(){return playbook.length>=5;}},
+  {id:'green_week',    icon:'🌿', name:'Green Week',       desc:'Finish a full trading week in profit',          check:function(s,t){
     var dm={};t.forEach(function(tr){dm[tr.date]=(dm[tr.date]||0)+tr.pnl;});
     var weeks={};Object.keys(dm).forEach(function(d){var dt=new Date(d+'T12:00:00');var day=dt.getDay();var diff=dt.getDate()-day+(day===0?-6:1);var ws=new Date(dt);ws.setDate(diff);var wk=ws.toISOString().split('T')[0];weeks[wk]=(weeks[wk]||0)+dm[d];});
     return Object.values(weeks).some(function(v){return v>0;});
@@ -3095,8 +3096,8 @@ function renderStreaks() {
   $('streaks-records').innerHTML =
     '<div class="record-row"><span style="color:var(--tt);">Best Single Trade</span><span class="pnl-pos mono">'+fmt(s.best)+'</span></div>'+
     '<div class="record-row"><span style="color:var(--tt);">Worst Single Trade</span><span class="pnl-neg mono">'+fmt(s.worst)+'</span></div>'+
-    '<div class="record-row"><span style="color:var(--tt);">Best Day</span><span class="pnl-pos mono">'+(data.bestDay?fmtDs(data.bestDay)+' ('+fmt(data.dm[data.bestDay])+')':'â€”')+'</span></div>'+
-    '<div class="record-row"><span style="color:var(--tt);">Worst Day</span><span class="pnl-neg mono">'+(data.worstDay?fmtDs(data.worstDay)+' ('+fmt(data.dm[data.worstDay])+')':'â€”')+'</span></div>'+
+    '<div class="record-row"><span style="color:var(--tt);">Best Day</span><span class="pnl-pos mono">'+(data.bestDay?fmtDs(data.bestDay)+' ('+fmt(data.dm[data.bestDay])+')':'—')+'</span></div>'+
+    '<div class="record-row"><span style="color:var(--tt);">Worst Day</span><span class="pnl-neg mono">'+(data.worstDay?fmtDs(data.worstDay)+' ('+fmt(data.dm[data.worstDay])+')':'—')+'</span></div>'+
     '<div class="record-row"><span style="color:var(--tt);">Total Trades</span><span class="mono neutral">'+s.total+'</span></div>'+
     '<div class="record-row"><span style="color:var(--tt);">All-Time P&L</span><span class="'+cc(s.totalPnl)+' mono">'+fmt(s.totalPnl)+'</span></div>';
 
@@ -3107,7 +3108,7 @@ function renderStreaks() {
     var isEarned = false;
     try { isEarned = b.check(s, sortedTrades); } catch(e){}
     if(isEarned) earned++;
-    return '<div class="badge-card'+(isEarned?' earned':' locked')+'"><div class="badge-icon">'+b.icon+'</div><div class="badge-name">'+b.name+'</div><div class="badge-desc">'+b.desc+'</div>'+(isEarned?'<div style="font-size:10px;color:#fbbf24;margin-top:4px;">âœ“ Earned</div>':'')+'</div>';
+    return '<div class="badge-card'+(isEarned?' earned':' locked')+'"><div class="badge-icon">'+b.icon+'</div><div class="badge-name">'+b.name+'</div><div class="badge-desc">'+b.desc+'</div>'+(isEarned?'<div style="font-size:10px;color:#fbbf24;margin-top:4px;">✓ Earned</div>':'')+'</div>';
   }).join('');
   $('badges-count').textContent = earned+' / '+BADGES.length+' earned';
   var gd=greenDayStats(),jn=journalStreak();
@@ -3121,9 +3122,9 @@ function renderStreaks() {
   },{noXGrid:true,yCb:function(v){return v+' day'+(v===1?'':'s');}});
 }
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-// MORE DRAWER (mobile) â€” class toggles only; CSS keeps it invisible when closed
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
+// MORE DRAWER (mobile) — class toggles only; CSS keeps it invisible when closed
+// ═══════════════════════════════════════════════════════
 function closeMobDrawer(){
   var d=$('mob-drawer'),ov=$('mob-drawer-ov');
   if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}
@@ -3135,12 +3136,12 @@ function openMobDrawer(){
   if(ov)ov.classList.add('open');
 }
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
-// ACCOUNTS â€” profile, sign up, sign in (Supabase Auth)
+// ═══════════════════════════════════════════════════════
+// ACCOUNTS — profile, sign up, sign in (Supabase Auth)
 // Guest mode works with no setup. To turn accounts on, paste your Supabase values into the
 // BULLSLEDGER_CONFIG block at the top of the file. Saving trades to the cloud is a later step;
 // for now this handles who you are, not where your data lives.
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 var AUTH_CFG = window.BULLSLEDGER_CONFIG || {};
 var SUPABASE_URL = AUTH_CFG.supabaseUrl || '';
 var SUPABASE_KEY = AUTH_CFG.supabaseKey || '';
@@ -3170,7 +3171,7 @@ function renderAuthState(){
   var name=userDisplayName();
   $('sb-name').textContent=name;
   $('sb-avatar').textContent=initialOf(name);
-  $('sb-status').textContent=authUser?(authUser.email||'Signed in'):'Local mode Â· Sign in';
+  $('sb-status').textContent=authUser?(authUser.email||'Signed in'):'Local mode · Sign in';
 }
 function refreshAccountUI(){renderAuthState();if(currentPage==='profile')renderProfile();}
 
@@ -3181,10 +3182,10 @@ function renderProfile(){
   $('pf-name').value=settings.name||'';
   var st=$('pf-status');
   if(authUser){
-    st.className='pf-status in';st.textContent='â— Signed in';
+    st.className='pf-status in';st.textContent='● Signed in';
     $('pf-email').textContent=authUser.email||'';$('pf-email-input').value=authUser.email||'';
   }else{
-    st.className='pf-status guest';st.textContent='Guest Â· this device only';
+    st.className='pf-status guest';st.textContent='Guest · this device only';
     $('pf-email').textContent='Not signed in';$('pf-email-input').value='';
   }
   $('pf-guest-card').classList.toggle('hidden',!!authUser);
@@ -3350,15 +3351,15 @@ function initAccounts(){
   });
 }
 
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 // TAG PILLS (+N circle), SAVED WEEKLY REVIEWS, ACHIEVEMENTS, PROP CHALLENGE, MY RULES
-// â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+// ═══════════════════════════════════════════════════════
 function fmtStamp(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); }
 
 // first two tags + a "+N" circle; tapping the circle reveals the rest
 function tagPills(tags) {
   tags = tags || [];
-  if (!tags.length) return '<span class="neutral">â€”</span>';
+  if (!tags.length) return '<span class="neutral">—</span>';
   var h = tags.slice(0, 2).map(function (g) { return '<span class="tag-pill">' + esc(g) + '</span>'; }).join(' ');
   if (tags.length > 2) { var rest = tags.slice(2); h += ' <button type="button" class="tag-more" title="' + esc(rest.join(', ')) + '" data-rest="' + esc(JSON.stringify(rest)) + '">+' + rest.length + '</button>'; }
   return h;
@@ -3380,11 +3381,11 @@ function renderATags() {
   }).join('') || '<tr><td colspan="5" class="tbl-empty">No tagged trades yet.</td></tr>';
 }
 
-// â”€â”€ weekly review: create, then keep a dated list underneath â”€â”€
+// ── weekly review: create, then keep a dated list underneath ──
 function wrWeekRange(ws) {
   var we = new Date(ws); we.setDate(we.getDate() + 6);
   var m1 = ws.toLocaleDateString('en-US', { month: 'short' }), m2 = we.toLocaleDateString('en-US', { month: 'short' });
-  return m1 + ' ' + ws.getDate() + ' â€“ ' + (m1 === m2 ? '' : m2 + ' ') + we.getDate() + ', ' + we.getFullYear();
+  return m1 + ' ' + ws.getDate() + ' – ' + (m1 === m2 ? '' : m2 + ' ') + we.getDate() + ', ' + we.getFullYear();
 }
 function wrWeekPnl(ws) {
   var we = new Date(ws); we.setDate(we.getDate() + 6); we.setHours(23, 59, 59, 999);
@@ -3396,11 +3397,11 @@ function renderWeeklyPage() {
   var ws2 = stats(wrWeekPnl(ws));
   $('wr-stats-grid').innerHTML =
     '<div class="metric"><div class="metric-label">Week P&L</div><div class="metric-val ' + cc(ws2.totalPnl) + ' mono">' + fmt(ws2.totalPnl) + '</div><div class="metric-sub">' + ws2.total + ' trades</div></div>' +
-    '<div class="metric"><div class="metric-label">Win Rate</div><div class="metric-val mono">' + ws2.winRate.toFixed(0) + '<span style="font-size:13px;color:var(--tt);">%</span></div><div class="metric-sub">' + ws2.wins + 'W Â· ' + ws2.losses + 'L</div></div>';
-  $('wr-status').textContent = saved ? ('Created ' + (review.createdAt ? fmtStamp(review.createdAt) : 'earlier') + (review.updatedAt && review.updatedAt !== review.createdAt ? ' Â· edited ' + fmtStamp(review.updatedAt) : '')) : 'Not created yet';
+    '<div class="metric"><div class="metric-label">Win Rate</div><div class="metric-val mono">' + ws2.winRate.toFixed(0) + '<span style="font-size:13px;color:var(--tt);">%</span></div><div class="metric-sub">' + ws2.wins + 'W · ' + ws2.losses + 'L</div></div>';
+  $('wr-status').textContent = saved ? ('Created ' + (review.createdAt ? fmtStamp(review.createdAt) : 'earlier') + (review.updatedAt && review.updatedAt !== review.createdAt ? ' · edited ' + fmtStamp(review.updatedAt) : '')) : 'Not created yet';
   $('wr-save').textContent = saved ? 'Update review' : 'Create review';
   var h = '<div style="margin-bottom:14px;"><div class="wr-label">Week Rating</div><div class="wr-rating">';
-  for (var i = 1; i <= 5; i++) h += '<div class="wr-star' + (review.rating >= i ? ' on' : '') + '" data-r="' + i + '">' + ['ðŸ˜ž', 'ðŸ˜', 'ðŸ™‚', 'ðŸ˜Š', 'ðŸ”¥'][i - 1] + '</div>';
+  for (var i = 1; i <= 5; i++) h += '<div class="wr-star' + (review.rating >= i ? ' on' : '') + '" data-r="' + i + '">' + ['😞', '😐', '🙂', '😊', '🔥'][i - 1] + '</div>';
   h += '</div></div>';
   WR_TEMPLATE.forEach(function (q) { h += '<div class="wr-section"><div class="wr-label">' + q.label + '</div><textarea class="wr-textarea" id="wr-' + q.id + '" placeholder="' + q.placeholder + '">' + esc(review[q.id] || '') + '</textarea></div>'; });
   $('wr-form').innerHTML = h;
@@ -3420,13 +3421,13 @@ function saveWeeklyReview() {
 }
 function renderWrList() {
   var keys = Object.keys(weeklyReviews).sort().reverse(), el = $('wr-list');
-  if (!keys.length) { el.innerHTML = '<div class="empty-state" style="padding:34px 16px;"><div class="empty-icon">ðŸ“…</div><div class="empty-title">No reviews yet</div><div class="empty-desc">Write this week\'s review above and press Create review. It will be saved here with its dates.</div></div>'; return; }
+  if (!keys.length) { el.innerHTML = '<div class="empty-state" style="padding:34px 16px;"><div class="empty-icon">📅</div><div class="empty-title">No reviews yet</div><div class="empty-desc">Write this week\'s review above and press Create review. It will be saved here with its dates.</div></div>'; return; }
   el.innerHTML = keys.map(function (k) {
     var r = weeklyReviews[k], ws = new Date(k + 'T12:00:00'), pnl = wrWeekPnl(ws).reduce(function (a, t) { return a + t.pnl; }, 0);
     var first = ''; WR_TEMPLATE.some(function (q) { if (r[q.id] && String(r[q.id]).trim()) { first = String(r[q.id]).trim(); return true; } return false; });
     return '<div class="wr-item" data-wk="' + esc(k) + '"><div style="flex:1;min-width:0;"><div style="display:flex;justify-content:space-between;gap:10px;"><b style="font-size:13px;">' + esc(wrWeekRange(ws)) + '</b><span class="' + cc(pnl) + ' mono" style="font-size:12px;">' + fmt(pnl) + '</span></div>' +
-      '<div class="wr-meta">' + (r.rating ? ['ðŸ˜ž', 'ðŸ˜', 'ðŸ™‚', 'ðŸ˜Š', 'ðŸ”¥'][r.rating - 1] + ' Â· ' : '') + 'Created ' + (r.createdAt ? esc(fmtStamp(r.createdAt)) : 'earlier') + '</div>' +
-      (first ? '<div class="wr-snip">' + esc(first.length > 120 ? first.slice(0, 120) + 'â€¦' : first) + '</div>' : '') + '</div>' +
+      '<div class="wr-meta">' + (r.rating ? ['😞', '😐', '🙂', '😊', '🔥'][r.rating - 1] + ' · ' : '') + 'Created ' + (r.createdAt ? esc(fmtStamp(r.createdAt)) : 'earlier') + '</div>' +
+      (first ? '<div class="wr-snip">' + esc(first.length > 120 ? first.slice(0, 120) + '…' : first) + '</div>' : '') + '</div>' +
       '<button class="btn btn-danger btn-sm wr-del" data-wk="' + esc(k) + '" type="button">Delete</button></div>';
   }).join('');
   el.querySelectorAll('.wr-item').forEach(function (it) {
@@ -3441,7 +3442,7 @@ function renderWrList() {
   });
 }
 
-// â”€â”€ achievements: more badges, streak helpers, pop-up â”€â”€
+// ── achievements: more badges, streak helpers, pop-up ──
 function greenDayStats() { var dm = dailyMap(), ds = Object.keys(dm).sort(), run = 0, best = 0; ds.forEach(function (d) { if (dm[d] > 0) { run++; if (run > best) best = run; } else run = 0; }); return { cur: run, best: best }; }
 function journalStreak() {
   var set = {}, ds = []; psychLog.forEach(function (p) { if (p.date && !set[p.date]) { set[p.date] = 1; ds.push(p.date); } }); ds.sort();
@@ -3452,22 +3453,22 @@ function journalStreak() {
   return { cur: cur, best: best };
 }
 [
- { id: 'trades_250', icon: 'ðŸ—‚', name: 'Seasoned Logger', desc: 'Log 250 trades', check: function (s, t) { return t.length >= 250; } },
- { id: 'trades_500', icon: 'ðŸ›', name: 'Archivist', desc: 'Log 500 trades', check: function (s, t) { return t.length >= 500; } },
- { id: 'green_days_3', icon: 'ðŸŒ±', name: 'Green Streak', desc: '3 profitable days in a row', check: function () { return greenDayStats().best >= 3; } },
- { id: 'green_days_5', icon: 'ðŸŒ²', name: 'Green Forest', desc: '5 profitable days in a row', check: function () { return greenDayStats().best >= 5; } },
- { id: 'green_days_10', icon: 'ðŸ”', name: 'Unstoppable', desc: '10 profitable days in a row', check: function () { return greenDayStats().best >= 10; } },
- { id: 'pf_3', icon: 'ðŸ’Ž', name: 'Diamond Edge', desc: 'Profit factor 3.0+ (20+ trades)', check: function (s) { return s.total >= 20 && isFinite(s.pf) && s.pf >= 3; } },
- { id: 'wr_70', icon: 'ðŸŽ¯', name: 'Sniper', desc: '70%+ win rate (30+ trades)', check: function (s) { return s.total >= 30 && s.winRate >= 70; } },
- { id: 'big_win_3k', icon: 'ðŸš€', name: 'Moonshot', desc: 'A single trade over $3,000', check: function (s) { return s.best >= 3000; } },
- { id: 'journal_7', icon: 'ðŸ““', name: 'Daily Journaler', desc: '7 days in a row with a mindset entry', check: function () { return journalStreak().best >= 7; } },
- { id: 'reviews_3', icon: 'ðŸ“…', name: 'Weekly Habit', desc: 'Create 3 weekly reviews', check: function () { return Object.keys(weeklyReviews).length >= 3; } },
- { id: 'rules_5', icon: 'ðŸ“œ', name: 'Rule Writer', desc: 'Write 5 rules in My Rules', check: function () { return rules.length >= 5; } },
- { id: 'rule_keeper', icon: 'ðŸ›¡', name: 'Rule Keeper', desc: '20 trades in a row with no rule broken', check: function (s, t) { if (!rules.length || t.length < 20) return false; var ids = {}; breaks.forEach(function (b) { ids[b.tradeId] = 1; }); return t.slice(0, 20).every(function (x) { return !ids[x.id]; }); } },
- { id: 'diverse_5', icon: 'ðŸŒ', name: 'Diversified', desc: 'Trade 5 different symbols', check: function (s, t) { var m = {}; t.forEach(function (x) { m[x.symbol] = 1; }); return Object.keys(m).length >= 5; } },
- { id: 'tags_5', icon: 'ðŸ·', name: 'Tag Master', desc: 'Use 5 different tags', check: function (s, t) { var m = {}; t.forEach(function (x) { (x.tags || []).forEach(function (g) { m[g] = 1; }); }); return Object.keys(m).length >= 5; } },
- { id: 'ice_cold', icon: 'ðŸ§Š', name: 'Ice Cold', desc: '20 trades in a row without Revenge or FOMO', check: function (s, t) { if (t.length < 20) return false; return t.slice(0, 20).every(function (x) { return !(x.tags || []).concat(x.emotion || []).some(function (g) { var q = String(g).toLowerCase(); return q === 'revenge' || q === 'fomo'; }); }); } },
- { id: 'green_month', icon: 'ðŸ“†', name: 'Green Month', desc: 'End a calendar month in profit (10+ trades)', check: function (s, t) { var m = {}; t.forEach(function (x) { var k = x.date.slice(0, 7); (m[k] = m[k] || { p: 0, n: 0 }); m[k].p += x.pnl; m[k].n++; }); return Object.keys(m).some(function (k) { return m[k].n >= 10 && m[k].p > 0; }); } }
+ { id: 'trades_250', icon: '🗂', name: 'Seasoned Logger', desc: 'Log 250 trades', check: function (s, t) { return t.length >= 250; } },
+ { id: 'trades_500', icon: '🏛', name: 'Archivist', desc: 'Log 500 trades', check: function (s, t) { return t.length >= 500; } },
+ { id: 'green_days_3', icon: '🌱', name: 'Green Streak', desc: '3 profitable days in a row', check: function () { return greenDayStats().best >= 3; } },
+ { id: 'green_days_5', icon: '🌲', name: 'Green Forest', desc: '5 profitable days in a row', check: function () { return greenDayStats().best >= 5; } },
+ { id: 'green_days_10', icon: '🏔', name: 'Unstoppable', desc: '10 profitable days in a row', check: function () { return greenDayStats().best >= 10; } },
+ { id: 'pf_3', icon: '💎', name: 'Diamond Edge', desc: 'Profit factor 3.0+ (20+ trades)', check: function (s) { return s.total >= 20 && isFinite(s.pf) && s.pf >= 3; } },
+ { id: 'wr_70', icon: '🎯', name: 'Sniper', desc: '70%+ win rate (30+ trades)', check: function (s) { return s.total >= 30 && s.winRate >= 70; } },
+ { id: 'big_win_3k', icon: '🚀', name: 'Moonshot', desc: 'A single trade over $3,000', check: function (s) { return s.best >= 3000; } },
+ { id: 'journal_7', icon: '📓', name: 'Daily Journaler', desc: '7 days in a row with a mindset entry', check: function () { return journalStreak().best >= 7; } },
+ { id: 'reviews_3', icon: '📅', name: 'Weekly Habit', desc: 'Create 3 weekly reviews', check: function () { return Object.keys(weeklyReviews).length >= 3; } },
+ { id: 'rules_5', icon: '📜', name: 'Rule Writer', desc: 'Write 5 rules in My Rules', check: function () { return rules.length >= 5; } },
+ { id: 'rule_keeper', icon: '🛡', name: 'Rule Keeper', desc: '20 trades in a row with no rule broken', check: function (s, t) { if (!rules.length || t.length < 20) return false; var ids = {}; breaks.forEach(function (b) { ids[b.tradeId] = 1; }); return t.slice(0, 20).every(function (x) { return !ids[x.id]; }); } },
+ { id: 'diverse_5', icon: '🌍', name: 'Diversified', desc: 'Trade 5 different symbols', check: function (s, t) { var m = {}; t.forEach(function (x) { m[x.symbol] = 1; }); return Object.keys(m).length >= 5; } },
+ { id: 'tags_5', icon: '🏷', name: 'Tag Master', desc: 'Use 5 different tags', check: function (s, t) { var m = {}; t.forEach(function (x) { (x.tags || []).forEach(function (g) { m[g] = 1; }); }); return Object.keys(m).length >= 5; } },
+ { id: 'ice_cold', icon: '🧊', name: 'Ice Cold', desc: '20 trades in a row without Revenge or FOMO', check: function (s, t) { if (t.length < 20) return false; return t.slice(0, 20).every(function (x) { return !(x.tags || []).concat(x.emotion || []).some(function (g) { var q = String(g).toLowerCase(); return q === 'revenge' || q === 'fomo'; }); }); } },
+ { id: 'green_month', icon: '📆', name: 'Green Month', desc: 'End a calendar month in profit (10+ trades)', check: function (s, t) { var m = {}; t.forEach(function (x) { var k = x.date.slice(0, 7); (m[k] = m[k] || { p: 0, n: 0 }); m[k].p += x.pnl; m[k].n++; }); return Object.keys(m).some(function (k) { return m[k].n >= 10 && m[k].p > 0; }); } }
 ].forEach(function (b) { BADGES.push(b); });
 
 var badgeT = null;
@@ -3491,7 +3492,7 @@ function showAchievement(b) {
   el.addEventListener('click', kill); setTimeout(kill, 5000);
 }
 
-// â”€â”€ prop-firm challenge (optional, counts only trades from its start date) â”€â”€
+// ── prop-firm challenge (optional, counts only trades from its start date) ──
 function propTrades() { return trades.filter(function (t) { return !propCfg.startDate || t.date >= propCfg.startDate; }); }
 function renderProp() {
   var on = !!propCfg.enabled;
@@ -3499,7 +3500,7 @@ function renderProp() {
   if (!on) return;
   $('prop-name').value = propCfg.name || 'FTMO'; $('prop-acct').value = propCfg.account || 100000; $('prop-maxdd').value = propCfg.maxdd || 10;
   $('prop-daily').value = propCfg.daily || 5; $('prop-target').value = propCfg.target || 10; $('prop-consist').value = propCfg.consist || 30; $('prop-start').value = propCfg.startDate || localDateStr();
-  $('prop-label').textContent = (propCfg.name || 'Challenge') + ' $' + (parseFloat(propCfg.account) || 100000).toLocaleString() + ' Â· started ' + fmtD(propCfg.startDate || localDateStr());
+  $('prop-label').textContent = (propCfg.name || 'Challenge') + ' $' + (parseFloat(propCfg.account) || 100000).toLocaleString() + ' · started ' + fmtD(propCfg.startDate || localDateStr());
   var acc = parseFloat(propCfg.account) || 100000;
   var maxDD = acc * parseFloat(propCfg.maxdd || 10) / 100, dailyLim = acc * parseFloat(propCfg.daily || 5) / 100, profTgt = acc * parseFloat(propCfg.target || 10) / 100, consist = parseFloat(propCfg.consist || 30);
   var pts = propTrades(), s = stats(pts), dm = {}; pts.forEach(function (t) { dm[t.date] = (dm[t.date] || 0) + t.pnl; });
@@ -3515,7 +3516,7 @@ function renderProp() {
   function row(label, used, total, color, val) { return '<div class="prop-row"><div class="sdot" style="background:' + color + '"></div><div style="flex:1;"><div style="display:flex;justify-content:space-between;margin-bottom:3px;gap:8px;"><span>' + label + '</span><span class="mono" style="color:' + color + '">' + val + '</span></div><div class="prog-bar"><div class="prog-fill" style="width:' + Math.min(100, total > 0 ? used / total * 100 : 0) + '%;background:' + color + '"></div></div></div></div>'; }
   var G = 'var(--greend)', R = 'var(--redd)', Y = '#fbbf24';
   $('prop-rules').innerHTML = row('Max Drawdown (' + propCfg.maxdd + '%)', s.maxDD, maxDD, ddR >= 1 ? R : ddR >= .8 ? Y : G, fmt(-s.maxDD) + ' / ' + fmt(-maxDD)) +
-    row('Daily Loss Limit (' + propCfg.daily + '%) Â· worst day', -worst, dailyLim, dayR >= 1 ? R : dayR >= .8 ? Y : G, fmt(worst) + ' / ' + fmt(-dailyLim)) +
+    row('Daily Loss Limit (' + propCfg.daily + '%) · worst day', -worst, dailyLim, dayR >= 1 ? R : dayR >= .8 ? Y : G, fmt(worst) + ' / ' + fmt(-dailyLim)) +
     row('Consistency (max ' + consist + '% from one day)', cPct, consist, cOk ? G : Y, cPct.toFixed(1) + '%') +
     row('Profit Target (' + propCfg.target + '%)', Math.max(0, s.totalPnl), profTgt, hit ? G : 'var(--acc)', fmt(s.totalPnl) + ' / ' + fmt(profTgt));
   var sd2 = days.sort().slice(-20).map(function (k) { return { date: k, pnl: dm[k] }; });
@@ -3530,7 +3531,7 @@ function savePropCfg() {
   sd(K.PR, propCfg); renderProp(); toast('Challenge saved');
 }
 
-// â”€â”€ My Rules â”€â”€
+// ── My Rules ──
 var RULE_TYPES = {
   loss_trade: { label: 'Max loss on one trade ($)', num: true, ph: '500' },
   loss_day: { label: 'Max loss in one day ($)', num: true, ph: '1000' },
@@ -3630,17 +3631,17 @@ function renderRules() {
   var list = $('rl-list');
   list.innerHTML = rules.length ? rules.map(function (r) {
     var n = breaks.filter(function (b) { return b.ruleId === r.id; }).length;
-    return '<div class="rl-item"><div style="flex:1;min-width:0;"><div class="rl-text">' + esc(r.text) + '</div><div class="rl-desc">' + esc(ruleDesc(r)) + (n ? ' Â· <span class="pnl-neg">broken ' + n + 'Ã—</span>' : '') + '</div></div><button class="btn btn-danger btn-sm rl-del" data-id="' + esc(r.id) + '" type="button">Delete</button></div>';
-  }).join('') : '<div class="empty-state" style="padding:34px 16px;"><div class="empty-icon">ðŸ“œ</div><div class="empty-title">No rules yet</div><div class="empty-desc">Write the rules you want to trade by, like a max loss per trade or a daily limit. BullsLedger warns you when a logged trade breaks one.</div></div>';
+    return '<div class="rl-item"><div style="flex:1;min-width:0;"><div class="rl-text">' + esc(r.text) + '</div><div class="rl-desc">' + esc(ruleDesc(r)) + (n ? ' · <span class="pnl-neg">broken ' + n + '×</span>' : '') + '</div></div><button class="btn btn-danger btn-sm rl-del" data-id="' + esc(r.id) + '" type="button">Delete</button></div>';
+  }).join('') : '<div class="empty-state" style="padding:34px 16px;"><div class="empty-icon">📜</div><div class="empty-title">No rules yet</div><div class="empty-desc">Write the rules you want to trade by, like a max loss per trade or a daily limit. BullsLedger warns you when a logged trade breaks one.</div></div>';
   list.querySelectorAll('.rl-del').forEach(function (b) {
     b.addEventListener('click', function () { var id = b.dataset.id; confirm('Delete this rule? Its entries in the broken log stay.', 'Delete rule', function () { rules = rules.filter(function (r) { return r.id !== id; }); sd('forge_rules', rules); renderRules(); toast('Rule deleted'); }); });
   });
   $('rl-tbody').innerHTML = breaks.length ? breaks.map(function (b) {
     return '<tr><td style="color:var(--tt);font-size:11.5px;">' + esc(fmtStamp(b.at)) + '</td><td style="max-width:220px;white-space:normal;color:var(--tp);">' + esc(b.ruleText) + '</td><td>' + esc(b.symbol) + ' <span class="' + cc(b.pnl) + ' mono">' + fmt(b.pnl) + '</span></td><td style="max-width:300px;white-space:normal;color:var(--tt);font-size:12px;">' + esc(b.detail) + '</td></tr>';
-  }).join('') : '<tr><td colspan="4"><div class="empty-state" style="padding:34px 16px;"><div class="empty-icon">âœ…</div><div class="empty-title">No rules broken</div><div class="empty-desc">When a logged trade breaks one of your rules it shows up here.</div></div></td></tr>';
+  }).join('') : '<tr><td colspan="4"><div class="empty-state" style="padding:34px 16px;"><div class="empty-icon">✅</div><div class="empty-title">No rules broken</div><div class="empty-desc">When a logged trade breaks one of your rules it shows up here.</div></div></td></tr>';
 }
 
-// â”€â”€ WIRE ALL EVENTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── WIRE ALL EVENTS ───────────────────────────────────────
 document.addEventListener('DOMContentLoaded',function(){
 
   // NAV
@@ -3702,7 +3703,7 @@ document.addEventListener('DOMContentLoaded',function(){
         try{var ta=document.createElement('textarea');ta.value=addr;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){}
         done();
       }
-      // navigator.clipboard only exists on https / secure pages â€” fall back to the old method otherwise
+      // navigator.clipboard only exists on https / secure pages — fall back to the old method otherwise
       if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done).catch(fallback);}else{fallback();}
     });
   });
@@ -3795,7 +3796,7 @@ document.addEventListener('DOMContentLoaded',function(){
   $('export-json-btn').addEventListener('click',exportData);
   $('import-json-btn').addEventListener('click',function(){$('import-file').click();});
   $('import-file').addEventListener('change',importData);
-  $('reset-btn').addEventListener('click',function(){confirm('Permanently delete ALL data â€” trades, notes, psychology, settings?','Reset Everything',resetAll);});
+  $('reset-btn').addEventListener('click',function(){confirm('Permanently delete ALL data — trades, notes, psychology, settings?','Reset Everything',resetAll);});
 
   // SCREENSHOT
   initScreenshot();
