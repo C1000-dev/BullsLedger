@@ -1674,6 +1674,7 @@ var cloudSyncUserId = '';
 var cloudSyncTimer = null;
 var cloudSyncBusy = false;
 var cloudHydrating = false;
+var MAX_CLOUD_PAYLOAD_BYTES = 5000000;
 
 function journalSnapshot() {
   if (typeof saveWorkspaceIndex === 'function') saveWorkspaceIndex();
@@ -1781,7 +1782,14 @@ function queueCloudSave() {
 function saveJournalToCloud(force) {
   if (!authUser || !sbClient || cloudHydrating || (!force && cloudSyncBusy)) return Promise.resolve();
   cloudSyncBusy = true;
-  var payload = {user_id: authUser.id, data: journalSnapshot(), updated_at: new Date().toISOString()};
+  var snapshot = journalSnapshot();
+  var serialized = JSON.stringify(snapshot);
+  if (serialized.length > MAX_CLOUD_PAYLOAD_BYTES) {
+    cloudSyncBusy = false;
+    toast('Cloud save paused: journal is too large. Export a backup first.');
+    return Promise.resolve({error:{message:'Journal payload exceeds the safe cloud size limit.'}});
+  }
+  var payload = {user_id: authUser.id, data: snapshot, updated_at: new Date().toISOString()};
   return sbClient.from('journals').upsert(payload, {onConflict:'user_id'}).then(function (r) {
     if (r.error) { console.warn('[BullsLedger] cloud journal save failed', r.error); toast('Cloud save failed. Your local copy is safe.'); }
     return r;
@@ -1798,6 +1806,7 @@ function syncJournalAfterAuth() {
   sbClient.from('journals').select('data').eq('user_id', syncingUserId).maybeSingle().then(function (r) {
     if (r.error) throw r.error;
     var remote = r.data && r.data.data;
+    if (remote && JSON.stringify(remote).length > MAX_CLOUD_PAYLOAD_BYTES) throw new Error('Cloud journal exceeds the safe size limit.');
     var merged = remote && journalHasContent(remote) ? mergeJournal(local, remote) : local;
     writeJournalLocal(merged);
     return sbClient.from('journals').upsert({user_id:syncingUserId,data:merged,updated_at:new Date().toISOString()}, {onConflict:'user_id'});
@@ -3311,7 +3320,15 @@ function openMobDrawer(){
 var AUTH_CFG = window.BULLSLEDGER_CONFIG || {};
 var SUPABASE_URL = AUTH_CFG.supabaseUrl || '';
 var SUPABASE_KEY = AUTH_CFG.supabaseKey || '';
-var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_KEY);
+function isSafeBrowserAuthKey(key){
+  if(/service_role|sb_secret_/i.test(String(key||'')))return false;
+  try{
+    var part=String(key||'').split('.')[1];
+    if(part){var json=JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/')));if(json.role==='service_role')return false;}
+  }catch(e){}
+  return true;
+}
+var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_KEY && isSafeBrowserAuthKey(SUPABASE_KEY));
 var SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';
 var GUEST_KEY = 'forge_guest';
 var sbClient = null, authUser = null, authMode = 'signin', authIsGate = false, authBusy = false;
@@ -3331,12 +3348,18 @@ function initialOf(n){return (String(n||'T').trim().charAt(0)||'T').toUpperCase(
 
 function setAvatarElement(el,avatar,fallback){
   if(!el)return;
+  avatar=safeAvatarSource(avatar);
   while(el.firstChild)el.removeChild(el.firstChild);
   if(avatar){
     var img=document.createElement('img');
     img.src=avatar;img.alt='';img.draggable=false;
     el.appendChild(img);
   }else el.textContent=fallback||'T';
+}
+
+function safeAvatarSource(value){
+  var src=String(value||'');
+  return /^data:image\/(?:jpeg|png|webp);base64,/i.test(src)&&src.length<500000?src:'';
 }
 
 function compressAvatar(file,cb){
@@ -3463,6 +3486,12 @@ function friendlyAuthError(err){
   return (err&&err.message)||'Something went wrong. Please try again.';
 }
 
+function strongPasswordMessage(pw){
+  if(String(pw||'').length<12)return 'Use at least 12 characters for a stronger password.';
+  if(!/[A-Za-z]/.test(pw)||!/[0-9]/.test(pw))return 'Use at least one letter and one number in your password.';
+  return '';
+}
+
 function submitAuth(){
   if(authBusy)return;
   var email=$('auth-email').value.trim(),pw=$('auth-password').value,pw2=$('auth-confirm').value,name=$('auth-name').value.trim();
@@ -3471,7 +3500,7 @@ function submitAuth(){
   if(authMode!=='recovery'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setAuthMsg('Enter a valid email address.');return;}
   if(authMode==='signin'&&!pw){setAuthMsg('Enter your password.');return;}
   if(authMode==='signup'||authMode==='recovery'){
-    if(pw.length<8){setAuthMsg('Use at least 8 characters for your password.');return;}
+    var passwordIssue=strongPasswordMessage(pw);if(passwordIssue){setAuthMsg(passwordIssue);return;}
     if(pw!==pw2){setAuthMsg("Passwords don't match.");return;}
   }
   if(!sbClient){
@@ -3523,7 +3552,7 @@ function changePassword(){
   var pw=$('pf-pw').value,pw2=$('pf-pw2').value,m=$('pf-pw-msg');
   function msg(t,k){m.textContent=t;m.className='auth-msg '+(k==='ok'?'ok':'err');}
   if(!sbClient||!authUser){msg('Sign in first.');return;}
-  if(pw.length<8){msg('Use at least 8 characters.');return;}
+  var passwordIssue=strongPasswordMessage(pw);if(passwordIssue){msg(passwordIssue);return;}
   if(pw!==pw2){msg("Passwords don't match.");return;}
   sbClient.auth.updateUser({password:pw}).then(function(r){
     if(r.error){msg(friendlyAuthError(r.error));return;}
