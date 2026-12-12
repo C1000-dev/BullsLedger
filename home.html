@@ -4185,7 +4185,7 @@ document.addEventListener('DOMContentLoaded',function(){
   $('topbar-sub').textContent=currentMonthLabel();
   $('trade-count').textContent=trades.length;
   showPage('dashboard');
-  window.__appReady=true;   // tells the loading screen the app is built
+  window.BullsLedgerApp={getClient:function(){return sbClient;},getUser:function(){return authUser;},getWorkspaces:function(){return workspaceRecords;},getActiveWorkspaceId:function(){return activeWorkspaceId;},getWorkspaceSnapshot:function(id){if(id===activeWorkspaceId)return workspaceDataFromGlobals();var w=workspaceRecords.filter(function(x){return x.id===id;})[0];return w&&w.data||{};},saveWorkspaceIndex:function(){return saveWorkspaceIndex();},resetAll:function(){return resetAll();}}; window.__appReady=true;   // tells the loading screen the app is built
 });
 
 })();
