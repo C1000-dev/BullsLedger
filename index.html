@@ -480,6 +480,33 @@ select option{background:var(--s2);}
   .overlay{align-items:center;padding:12px;}
   .overlay .modal{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-height:88vh;border-radius:11px;}
 }
+
+/* Responsive community controls and centered overlays */
+#community-btn,#support-btn{min-height:54px;}
+@media (max-width:640px){
+  .overlay{align-items:center;padding:12px;}
+  .overlay .modal{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-height:88vh;border-radius:11px;}
+}
+@media (min-width:641px) and (max-width:1100px){
+  .sidebar{width:190px;}
+  .main{margin-left:190px;}
+  .sidebar-logo{padding:18px 14px 16px;}
+  .brand-word-img{width:104px;}
+  .nav-btn{padding:7px 8px;font-size:12px;gap:7px;}
+  .nav-label{padding:0 8px;}
+  .topbar{padding:11px 18px;}
+  .pc{padding:18px;}
+  .frow3{grid-template-columns:1fr 1fr;}
+  .modal{max-width:520px;}
+}
+@media (min-width:641px) and (max-width:900px){
+  .sidebar{width:176px;}
+  .main{margin-left:176px;}
+  .brand-word-img{width:90px;}
+  .topbar{padding:10px 14px;}
+  .pc{padding:15px;}
+  .frow,.frow3{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
