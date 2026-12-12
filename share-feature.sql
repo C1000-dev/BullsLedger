@@ -110,6 +110,7 @@ begin
     ),
     'comments', coalesce((select jsonb_agg(jsonb_build_object(
       'id', c.id,
+      'user_id', c.user_id,
       'parent_id', c.parent_id,
       'body', c.body,
       'display_name', coalesce(nullif(u.raw_user_meta_data->>'display_name',''), 'Trader'),
