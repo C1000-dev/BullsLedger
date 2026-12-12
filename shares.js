@@ -51,6 +51,25 @@
     var brand = document.querySelector('.brand-word-img');
     return brand ? (brand.currentSrc || brand.src) : '/bullsledger-full.png';
   }
+  function localProfileAvatar() {
+    var value = window.settings && window.settings.avatar;
+    if (!value) {
+      try { value = (JSON.parse(localStorage.getItem('forge_settings') || '{}') || {}).avatar; } catch (e) {}
+    }
+    value = String(value || '');
+    return /^(https?:\/\/|data:image\/(?:png|jpe?g|webp|gif);base64,)/i.test(value) ? value : '';
+  }
+  function syncCurrentAvatarMetadata() {
+    var c = client(), me = user(), avatar = localProfileAvatar();
+    if (!c || !me || !c.auth || typeof c.auth.updateUser !== 'function') return;
+    var signature = me.id + ':' + avatar;
+    if (window.__blAvatarSyncSignature === signature) return;
+    window.__blAvatarSyncSignature = signature;
+    c.auth.updateUser({data:{avatar_url:avatar || null}}).catch(function (e) {
+      console.warn('[BullsLedger] avatar metadata sync failed', e);
+      window.__blAvatarSyncSignature = '';
+    });
+  }
 
   function addStyles() {
     var style = document.createElement('style');
@@ -241,7 +260,8 @@
   }
   function drawShareChart(points){
     var canvas=document.getElementById('share-equity-chart');
-    if(!canvas||typeof Chart==='undefined')return;
+    if(!canvas)return;
+    if(typeof Chart==='undefined'){setTimeout(function(){drawShareChart(points);},500);return;}
     if(window.__blShareChart){try{window.__blShareChart.destroy();}catch(e){}}
     var last=points.length?Number(points[points.length-1].pnl)||0:0;
     var lineColor=last>=0?'rgba(74,222,128,.8)':'rgba(248,113,113,.8)';
@@ -252,7 +272,7 @@
         tension:.4,pointRadius:points.length>50?0:2.5,pointHoverRadius:4}]
     },options:{responsive:true,maintainAspectRatio:false,animation:{duration:280},plugins:{legend:{display:false},tooltip:{backgroundColor:'#1e1f20',borderColor:'rgba(255,255,255,.09)',borderWidth:1,titleColor:'#d0d6e0',bodyColor:'#8a8f98',padding:9,cornerRadius:6}},scales:{x:{grid:{color:'transparent'},ticks:{color:'#62666d',font:{size:10},maxTicksLimit:10}},y:{grid:{color:'rgba(255,255,255,.03)'},ticks:{color:'#62666d',font:{size:10},callback:function(v){return v>=0?'+$'+Number(v).toLocaleString():'-$'+Math.abs(Number(v)).toLocaleString();}}}},interaction:{mode:'index',intersect:false}}});
   }
-  function avatarMarkup(c){var name=String(c.display_name||'Trader'), initial=esc(name.trim().charAt(0).toUpperCase()||'T');return c.avatar_url?'<img class="share-avatar" src="'+esc(c.avatar_url)+'" alt="'+esc(name)+'" loading="lazy">':'<span class="share-avatar share-avatar-fallback">'+initial+'</span>';}
+  function avatarMarkup(c){var name=String(c.display_name||'Trader'), initial=esc(name.trim().charAt(0).toUpperCase()||'T'), avatar=c.avatar_url||((user()&&c.user_id===user().id)?localProfileAvatar():'');return avatar?'<img class="share-avatar" src="'+esc(avatar)+'" alt="'+esc(name)+'" loading="lazy">':'<span class="share-avatar share-avatar-fallback">'+initial+'</span>';}
   function commentMarkup(c,children){
     var actions='<button class="share-small-btn" data-share-like="'+esc(c.id)+'">♥ '+Number(c.likes||0)+'</button><button class="share-small-btn" data-share-reply="'+esc(c.id)+'">Reply</button>'+(c.can_delete?'<button class="share-small-btn" data-share-delete="'+esc(c.id)+'">Delete</button>':'');
     return '<div class="share-comment"><div class="share-comment-inner">'+avatarMarkup(c)+'<div style="min-width:0;flex:1"><div class="share-comment-meta">'+esc(c.display_name||'Trader')+' · '+new Date(c.created_at).toLocaleString()+'</div><div class="share-comment-body">'+esc(c.body)+'</div><div class="share-comment-actions">'+actions+'</div>'+(children?'<div class="share-replies">'+children+'</div>':'')+'</div></div></div>';
@@ -281,5 +301,5 @@
   function syncShares(force){var c=client();if(!c||!user()||syncTimer)return;syncTimer=setTimeout(function(){syncTimer=null;},1200);c.from('journal_shares').select('id,workspace_id').eq('owner_id',user().id).is('revoked_at',null).then(function(r){if(r.error)return;(r.data||[]).forEach(function(s){var w=workspaces().filter(function(x){return x.id===s.workspace_id;})[0];if(!w)return;var snap=snapshotFor(w),signature=''+JSON.stringify(snap);if(force||shareSnapshotSignatures[s.id]!==signature){shareSnapshotSignatures[s.id]=signature;c.from('journal_shares').update({snapshot:snap,updated_at:new Date().toISOString()}).eq('id',s.id).eq('owner_id',user().id);}});});}
   addStyles();
   if(shareToken){var root=publicShell();waitForClient(function(){loadPublic(root);socialTimer=setInterval(function(){if(publicShare)refreshPublic(root);},BL_SHARE_POLL);});}
-  else {addOwnerUI();document.addEventListener('DOMContentLoaded',function(){syncShares(true);setInterval(function(){syncShares(false);},4000);window.addEventListener('bl:workspace-updated',function(){syncShares(true);});document.addEventListener('visibilitychange',function(){if(!document.hidden)syncShares(true);});installResetGuard();});}
+  else {addOwnerUI();document.addEventListener('DOMContentLoaded',function(){syncCurrentAvatarMetadata();syncShares(true);setInterval(function(){syncShares(false);},4000);window.addEventListener('bl:workspace-updated',function(){syncCurrentAvatarMetadata();syncShares(true);});document.addEventListener('visibilitychange',function(){if(!document.hidden){syncCurrentAvatarMetadata();syncShares(true);}});installResetGuard();});}
 })();
