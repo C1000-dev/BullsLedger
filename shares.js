@@ -14,27 +14,33 @@
       return ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'})[c];
     });
   }
+  function appBridge() { return window.BullsLedgerApp || {}; }
   function money(n) {
     n = Number(n) || 0;
     return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
   }
-  function client() { return window.sbClient || null; }
-  function user() { return window.authUser || null; }
-  function workspaces() { return Array.isArray(window.workspaceRecords) ? window.workspaceRecords : []; }
+  function client() { var a=appBridge(); return typeof a.getClient==='function' ? a.getClient() : (window.sbClient || null); }
+  function user() { var a=appBridge(); return typeof a.getUser==='function' ? a.getUser() : (window.authUser || null); }
+  function workspaces() { var a=appBridge(); var list=typeof a.getWorkspaces==='function' ? a.getWorkspaces() : window.workspaceRecords; return Array.isArray(list) ? list : []; }
+  function activeId() { var a=appBridge(); return typeof a.getActiveWorkspaceId==='function' ? a.getActiveWorkspaceId() : window.activeWorkspaceId; }
   function activeData(w) {
-    if (w && w.id === window.activeWorkspaceId && typeof window.workspaceDataFromGlobals === 'function') return window.workspaceDataFromGlobals();
+    var a=appBridge();
+    if (w && typeof a.getWorkspaceSnapshot==='function') return a.getWorkspaceSnapshot(w.id) || {};
+    if (w && w.id === activeId() && typeof window.workspaceDataFromGlobals === 'function') return window.workspaceDataFromGlobals();
     return (w && w.data) || {};
   }
   function snapshotFor(w) {
-    if (typeof window.saveWorkspaceIndex === 'function') window.saveWorkspaceIndex();
+    var a=appBridge();
+    if(typeof a.saveWorkspaceIndex==='function')a.saveWorkspaceIndex();
+    else if (typeof window.saveWorkspaceIndex === 'function') window.saveWorkspaceIndex();
     return activeData(w);
   }
   function shareUrl(token) { return location.origin + '/home?share=' + encodeURIComponent(token); }
   function randomToken() {
-    var n;
-    if (window.crypto && crypto.getRandomValues) n = Math.floor((crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296) * 9000000000) + 1000000000;
-    else n = Math.floor(1000000000 + Math.random() * 9000000000);
-    return String(n);
+    var alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out='';
+    if(window.crypto&&crypto.getRandomValues){var bytes=new Uint8Array(10);crypto.getRandomValues(bytes);for(var i=0;i<10;i++)out+=alphabet[bytes[i]%alphabet.length];}
+    else for(var j=0;j<10;j++)out+=alphabet[Math.floor(Math.random()*alphabet.length)];
+    return out;
   }
   function joinedKey() { return 'bl_shared_journals_' + (user() ? user().id : 'guest'); }
   function joinedJournals() { try { return JSON.parse(localStorage.getItem(joinedKey()) || '[]') || []; } catch (e) { return []; } }
@@ -79,7 +85,7 @@
     if(shareTab==='view'){renderViewTab(box,tabs);return;}
     if(!user()){box.innerHTML=tabs+'<div class="workspace-empty"><div style="font-size:15px;color:var(--ts);margin-bottom:6px">Sign in to share your journal</div><div>Your shared journals stay connected to your account. You can still view someone else’s journal with a code.</div></div>';wireShareTabs(box);return;}
     var ws=workspaces();
-    var options=ws.map(function(w){return '<option value="'+esc(w.id)+'" '+(w.id===window.activeWorkspaceId?'selected':'')+'>'+esc(w.name||'Workspace')+'</option>';}).join('');
+    var options=ws.map(function(w){return '<option value="'+esc(w.id)+'" '+(w.id===activeId()?'selected':'')+'>'+esc(w.name||'Workspace')+'</option>';}).join('');
     box.innerHTML=tabs+'<div class="share-create"><select id="share-workspace-select">'+options+'</select><input id="share-title-input" maxlength="80" placeholder="Share title (optional)"><button class="btn btn-primary" id="share-create-btn" type="button">Share workspace</button></div><div class="share-note">Choose a workspace to create a read-only journal share. You will receive a 10-digit code and a link.</div><div id="share-list" class="share-list" style="margin-top:14px"><div class="share-empty">Loading shares…</div></div>';
     wireShareTabs(box);
     document.getElementById('share-create-btn').addEventListener('click', createShare);
@@ -115,8 +121,17 @@
   function createShare(){
     var c=client(), sel=document.getElementById('share-workspace-select'), title=document.getElementById('share-title-input'); if(!c||!user()||!sel)return;
     var w=workspaces().filter(function(x){return x.id===sel.value;})[0]; if(!w){toast('Create a workspace first');return;}
-    var label=(title.value||w.name||'Shared journal').trim(); var b=document.getElementById('share-create-btn'); b.disabled=true;
-    c.from('journal_shares').insert({owner_id:user().id,workspace_id:w.id,token:randomToken(),title:label,snapshot:snapshotFor(w)}).select('token').single().then(function(r){b.disabled=false;if(r.error){toast(r.error.message||'Could not create share');return;}renderShares();toast('Read-only share created');});
+    var label=(title.value||w.name||'Shared journal').trim(), b=document.getElementById('share-create-btn'); b.disabled=true;
+    createShareAttempt(c,w,label,b,0);
+  }
+  function createShareAttempt(c,w,label,button,attempt){
+    var token=randomToken();
+    c.from('journal_shares').insert({owner_id:user().id,workspace_id:w.id,token:token,title:label,snapshot:snapshotFor(w)}).select('token').single().then(function(r){
+      if(r.error&&r.error.code==='23505'&&attempt<10){createShareAttempt(c,w,label,button,attempt+1);return;}
+      button.disabled=false;
+      if(r.error){toast(r.error.message||'Could not create share');return;}
+      renderShares();toast('Share created with code '+token);
+    });
   }
 
   function installResetGuard(){
@@ -132,7 +147,7 @@
     var tick=setInterval(function(){remaining--;submit.textContent=remaining>0?'Wait '+remaining+' seconds':'Reset everything';if(remaining<=0){clearInterval(tick);submit.disabled=!check.checked;}},1000);
     check.addEventListener('change',function(){if(remaining<=0)submit.disabled=!check.checked;});
     modal.querySelector('#share-reset-cancel').addEventListener('click',function(){clearInterval(tick);modal.remove();});
-    submit.addEventListener('click',function(){if(submit.disabled)return;clearInterval(tick);var u=user(),c=client();if(typeof window.resetAll==='function')window.resetAll();try{localStorage.removeItem(joinedKey());}catch(e){}if(c&&u)c.from('journal_shares').update({revoked_at:new Date().toISOString()}).eq('owner_id',u.id).is('revoked_at',null);modal.remove();toast('Everything was reset');});
+    submit.addEventListener('click',function(){if(submit.disabled)return;clearInterval(tick);var u=user(),c=client(),a=appBridge();if(typeof a.resetAll==='function')a.resetAll();else if(typeof window.resetAll==='function')window.resetAll();try{localStorage.removeItem(joinedKey());}catch(e){}if(c&&u)c.from('journal_shares').update({revoked_at:new Date().toISOString()}).eq('owner_id',u.id).is('revoked_at',null);modal.remove();toast('Everything was reset');});
   }
 
   function statData(snapshot){var ts=Array.isArray(snapshot.trades)?snapshot.trades:[], pnl=ts.reduce(function(a,t){return a+(Number(t.pnl)||0);},0), wins=ts.filter(function(t){return t.result==='Win';}).length;return{trades:ts,pnl:pnl,win:ts.length?Math.round(wins/ts.length*100):0,wins:wins};}
