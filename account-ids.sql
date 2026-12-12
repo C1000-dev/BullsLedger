@@ -58,6 +58,7 @@ begin
 end;
 $$;
 
+revoke execute on function public.get_my_account_profile() from public, anon, authenticated;
 grant execute on function public.get_my_account_profile() to authenticated;
 revoke execute on function public.allocate_account_id(uuid) from public, anon, authenticated;
 
@@ -87,6 +88,8 @@ drop trigger if exists account_profiles_after_auth_insert on auth.users;
 create trigger account_profiles_after_auth_insert
 after insert on auth.users
 for each row execute function public.account_profiles_after_auth_insert();
+
+revoke execute on function public.account_profiles_after_auth_insert() from public, anon, authenticated;
 
 -- Expose the stable ID in public share comments without exposing email addresses.
 -- Run this block after the existing share-feature.sql migration.
