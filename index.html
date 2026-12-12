@@ -789,12 +789,12 @@ select option{background:var(--s2);}
   <div class="topbar">
     <div style="display:flex;align-items:center;gap:9px;">
       <span style="font-size:14px;font-weight:500;" id="topbar-title">Dashboard</span>
-      <span style="font-size:11.5px;color:var(--tq);padding:2px 7px;background:var(--s2);border:1px solid var(--b1);border-radius:4px;" id="topbar-sub">Nov 2026</span>
+      <span style="font-size:11.5px;color:var(--tq);padding:2px 7px;background:var(--s2);border:1px solid var(--b1);border-radius:4px;" id="topbar-sub">Loading…</span>
     </div>
     <div style="display:flex;align-items:center;gap:7px;">
       <div class="search-wrap">
         <svg class="search-ico" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input class="search-inp" type="text" id="global-search" placeholder="Search trades…" style="width:220px;">
+        <input class="search-inp" type="search" id="global-search" placeholder="Search symbol, setup, notes…" title="Search your trades by symbol, setup, notes, tags, or other trade details" style="width:220px;">
       </div>
       <button class="btn btn-ghost" id="top-add-btn" type="button">
         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -849,7 +849,7 @@ select option{background:var(--s2);}
         <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
           <div class="search-wrap" style="flex:1;min-width:140px;">
             <svg class="search-ico" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input class="search-inp" type="text" id="trade-search" placeholder="Search trades…" style="width:100%;">
+            <input class="search-inp" type="search" id="trade-search" placeholder="Search symbol, setup, notes, tags…" title="Search by symbol, setup, notes, tags, or other trade details" style="width:100%;">
           </div>
           <button class="btn btn-ghost btn-sm" id="export-csv-btn" type="button">Export CSV</button>
         </div>
@@ -885,7 +885,7 @@ select option{background:var(--s2);}
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
       <div style="display:flex;align-items:center;gap:9px;">
         <button class="btn btn-ghost" id="cal-prev" type="button">←</button>
-        <span style="font-size:14px;font-weight:500;min-width:130px;text-align:center;" id="cal-label">Nov 2026</span>
+        <span style="font-size:14px;font-weight:500;min-width:130px;text-align:center;" id="cal-label">Loading…</span>
         <button class="btn btn-ghost" id="cal-next" type="button">→</button>
       </div>
       <div id="cal-summary" style="display:flex;gap:12px;font-size:12.5px;"></div>
@@ -1082,7 +1082,7 @@ select option{background:var(--s2);}
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
       <div style="display:flex;align-items:center;gap:9px;">
         <button class="btn btn-ghost" id="wr-prev" type="button">←</button>
-        <span style="font-size:14px;font-weight:500;min-width:160px;text-align:center;" id="wr-label">Week of Nov 11</span>
+        <span style="font-size:14px;font-weight:500;min-width:160px;text-align:center;" id="wr-label">Loading…</span>
         <button class="btn btn-ghost" id="wr-next" type="button">→</button>
       </div>
       <div style="display:flex;gap:7px;">
@@ -1774,6 +1774,7 @@ var charts={};
 function fmt(n,d){if(n==null)return'—';d=d===undefined?2:d;var v=parseFloat(n);var s=Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});return(v>=0?'+':'-')+'$'+s;}
 function fmtD(s){if(!s)return'—';return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
 function fmtDs(s){if(!s)return'—';return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+function currentMonthLabel(){return new Date().toLocaleDateString('en-US',{month:'short',year:'numeric'});}
 function cc(v){return parseFloat(v)>0?'pnl-pos':parseFloat(v)<0?'pnl-neg':'neutral';}
 function $(id){return document.getElementById(id);}
 function toast(msg){var el=$('toast');el.textContent=msg;el.style.opacity='1';el.style.transform='translateX(-50%) translateY(0)';clearTimeout(toast._t);toast._t=setTimeout(function(){el.style.opacity='0';el.style.transform='translateX(-50%) translateY(16px)';},2400);}
@@ -1978,7 +1979,11 @@ function getFiltered(){
   var result=$('f-result')?$('f-result').value:'';
   var sess=$('f-session')?$('f-session').value:'';
   var ts=trades.slice();
-  if(q)ts=ts.filter(function(t){return t.symbol.toLowerCase().includes(q)||(t.setup||'').toLowerCase().includes(q);});
+  if(q)ts=ts.filter(function(t){
+    // Search the normal trade fields plus imported journal details.
+    var fields=[t.symbol,t.side,t.result,t.session,t.setup,t.notes,t.note,t.strategy,t.timeframe,t.emotion,t.date,(t.tags||[]).join(' '),JSON.stringify(t)];
+    return fields.filter(Boolean).join(' ').toLowerCase().includes(q);
+  });
   if(side)ts=ts.filter(function(t){return t.side===side;});
   if(result)ts=ts.filter(function(t){return t.result===result;});
   if(sess)ts=ts.filter(function(t){return t.session===sess;});
@@ -3817,7 +3822,16 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // GLOBAL SEARCH
   $('global-search').addEventListener('input',function(){
-    if(currentPage==='trades'){$('trade-search').value=this.value;renderTrades();}
+    var value=this.value;
+    $('trade-search').value=value;
+    // The top-bar search is a shortcut to the Trades page, so it works from
+    // Dashboard and every other page instead of silently doing nothing.
+    if(value.trim() && currentPage!=='trades')showPage('trades');
+    renderTrades();
+  });
+  $('trade-search').addEventListener('input',function(){
+    $('global-search').value=this.value;
+    if(currentPage==='trades')renderTrades();
   });
 
   // TRADES SORT
@@ -3926,6 +3940,7 @@ document.addEventListener('DOMContentLoaded',function(){
   closeMobDrawer();   // start with the drawer closed + aria-hidden
   initAccounts();
   calM=new Date().getMonth();calY=new Date().getFullYear();
+  $('topbar-sub').textContent=currentMonthLabel();
   $('trade-count').textContent=trades.length;
   showPage('dashboard');
   window.__appReady=true;   // tells the loading screen the app is built
