@@ -127,6 +127,9 @@ input,select,textarea{background:var(--s2);border:1px solid var(--b2);color:var(
 input:focus,select:focus,textarea:focus{border-color:var(--accbd);}
 input::placeholder,textarea::placeholder{color:var(--tq);}
 select option{background:var(--s2);}
+.pf-email-field{display:flex;align-items:center;gap:8px;min-height:38px;background:var(--s2);border:1px solid var(--b2);border-radius:5px;padding:0 10px;color:var(--tt);overflow:hidden;}
+.pf-email-value{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pf-email-field .btn{flex-shrink:0;}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
 .frow3{grid-template-columns:1fr 1fr 1fr;}
 .fgrp{display:flex;flex-direction:column;gap:4px;}
@@ -1224,7 +1227,7 @@ select option{background:var(--s2);}
           </div>
           <div class="frow" style="margin-bottom:12px;">
             <div class="fgrp"><label class="flbl" for="pf-name">Display name</label><input type="text" id="pf-name" maxlength="40" placeholder="Your name" autocomplete="name"></div>
-            <div class="fgrp"><label class="flbl">Email</label><div style="display:flex;align-items:center;gap:8px;min-height:38px;"><span id="pf-email">Not signed in</span><button class="btn btn-ghost btn-sm hidden" id="pf-email-view" type="button">View email</button></div></div>
+            <div class="fgrp"><label class="flbl">Email</label><div class="pf-email-field"><span class="pf-email-value" id="pf-email">Not signed in</span><button class="btn btn-ghost btn-sm hidden" id="pf-email-view" type="button">View email</button></div></div>
           </div>
           <button class="btn btn-primary" id="pf-save-btn" type="button">Save profile</button>
         </div>
