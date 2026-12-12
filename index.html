@@ -78,6 +78,33 @@ html{scroll-behavior:smooth;}
 .nav-btn svg{opacity:.65;flex-shrink:0;pointer-events:none;}
 .nav-btn.active svg{opacity:.9;}
 .nav-badge{margin-left:auto;background:var(--s4);border:1px solid var(--b1);color:var(--tq);font-size:10px;padding:1px 5px;border-radius:9px;}
+.workspace-nav-btn{margin-top:4px;color:var(--greend);}
+.workspace-nav-btn svg{opacity:.9;}
+.workspace-shell{width:min(920px,100%);margin:0 auto;}
+.workspace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;}
+.workspace-title{font-size:18px;font-weight:600;letter-spacing:-.3px;}
+.workspace-sub{font-size:12px;color:var(--tq);margin-top:3px;}
+.workspace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+.workspace-card{position:relative;text-align:left;background:var(--s1);border:1px solid var(--b1);border-radius:10px;padding:0;color:inherit;font-family:inherit;transition:border-color .15s,background .15s,transform .15s;min-height:170px;overflow:hidden;}
+.workspace-card:hover{background:var(--s2);border-color:var(--b3);transform:translateY(-1px);}
+.workspace-card.active{border-color:rgba(74,222,128,.5);box-shadow:inset 0 0 0 1px rgba(74,222,128,.12);}
+.workspace-card-main{display:block;width:100%;padding:15px 15px 0;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;outline:none;}
+.workspace-card-top{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.workspace-card-name{font-size:13px;font-weight:600;color:var(--tp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.workspace-card-bio{font-size:11px;color:var(--tq);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.workspace-active{margin-left:auto;font-size:10px;color:var(--greend);}
+.workspace-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding-top:11px;border-top:1px solid var(--b1);}
+.workspace-stat-label{font-size:10px;color:var(--tq);margin-bottom:2px;}
+.workspace-stat-value{font-size:12px;color:var(--ts);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.workspace-card-note{font-size:10.5px;color:var(--tq);margin-top:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.workspace-card-actions{display:flex;justify-content:flex-end;gap:6px;padding:11px 15px 13px;margin-top:12px;border-top:1px solid var(--b1);}
+.workspace-action{padding:4px 8px;border-radius:5px;border:1px solid var(--b2);background:transparent;color:var(--tt);font:inherit;font-size:10.5px;cursor:pointer;}
+.workspace-action:hover{background:var(--s3);color:var(--ts);border-color:var(--b3);}
+.workspace-action.delete:hover{color:var(--redd);border-color:rgba(248,113,113,.35);background:var(--redbg);}
+.workspace-empty{padding:42px 18px;text-align:center;border:1px dashed var(--b2);border-radius:10px;color:var(--tq);}
+.workspace-modal{max-width:430px;}
+.workspace-modal .modal-body{padding:18px;}
+@media(max-width:720px){.workspace-head{align-items:stretch;flex-direction:column;}.workspace-head .btn{align-self:flex-start;}.workspace-grid{grid-template-columns:1fr;}.workspace-card{min-height:150px;}}
 .sidebar-foot{padding:10px 12px;border-top:1px solid var(--b1);margin-top:auto;}
 
 /* buttons */
@@ -657,6 +684,11 @@ select option{background:var(--s2);}
     </div>
     <div class="nav-section">
       <div class="nav-label">Account</div>
+      <button class="nav-btn workspace-nav-btn" id="nav-workspaces" data-page="workspaces" type="button">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+        Workspaces
+        <span class="nav-badge" id="workspace-count">1</span>
+      </button>
       <button class="nav-btn" id="nav-profile" data-page="profile" type="button">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         Profile
@@ -775,6 +807,10 @@ select option{background:var(--s2);}
     <button class="mob-drawer-item" data-mob-page="streaks" type="button">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       Streaks
+    </button>
+    <button class="mob-drawer-item" data-mob-page="workspaces" type="button">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+      Workspaces
     </button>
     <button class="mob-drawer-item" data-mob-page="profile" type="button">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -1207,6 +1243,23 @@ select option{background:var(--s2);}
     </div>
   </div>
 
+  <!-- WORKSPACES -->
+  <div id="page-workspaces" class="pc fade-in hidden">
+    <div class="workspace-shell">
+      <div class="workspace-head">
+        <div>
+          <div class="workspace-title">Workspaces</div>
+          <div class="workspace-sub">Keep separate trading logs under one account.</div>
+        </div>
+        <button class="btn btn-primary" id="workspace-create-btn" type="button">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Create workspace
+        </button>
+      </div>
+      <div id="workspace-grid" class="workspace-grid"></div>
+    </div>
+  </div>
+
   <!-- PROFILE -->
   <div id="page-profile" class="pc fade-in hidden">
     <div style="max-width:560px;">
@@ -1263,6 +1316,25 @@ select option{background:var(--s2);}
   </div>
 
 </div><!-- /main -->
+
+<!-- WORKSPACE MODAL -->
+<div class="overlay hidden" id="modal-workspace">
+  <div class="modal workspace-modal">
+    <div class="modal-hdr">
+      <span class="modal-title" id="workspace-modal-title">Create workspace</span>
+      <button class="btn btn-ghost btn-sm" id="close-workspace-modal-btn" type="button">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="fgrp" style="margin-bottom:12px;"><label class="flbl" for="workspace-name-input">Name</label><input type="text" id="workspace-name-input" maxlength="40" placeholder="Workspace #2"></div>
+      <div class="fgrp"><label class="flbl" for="workspace-bio-input">Comment <span style="color:var(--tq);font-weight:400;">optional</span></label><textarea id="workspace-bio-input" maxlength="120" placeholder="What is this workspace for?"></textarea></div>
+      <div id="workspace-auth-msg" class="auth-msg hidden" role="alert" style="margin-top:12px;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" id="cancel-workspace-btn" type="button">Cancel</button>
+      <button class="btn btn-primary" id="save-workspace-btn" type="button">Create workspace</button>
+    </div>
+  </div>
+</div>
 
 <!-- ACCOUNT: sign in / sign up / reset password -->
 <div class="auth-ov hidden" id="auth-screen" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -1519,6 +1591,7 @@ function sd(k, v) {
     if (!storageWarned) { storageWarned = true; try { toast('⚠ Could not save: browser storage is full. Export a backup in Settings.'); } catch (x) {} }
     console.warn('[BullsLedger] save failed for', k, e); return false;
   }
+  if (typeof saveWorkspaceIndex === 'function') saveWorkspaceIndex();
   schedBadges();
   if (typeof queueCloudSave === 'function') queueCloudSave();
   return true;
@@ -1569,6 +1642,33 @@ var psychLog=ld(K.P,[]);
 var propCfg=ld(K.PR,{name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30});
 var rules=ld('forge_rules',[]);var breaks=ld('forge_breaks',[]);
 
+// ── WORKSPACES ─────────────────────────────────────────────────────────────
+// Workspaces are separate journals inside one signed-in account. Workspace #1
+// is seeded from the existing forge_* data so the feature never replaces or
+// deletes the user's current journal.
+var WORKSPACE_INDEX_KEY='forge_workspaces';
+var WORKSPACE_ACTIVE_KEY='forge_active_workspace';
+var workspaceRecords=[];
+var activeWorkspaceId='ws1';
+var workspaceHydrating=false;
+var workspaceEditingId='';
+var DEFAULT_TAGS=['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake'];
+function emptyWorkspaceData(){return{trades:[],notes:[],settings:{name:'Trader',currency:'USD',tags:DEFAULT_TAGS.slice()},psychLog:[],propCfg:{name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30},rules:[],breaks:[],weeklyReviews:{},playbook:[]};}
+function workspaceDataFromGlobals(){return{trades:Array.isArray(trades)?trades:[],notes:Array.isArray(notes)?notes:[],settings:settings||{},psychLog:Array.isArray(psychLog)?psychLog:[],propCfg:propCfg||{},rules:Array.isArray(rules)?rules:[],breaks:Array.isArray(breaks)?breaks:[],weeklyReviews:typeof weeklyReviews!=='undefined'?(weeklyReviews||{}):{},playbook:typeof playbook!=='undefined'&&Array.isArray(playbook)?playbook:[]};}
+function writeWorkspaceKeys(d){d=d||emptyWorkspaceData();trades=Array.isArray(d.trades)?d.trades:[];notes=Array.isArray(d.notes)?d.notes:[];settings=d.settings||emptyWorkspaceData().settings;psychLog=Array.isArray(d.psychLog)?d.psychLog:[];propCfg=d.propCfg||emptyWorkspaceData().propCfg;rules=Array.isArray(d.rules)?d.rules:[];breaks=Array.isArray(d.breaks)?d.breaks:[];if(typeof weeklyReviews!=='undefined')weeklyReviews=d.weeklyReviews||{};if(typeof playbook!=='undefined')playbook=Array.isArray(d.playbook)?d.playbook:[];[[K.T,trades],[K.N,notes],[K.S,settings],[K.P,psychLog],[K.PR,propCfg],['forge_rules',rules],['forge_breaks',breaks],['forge_weekly',typeof weeklyReviews!=='undefined'?weeklyReviews:{}],['forge_playbook',typeof playbook!=='undefined'?playbook:[]]].forEach(function(pair){try{localStorage.setItem(pair[0],JSON.stringify(pair[1]));}catch(e){}});}
+function saveWorkspaceIndex(){if(!workspaceRecords.length||workspaceHydrating)return;var active=workspaceRecords.filter(function(w){return w.id===activeWorkspaceId;})[0];if(active){active.data=workspaceDataFromGlobals();active.updatedAt=new Date().toISOString();}try{localStorage.setItem(WORKSPACE_INDEX_KEY,JSON.stringify(workspaceRecords));localStorage.setItem(WORKSPACE_ACTIVE_KEY,activeWorkspaceId);}catch(e){}}
+function ensureWorkspaceState(){var stored=ld(WORKSPACE_INDEX_KEY,null);if(Array.isArray(stored)&&stored.length){workspaceRecords=stored;activeWorkspaceId=localStorage.getItem(WORKSPACE_ACTIVE_KEY)||stored[0].id;if(!workspaceRecords.some(function(w){return w.id===activeWorkspaceId;}))activeWorkspaceId=stored[0].id;var active=workspaceRecords.filter(function(w){return w.id===activeWorkspaceId;})[0];if(active&&active.data)writeWorkspaceKeys(active.data);}else{workspaceRecords=[{id:'ws1',name:'Workspace #1',bio:'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),data:workspaceDataFromGlobals()}];activeWorkspaceId='ws1';saveWorkspaceIndex();}}
+function activeWorkspace(){return workspaceRecords.filter(function(w){return w.id===activeWorkspaceId;})[0]||workspaceRecords[0];}
+function workspaceChallengeLabel(d){var p=d&&d.propCfg||{};if(!p.enabled)return'No challenge';var s=stats((d&&d.trades)||[]),target=(parseFloat(p.account)||100000)*(parseFloat(p.target)||10)/100;if(target<=0)return'Challenge active';return Math.max(0,Math.min(100,Math.round((s.totalPnl/target)*100)))+'% target';}
+function workspaceCardHtml(w){var d=w.data||emptyWorkspaceData(),s=stats(d.trades||[]),pnl=fmt(s.totalPnl,0),win=s.total?Math.round(s.winRate)+'%':'—';return'<div class="workspace-card '+(w.id===activeWorkspaceId?'active':'')+'"><button class="workspace-card-main" type="button" data-workspace-id="'+esc(w.id)+'"><div class="workspace-card-top"><div style="min-width:0;flex:1;"><div class="workspace-card-name">'+esc(w.name||'Workspace')+'</div><div class="workspace-card-bio">'+esc(w.bio||'No comment yet')+'</div></div>'+(w.id===activeWorkspaceId?'<span class="workspace-active">Active</span>':'')+'</div><div class="workspace-stats"><div><div class="workspace-stat-label">P&L</div><div class="workspace-stat-value '+cc(s.totalPnl)+'">'+pnl+'</div></div><div><div class="workspace-stat-label">Win rate</div><div class="workspace-stat-value">'+win+'</div></div><div><div class="workspace-stat-label">Challenge</div><div class="workspace-stat-value">'+esc(workspaceChallengeLabel(d))+'</div></div></div><div class="workspace-card-note">'+s.total+' trade'+(s.total===1?'':'s')+'</div></button><div class="workspace-card-actions"><button class="workspace-action" type="button" data-workspace-edit="'+esc(w.id)+'">Edit</button><button class="workspace-action delete" type="button" data-workspace-delete="'+esc(w.id)+'">Delete</button></div></div>';}
+function renderWorkspaces(){var grid=$('workspace-grid');if(!grid)return;var create=$('workspace-create-btn');if(create)create.textContent=authUser?'＋ Create workspace':'Sign in to create';if(!authUser){grid.innerHTML='<div class="workspace-empty"><div style="font-size:14px;color:var(--ts);margin-bottom:6px;">Workspaces are available after you sign in.</div><div>Keep your current guest journal here, then create separate workspaces when your account is connected.</div></div>';return;}grid.innerHTML=workspaceRecords.map(workspaceCardHtml).join('');grid.querySelectorAll('[data-workspace-id]').forEach(function(card){card.addEventListener('click',function(){switchWorkspace(card.dataset.workspaceId);});});grid.querySelectorAll('[data-workspace-edit]').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();openWorkspaceEditor(btn.dataset.workspaceEdit);});});grid.querySelectorAll('[data-workspace-delete]').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();deleteWorkspace(btn.dataset.workspaceDelete);});});}
+function openWorkspaceCreator(){if(!authUser){openAuth('signin',true);return;}workspaceEditingId='';$('workspace-modal-title').textContent='Create workspace';$('save-workspace-btn').textContent='Create workspace';var n=workspaceRecords.length+1;$('workspace-name-input').value='Workspace #'+n;$('workspace-bio-input').value='';$('workspace-auth-msg').classList.add('hidden');$('modal-workspace').classList.remove('hidden');setTimeout(function(){$('workspace-name-input').focus();},30);}
+function openWorkspaceEditor(id){if(!authUser){openAuth('signin',true);return;}var w=workspaceRecords.filter(function(x){return x.id===id;})[0];if(!w)return;workspaceEditingId=id;$('workspace-modal-title').textContent='Edit workspace';$('save-workspace-btn').textContent='Save changes';$('workspace-name-input').value=w.name||'';$('workspace-bio-input').value=w.bio||'';$('workspace-auth-msg').classList.add('hidden');$('modal-workspace').classList.remove('hidden');setTimeout(function(){$('workspace-name-input').focus();},30);}
+function closeWorkspaceCreator(){workspaceEditingId='';$('workspace-modal-title').textContent='Create workspace';$('save-workspace-btn').textContent='Create workspace';$('modal-workspace').classList.add('hidden');}
+function createWorkspace(){if(!authUser){openAuth('signin',true);return;}var name=($('workspace-name-input').value.trim()||'Workspace #'+(workspaceRecords.length+1)).slice(0,40),bio=$('workspace-bio-input').value.trim().slice(0,120);if(workspaceEditingId){var existing=workspaceRecords.filter(function(w){return w.id===workspaceEditingId;})[0];if(!existing)return;existing.name=name||existing.name||'Workspace';existing.bio=bio;existing.updatedAt=new Date().toISOString();saveWorkspaceIndex();closeWorkspaceCreator();renderWorkspaces();queueCloudSave();toast('Workspace updated');return;}var id='ws_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);workspaceRecords.push({id:id,name:name,bio:bio,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),data:emptyWorkspaceData()});saveWorkspaceIndex();closeWorkspaceCreator();switchWorkspace(id);}
+function deleteWorkspace(id){if(!authUser){openAuth('signin',true);return;}if(id==='ws1'){toast('Workspace #1 is protected.');return;}var target=workspaceRecords.filter(function(w){return w.id===id;})[0];if(!target)return;confirm('Delete '+(target.name||'this workspace')+'? Its trades and notes in this workspace will be removed from this account.','Delete workspace',function(){saveWorkspaceIndex();workspaceRecords=workspaceRecords.filter(function(w){return w.id!==id;});if(activeWorkspaceId===id){var fallback=workspaceRecords[0];activeWorkspaceId=fallback.id;workspaceHydrating=true;writeWorkspaceKeys(fallback.data||emptyWorkspaceData());workspaceHydrating=false;}saveWorkspaceIndex();renderWorkspaces();refreshAccountUI();queueCloudSave();toast('Workspace deleted');});}
+function switchWorkspace(id){if(!authUser){openAuth('signin',true);return;}var target=workspaceRecords.filter(function(w){return w.id===id;})[0];if(!target)return;saveWorkspaceIndex();activeWorkspaceId=id;workspaceHydrating=true;writeWorkspaceKeys(target.data||emptyWorkspaceData());workspaceHydrating=false;saveWorkspaceIndex();refreshAccountUI();showPage('dashboard');queueCloudSave();toast(target.name+' selected');}
+
 // ── CLOUD JOURNAL SYNC ─────────────────────────────────────────────────────
 var cloudSyncUserId = '';
 var cloudSyncTimer = null;
@@ -1576,6 +1676,7 @@ var cloudSyncBusy = false;
 var cloudHydrating = false;
 
 function journalSnapshot() {
+  if (typeof saveWorkspaceIndex === 'function') saveWorkspaceIndex();
   return {
     trades: Array.isArray(trades) ? trades : [],
     notes: Array.isArray(notes) ? notes : [],
@@ -1585,11 +1686,16 @@ function journalSnapshot() {
     rules: Array.isArray(rules) ? rules : [],
     breaks: Array.isArray(breaks) ? breaks : [],
     weeklyReviews: weeklyReviews || {},
-    playbook: Array.isArray(playbook) ? playbook : []
+    playbook: Array.isArray(playbook) ? playbook : [],
+    activeWorkspaceId: activeWorkspaceId,
+    workspaces: workspaceRecords.map(function (w) {
+      return {id:w.id,name:w.name,bio:w.bio||'',createdAt:w.createdAt,updatedAt:w.updatedAt,data:w.data||emptyWorkspaceData()};
+    })
   };
 }
 function journalHasContent(d) {
   if (!d) return false;
+  if (Array.isArray(d.workspaces) && d.workspaces.some(function (w) { return w && journalHasContent(w.data || {}); })) return true;
   if (d.settings && Object.keys(d.settings).length) return true;
   return (Array.isArray(d.trades) && d.trades.length) ||
     (Array.isArray(d.notes) && d.notes.length) ||
@@ -1611,7 +1717,7 @@ function mergeRecords(local, remote) {
 }
 function mergeJournal(local, remote) {
   local = local || {}; remote = remote || {};
-  return {
+  var merged = {
     trades: mergeRecords(local.trades, remote.trades),
     notes: mergeRecords(local.notes, remote.notes),
     settings: remote.settings && Object.keys(remote.settings).length ? remote.settings : (local.settings || {}),
@@ -1622,8 +1728,38 @@ function mergeJournal(local, remote) {
     weeklyReviews: Object.assign({}, local.weeklyReviews || {}, remote.weeklyReviews || {}),
     playbook: mergeRecords(local.playbook, remote.playbook)
   };
+  if (Array.isArray(local.workspaces) || Array.isArray(remote.workspaces)) {
+    merged.workspaces = mergeWorkspaces(local.workspaces || [], remote.workspaces || []);
+    merged.activeWorkspaceId = remote.activeWorkspaceId || local.activeWorkspaceId || (merged.workspaces[0] && merged.workspaces[0].id);
+  }
+  return merged;
+}
+function mergeWorkspaces(local, remote) {
+  var out = [], byId = {};
+  (Array.isArray(local) ? local : []).concat(Array.isArray(remote) ? remote : []).forEach(function (w) {
+    if (!w || !w.id) return;
+    var copy = {id:w.id,name:w.name||'Workspace',bio:w.bio||'',createdAt:w.createdAt||new Date().toISOString(),updatedAt:w.updatedAt||new Date().toISOString(),data:w.data||emptyWorkspaceData()};
+    if (byId[w.id] !== undefined) {
+      var previous = out[byId[w.id]];
+      copy.data = mergeJournal(previous.data || {}, copy.data || {});
+      copy.name = copy.name || previous.name;
+      copy.bio = copy.bio || previous.bio;
+      copy.createdAt = previous.createdAt || copy.createdAt;
+    } else { byId[w.id] = out.length; out.push(copy); }
+    if (byId[w.id] !== undefined) out[byId[w.id]] = copy;
+  });
+  return out;
 }
 function writeJournalLocal(d) {
+  if (Array.isArray(d.workspaces) && d.workspaces.length) {
+    workspaceRecords = d.workspaces;
+    activeWorkspaceId = d.activeWorkspaceId || localStorage.getItem(WORKSPACE_ACTIVE_KEY) || workspaceRecords[0].id;
+    if (!workspaceRecords.some(function (w) { return w.id === activeWorkspaceId; })) activeWorkspaceId = workspaceRecords[0].id;
+    try { localStorage.setItem(WORKSPACE_INDEX_KEY, JSON.stringify(workspaceRecords)); localStorage.setItem(WORKSPACE_ACTIVE_KEY, activeWorkspaceId); } catch (e) {}
+    var active = workspaceRecords.filter(function (w) { return w.id === activeWorkspaceId; })[0];
+    writeWorkspaceKeys(active && active.data ? active.data : d);
+    return;
+  }
   trades = Array.isArray(d.trades) ? d.trades : [];
   notes = Array.isArray(d.notes) ? d.notes : [];
   settings = d.settings || {name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']};
@@ -1679,10 +1815,12 @@ function syncJournalAfterAuth() {
   });
 }
 function clearJournalLocal() {
-  ['forge_trades','forge_notes','forge_settings','forge_psych','forge_prop','forge_rules','forge_breaks','forge_weekly','forge_playbook'].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+  ['forge_trades','forge_notes','forge_settings','forge_psych','forge_prop','forge_rules','forge_breaks','forge_weekly','forge_playbook',WORKSPACE_INDEX_KEY,WORKSPACE_ACTIVE_KEY].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
   trades=[]; notes=[]; psychLog=[]; rules=[]; breaks=[]; weeklyReviews={}; playbook=[];
   settings={name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']};
   propCfg={name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30};
+  workspaceRecords=[];activeWorkspaceId='ws1';
+  if(typeof ensureWorkspaceState==='function')ensureWorkspaceState();
 }
 
 // ── SAMPLE DATA ───────────────────────────────────────────
@@ -1855,6 +1993,7 @@ function mkChart(id,type,data,opts){
 // ── NAVIGATION ────────────────────────────────────────────
 var PAGE_TITLES={
   profile:'Profile',
+  workspaces:'Workspaces',
   rules:'My Rules',
   dashboard:'Dashboard',trades:'Trades',calendar:'PnL Calendar',
   analytics:'Performance',psychology:'Psychology',notes:'Notes',
@@ -1893,6 +2032,7 @@ function showPage(name){
   if(name==='import')initImportPage();
   if(name==='streaks')renderStreaks();
   if(name==='rules')renderRules();
+  if(name==='workspaces')renderWorkspaces();
   if(name==='profile')renderProfile();
   renderAuthState();   // keep the sidebar name/avatar in sync (e.g. after editing the name in Settings)
 
@@ -2257,9 +2397,9 @@ function renderTagList(){
 function saveSettings(){settings.name=$('set-name').value||'Trader';settings.currency=$('set-cur').value||'USD';sd(K.S,settings);refreshAccountUI();toast('Settings saved');}
 function addTag(){var v=$('new-tag-input').value.trim();if(!v)return;if(!settings.tags.includes(v)){settings.tags.push(v);sd(K.S,settings);}$('new-tag-input').value='';renderTagList();}
 function removeTag(t){settings.tags=settings.tags.filter(function(x){return x!==t;});sd(K.S,settings);renderTagList();}
-function exportData(){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({trades:trades,notes:notes,settings:settings,psychLog:psychLog,propCfg:propCfg},null,2));a.download='bullsledger_backup.json';a.click();}
-function importData(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(d.trades){trades=d.trades;sd(K.T,trades);}if(d.notes){notes=d.notes;sd(K.N,notes);}if(d.settings){settings=d.settings;sd(K.S,settings);}if(d.psychLog){psychLog=d.psychLog;sd(K.P,psychLog);}if(d.propCfg){propCfg=d.propCfg;sd(K.PR,propCfg);}showPage(currentPage);toast('Imported');}catch(err){toast('Invalid file');}};r.readAsText(f);}
-function resetAll(){for(var ri=localStorage.length-1;ri>=0;ri--){var rk=localStorage.key(ri);if(/^forge_/.test(rk)&&rk!=='forge_guest'&&rk!=='forge_schema')localStorage.removeItem(rk);}rules=[];breaks=[];weeklyReviews={};playbook=[];activeSetup=null;trades=[];notes=[];psychLog=[];propCfg={name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30};settings={name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']};showPage('dashboard');toast('Reset complete');;if(typeof queueCloudSave==='function')queueCloudSave();}
+function exportData(){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(journalSnapshot(),null,2));a.download='bullsledger_backup.json';a.click();}
+function importData(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(Array.isArray(d.workspaces)){writeJournalLocal(d);saveWorkspaceIndex();}else{if(d.trades){trades=d.trades;sd(K.T,trades);}if(d.notes){notes=d.notes;sd(K.N,notes);}if(d.settings){settings=d.settings;sd(K.S,settings);}if(d.psychLog){psychLog=d.psychLog;sd(K.P,psychLog);}if(d.propCfg){propCfg=d.propCfg;sd(K.PR,propCfg);}}showPage(currentPage);toast('Imported');}catch(err){toast('Invalid file');}};r.readAsText(f);}
+function resetAll(){for(var ri=localStorage.length-1;ri>=0;ri--){var rk=localStorage.key(ri);if(/^forge_/.test(rk)&&rk!=='forge_guest'&&rk!=='forge_schema')localStorage.removeItem(rk);}rules=[];breaks=[];weeklyReviews={};playbook=[];activeSetup=null;trades=[];notes=[];psychLog=[];propCfg={name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30};settings={name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']};workspaceRecords=[];activeWorkspaceId='ws1';ensureWorkspaceState();showPage('dashboard');toast('Reset complete');if(typeof queueCloudSave==='function')queueCloudSave();}
 
 // ── TRADE MODAL ───────────────────────────────────────────
 function buildModalTags(){
@@ -3243,8 +3383,9 @@ function renderAuthState(){
   $('sb-name').textContent=name;
   setAvatarElement($('sb-avatar'),settings.avatar,initialOf(name));
   $('sb-status').textContent=authUser?'Signed in':'Local mode · Sign in';
+  var wc=$('workspace-count');if(wc)wc.textContent=String(workspaceRecords.length||1);
 }
-function refreshAccountUI(){renderAuthState();if(currentPage==='profile')renderProfile();}
+function refreshAccountUI(){renderAuthState();if(currentPage==='profile')renderProfile();if(currentPage==='workspaces')renderWorkspaces();}
 
 function renderProfile(){
   var name=userDisplayName();
@@ -3724,6 +3865,11 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('.nav-btn[data-page]').forEach(function(btn){
     btn.addEventListener('click',function(){showPage(btn.dataset.page);});
   });
+  $('workspace-create-btn').addEventListener('click',openWorkspaceCreator);
+  $('close-workspace-modal-btn').addEventListener('click',closeWorkspaceCreator);
+  $('cancel-workspace-btn').addEventListener('click',closeWorkspaceCreator);
+  $('save-workspace-btn').addEventListener('click',createWorkspace);
+  $('modal-workspace').addEventListener('click',function(e){if(e.target===$('modal-workspace'))closeWorkspaceCreator();});
 
   // SIDEBAR
   $('sov').addEventListener('click',function(){
@@ -3941,6 +4087,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
   // INIT
   closeMobDrawer();   // start with the drawer closed + aria-hidden
+  ensureWorkspaceState();
   initAccounts();
   calM=new Date().getMonth();calY=new Date().getFullYear();
   $('topbar-sub').textContent=currentMonthLabel();
