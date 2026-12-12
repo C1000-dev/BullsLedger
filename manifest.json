@@ -2,7 +2,7 @@
   "name": "BullsLedger",
   "short_name": "BullsLedger",
   "description": "A focused trading journal for disciplined traders.",
-  "start_url": "/",
+  "start_url": "/home",
   "scope": "/",
   "display": "standalone",
   "background_color": "#08090a",
