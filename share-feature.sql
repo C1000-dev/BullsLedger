@@ -114,6 +114,7 @@ begin
       'parent_id', c.parent_id,
       'body', c.body,
       'display_name', coalesce(nullif(u.raw_user_meta_data->>'display_name',''), 'Trader'),
+      'account_id', (select p.account_id from public.account_profiles p where p.user_id = c.user_id),
       'avatar_url', coalesce(nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture','')),
       'created_at', c.created_at,
       'likes', (select count(*) from public.journal_share_comment_likes l where l.comment_id = c.id),

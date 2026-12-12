@@ -380,6 +380,8 @@ select option{background:var(--s2);}
 .pf-picture-copy{min-width:0;}
 .pf-picture-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;}
 .pf-picture-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+.pf-name-line{display:flex;align-items:center;gap:7px;min-width:0;}
+.account-id-badge{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid var(--b2);border-radius:5px;background:var(--s2);color:var(--tq);font-size:10px;font-weight:600;line-height:1.35;white-space:nowrap;letter-spacing:.1px;}
 .pf-status{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:500;}
 .pf-status.in{background:var(--greenbg);color:var(--greend);}
 .pf-status.guest{background:var(--s3);color:var(--tt);}
@@ -1286,7 +1288,7 @@ select option{background:var(--s2);}
           <div class="pf-picture">
             <div class="pf-avatar" id="pf-avatar">T</div>
             <div class="pf-picture-copy">
-              <div style="font-size:15px;font-weight:600;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="pf-title">Trader</div>
+              <div class="pf-name-line"><div style="font-size:15px;font-weight:600;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="pf-title">Trader</div><span class="account-id-badge hidden" id="pf-account-id"></span></div>
               <div style="font-size:12px;color:var(--tq);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="pf-email-summary">Not signed in</div>
               <div class="pf-picture-actions">
                 <label class="btn btn-ghost btn-sm" for="pf-avatar-input">Choose picture</label>
@@ -3363,6 +3365,7 @@ var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_KEY && isSafeBrowserAuthKey(SU
 var SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';
 var GUEST_KEY = 'forge_guest';
 var sbClient = null, authUser = null, authMode = 'signin', authIsGate = false, authBusy = false;
+var accountProfile = null, accountProfileBusy = false;
 var authCaptcha = {a:0,b:0,solved:false};
 var profileEmailVisible = false;
 
@@ -3428,6 +3431,18 @@ function toggleProfileEmail(){
   profileEmailVisible=!profileEmailVisible;renderProfile();
 }
 
+function accountIdText(){
+  return accountProfile&&accountProfile.account_id ? '[ID: '+String(accountProfile.account_id)+']' : '';
+}
+function loadAccountProfile(){
+  if(!sbClient||!authUser||accountProfileBusy)return;
+  accountProfileBusy=true;
+  sbClient.rpc('get_my_account_profile').then(function(r){
+    if(!r.error&&r.data)accountProfile=r.data;
+    refreshAccountUI();
+  }).catch(function(e){console.warn('[BullsLedger] account ID lookup failed',e);}).then(function(){accountProfileBusy=false;});
+}
+
 // Sidebar chip (name, avatar initial, status line)
 function renderAuthState(){
   var meta=authUser&&authUser.user_metadata;
@@ -3446,6 +3461,8 @@ function renderProfile(){
   var name=userDisplayName();
   setAvatarElement($('pf-avatar'),settings.avatar,initialOf(name));
   $('pf-title').textContent=name;
+  var accountBadge=$('pf-account-id');
+  if(accountBadge){var aid=accountIdText();accountBadge.textContent=aid;accountBadge.classList.toggle('hidden',!aid);}
   $('pf-name').value=settings.name||'';
   var st=$('pf-status');
   if(authUser){
@@ -3638,18 +3655,20 @@ function initAccounts(){
     sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
     sbClient.auth.onAuthStateChange(function(event,session){
       authUser=session?session.user:null;
+      accountProfile=null;
       profileEmailVisible=false;
       if(!authUser){cloudSyncUserId='';}
       if(event==='PASSWORD_RECOVERY'){openAuth('recovery');}
       else if(authUser&&!$('auth-screen').classList.contains('hidden')&&authMode!=='recovery'){authIsGate=false;closeAuth();}
       refreshAccountUI();
-      if(authUser)syncJournalAfterAuth();
+      if(authUser){syncJournalAfterAuth();loadAccountProfile();}
     });
     sbClient.auth.getSession().then(function(r){
       authUser=(r&&r.data&&r.data.session)?r.data.session.user:null;
+      accountProfile=null;
       profileEmailVisible=false;
       refreshAccountUI();
-      if(authUser)syncJournalAfterAuth();
+      if(authUser){syncJournalAfterAuth();loadAccountProfile();}
       var recovering=/type=recovery/.test(window.location.hash||'');
       var guest=false;try{guest=localStorage.getItem(GUEST_KEY)==='1';}catch(e){}
       if(!authUser&&!guest&&!recovering)openAuth('signin',true);   // first visit: show sign in / sign up

@@ -117,7 +117,7 @@
       '.share-comment{border-top:1px solid #202326;padding:12px 0}.share-comment-inner{display:flex;gap:10px;align-items:flex-start}',
       '.share-avatar{width:30px;height:30px;flex:0 0 30px;border-radius:50%;object-fit:cover;background:#1a1e22;border:1px solid #30343a}',
       '.share-avatar-fallback{display:grid;place-items:center;color:#d9dee6;font-weight:700;font-size:12px}',
-      '.share-comment-meta{font-size:11px;color:#969da7}.share-comment-body{font-size:13px;margin:5px 0;white-space:pre-wrap}',
+      '.share-comment-meta{font-size:11px;color:#969da7}.share-comment-body{font-size:13px;margin:5px 0;white-space:pre-wrap}.share-account-id{display:inline-flex;align-items:center;margin-left:4px;padding:1px 5px;border:1px solid #30343a;border-radius:4px;background:#17191c;color:#aab1bb;font-size:10px;font-weight:600;line-height:1.3}',
       '.share-comment-actions{display:flex;gap:8px}.share-small-btn{border:1px solid #30343a;background:transparent;color:#b9c0ca;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer}',
       '.share-replies{margin:9px 0 0 40px;padding-left:12px;border-left:2px solid #25292d}.share-replies .share-comment{padding:8px 0}',
       '.share-comment-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin-top:12px}.share-comment-form textarea{min-height:44px;max-height:88px;resize:vertical}.share-post-btn{width:auto;padding:6px 12px;font-size:12px;white-space:nowrap}',
@@ -275,7 +275,8 @@
   function avatarMarkup(c){var name=String(c.display_name||'Trader'), initial=esc(name.trim().charAt(0).toUpperCase()||'T'), avatar=c.avatar_url||((user()&&c.user_id===user().id)?localProfileAvatar():'');return avatar?'<img class="share-avatar" src="'+esc(avatar)+'" alt="'+esc(name)+'" loading="lazy">':'<span class="share-avatar share-avatar-fallback">'+initial+'</span>';}
   function commentMarkup(c,children){
     var actions='<button class="share-small-btn" data-share-like="'+esc(c.id)+'">♥ '+Number(c.likes||0)+'</button><button class="share-small-btn" data-share-reply="'+esc(c.id)+'">Reply</button>'+(c.can_delete?'<button class="share-small-btn" data-share-delete="'+esc(c.id)+'">Delete</button>':'');
-    return '<div class="share-comment"><div class="share-comment-inner">'+avatarMarkup(c)+'<div style="min-width:0;flex:1"><div class="share-comment-meta">'+esc(c.display_name||'Trader')+' · '+new Date(c.created_at).toLocaleString()+'</div><div class="share-comment-body">'+esc(c.body)+'</div><div class="share-comment-actions">'+actions+'</div>'+(children?'<div class="share-replies">'+children+'</div>':'')+'</div></div></div>';
+    var idBadge=c.account_id?'<span class="share-account-id">[ID: '+esc(c.account_id)+']</span>':'';
+    return '<div class="share-comment"><div class="share-comment-inner">'+avatarMarkup(c)+'<div style="min-width:0;flex:1"><div class="share-comment-meta">'+esc(c.display_name||'Trader')+idBadge+' · '+new Date(c.created_at).toLocaleString()+'</div><div class="share-comment-body">'+esc(c.body)+'</div><div class="share-comment-actions">'+actions+'</div>'+(children?'<div class="share-replies">'+children+'</div>':'')+'</div></div></div>';
   }
   function commentsMarkup(comments){
     if(!comments.length)return '<div class="share-muted">No comments yet.</div>';
