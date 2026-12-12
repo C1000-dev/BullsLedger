@@ -63,12 +63,16 @@
       workspaceNav.parentNode.insertBefore(nav, workspaceNav.nextSibling);
       nav.addEventListener('click', function(){ if (typeof window.showPage === 'function') window.showPage('shares'); var title=document.getElementById('topbar-title'); if(title)title.textContent='Shares'; renderShares(); });
     }
+    var sharesNav=document.getElementById('nav-shares');
+    if(sharesNav&&!sharesNav.dataset.blSharesBound){sharesNav.dataset.blSharesBound='1';sharesNav.addEventListener('click',function(){var title=document.getElementById('topbar-title');if(title)title.textContent='Shares';renderShares();});}
     var mobGrid=document.querySelector('.mob-drawer-grid');
     if(mobGrid&&!mobGrid.querySelector('[data-mob-page="shares"]')){
       var mob=document.createElement('button'); mob.className='mob-drawer-item'; mob.dataset.mobPage='shares'; mob.type='button';
       mob.innerHTML='<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 13.5 6.6 4M8.7 10.5l6.6-4"/></svg> Shares';
       mobGrid.appendChild(mob); mob.addEventListener('click',function(){if(typeof window.showPage==='function')window.showPage('shares');var title=document.getElementById('topbar-title');if(title)title.textContent='Shares';renderShares();var d=document.getElementById('mob-drawer');if(d)d.classList.remove('open');});
     }
+    var sharesMob=document.querySelector('[data-mob-page="shares"]');
+    if(sharesMob&&!sharesMob.dataset.blSharesBound){sharesMob.dataset.blSharesBound='1';sharesMob.addEventListener('click',function(){var title=document.getElementById('topbar-title');if(title)title.textContent='Shares';renderShares();});}
     if (!document.getElementById('page-shares')) {
       var ref = document.getElementById('page-workspaces') || document.querySelector('[id^="page-"]');
       if (!ref) return;
