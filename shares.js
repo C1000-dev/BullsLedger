@@ -48,6 +48,7 @@
   }
 
   function addOwnerUI() {
+    if(window.PAGE_TITLES)window.PAGE_TITLES.shares='Shares';
     var workspaceNav = document.getElementById('nav-workspaces');
     if (workspaceNav && !document.getElementById('nav-shares')) {
       var nav = document.createElement('button');
