@@ -1639,6 +1639,7 @@ select option{background:var(--s2);}
 
 // ── STORAGE ──────────────────────────────────────────────
 var K={T:'forge_trades',N:'forge_notes',S:'forge_settings',P:'forge_psych',PR:'forge_prop'};
+var PROFILE_AVATAR_KEY='bullsledger_profile_avatar';
 function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
 var storageWarned = false;
 function sd(k, v) {
@@ -3429,6 +3430,20 @@ function loadSupabaseLib(cb){
 function userDisplayName(){return (settings.name&&String(settings.name).trim())||'Trader';}
 function initialOf(n){return (String(n||'T').trim().charAt(0)||'T').toUpperCase();}
 
+function profileAvatarStorageKey(){return PROFILE_AVATAR_KEY+(authUser&&authUser.id?'_'+authUser.id:'_guest');}
+function profileAvatarValue(){
+  var stored='';
+  try{stored=safeAvatarSource(localStorage.getItem(profileAvatarStorageKey())||'');}catch(e){}
+  if(stored)return stored;
+  var accountAvatar=accountProfile&&safeAvatarSource(accountProfile.avatar_url);
+  if(accountAvatar)return accountAvatar;
+  // Signed-in avatars are account-level. The settings fallback is kept only
+  // while the account profile is still loading, and for guest mode.
+  if(!authUser||accountProfile===null)return safeAvatarSource(settings&&settings.avatar);
+  return '';
+}
+window.blGetProfileAvatar=function(){return profileAvatarValue();};
+
 function setAvatarElement(el,avatar,fallback){
   if(!el)return;
   avatar=safeAvatarSource(avatar);
@@ -3468,12 +3483,24 @@ function handleAvatarFile(e){
   var file=e.target.files&&e.target.files[0];if(!file)return;
   if(file.size>10*1024*1024){toast('Choose an image smaller than 10 MB.');e.target.value='';return;}
   compressAvatar(file,function(data){
-    settings.avatar=data;sd(K.S,settings);renderAuthState();renderProfile();queueCloudSave();toast('Profile picture updated');
+    settings.avatar=data;sd(K.S,settings);
+    try{localStorage.setItem(profileAvatarStorageKey(),data);}catch(err){}
+    if(accountProfile)accountProfile.avatar_url=data;
+    if(sbClient&&authUser&&typeof sbClient.rpc==='function'){
+      sbClient.rpc('set_my_profile_avatar',{p_avatar_url:data}).then(function(r){if(r.error)console.warn('[BullsLedger] account avatar save failed',r.error);});
+    }
+    renderAuthState();renderProfile();queueCloudSave();window.dispatchEvent(new Event('bl:account-profile-updated'));toast('Profile picture updated');
   });
   e.target.value='';
 }
 function removeAvatar(){
-  settings.avatar='';sd(K.S,settings);renderAuthState();renderProfile();queueCloudSave();toast('Profile picture removed');
+  settings.avatar='';sd(K.S,settings);
+  try{localStorage.removeItem(profileAvatarStorageKey());}catch(e){}
+  if(accountProfile)accountProfile.avatar_url='';
+  if(sbClient&&authUser&&typeof sbClient.rpc==='function'){
+    sbClient.rpc('set_my_profile_avatar',{p_avatar_url:null}).then(function(r){if(r.error)console.warn('[BullsLedger] account avatar removal failed',r.error);});
+  }
+  renderAuthState();renderProfile();queueCloudSave();window.dispatchEvent(new Event('bl:account-profile-updated'));toast('Profile picture removed');
 }
 function toggleProfileEmail(){
   profileEmailVisible=!profileEmailVisible;renderProfile();
@@ -3492,7 +3519,19 @@ function loadAccountProfile(){
   if(!sbClient||!authUser||accountProfileBusy)return;
   accountProfileBusy=true;
   sbClient.rpc('get_my_account_profile').then(function(r){
-    if(!r.error&&r.data)accountProfile=r.data;
+    if(!r.error&&r.data){
+      accountProfile=r.data;
+      var remoteAvatar=safeAvatarSource(accountProfile.avatar_url), legacyAvatar=safeAvatarSource(settings&&settings.avatar);
+      if(remoteAvatar){
+        try{localStorage.setItem(profileAvatarStorageKey(),remoteAvatar);}catch(e){}
+      }else if(legacyAvatar){
+        // Migrate older workspace-scoped avatars once so they remain visible
+        // after switching workspaces or signing in on another device.
+        accountProfile.avatar_url=legacyAvatar;
+        sbClient.rpc('set_my_profile_avatar',{p_avatar_url:legacyAvatar}).then(function(save){if(save.error)console.warn('[BullsLedger] legacy avatar migration failed',save.error);});
+        try{localStorage.setItem(profileAvatarStorageKey(),legacyAvatar);}catch(e){}
+      }
+    }
     refreshAccountUI();
     window.dispatchEvent(new Event('bl:account-profile-updated'));
   }).catch(function(e){console.warn('[BullsLedger] account ID lookup failed',e);}).then(function(){accountProfileBusy=false;});
@@ -3506,7 +3545,7 @@ function renderAuthState(){
   }
   var name=userDisplayName();
   $('sb-name').textContent=name;
-  setAvatarElement($('sb-avatar'),settings.avatar,initialOf(name));
+  setAvatarElement($('sb-avatar'),profileAvatarValue(),initialOf(name));
   $('sb-status').textContent=authUser?'Signed in':'Local mode · Sign in';
   var wc=$('workspace-count');if(wc)wc.textContent=String(workspaceRecords.length||1);
 }
@@ -3514,7 +3553,7 @@ function refreshAccountUI(){renderAuthState();if(currentPage==='profile')renderP
 
 function renderProfile(){
   var name=userDisplayName();
-  setAvatarElement($('pf-avatar'),settings.avatar,initialOf(name));
+  setAvatarElement($('pf-avatar'),profileAvatarValue(),initialOf(name));
   $('pf-title').textContent=name;
   var accountBadge=$('pf-account-id');
   if(accountBadge){var aid=accountIdText();accountBadge.innerHTML=accountIdBadgeMarkup();accountBadge.classList.toggle('hidden',!aid);}

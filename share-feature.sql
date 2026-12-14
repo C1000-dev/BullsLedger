@@ -86,10 +86,11 @@ as $$
       jsonb_build_object(
         'display_name', coalesce(nullif(u.raw_user_meta_data->>'display_name',''), 'Trader'),
         'account_id', (select p.account_id from public.account_profiles p where p.user_id = s.owner_id),
-        'avatar_url', coalesce(nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture',''))
+        'avatar_url', coalesce(nullif(p.avatar_url,''), nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture',''))
       ) as owner
     from public.journal_shares s
     left join auth.users u on u.id = s.owner_id
+    left join public.account_profiles p on p.user_id = s.owner_id
   )
   select jsonb_build_object(
     'id', s.id,
@@ -131,7 +132,7 @@ begin
       'edited', (c.updated_at > c.created_at),
       'display_name', coalesce(nullif(u.raw_user_meta_data->>'display_name',''), 'Trader'),
       'account_id', (select p.account_id from public.account_profiles p where p.user_id = c.user_id),
-      'avatar_url', coalesce(nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture','')),
+      'avatar_url', coalesce((select nullif(p.avatar_url,'') from public.account_profiles p where p.user_id=c.user_id), nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture','')),
       'created_at', c.created_at,
       'likes', (select count(*) from public.journal_share_comment_likes l where l.comment_id = c.id),
       'liked', exists(select 1 from public.journal_share_comment_likes l where l.comment_id = c.id and l.user_id = auth.uid()),

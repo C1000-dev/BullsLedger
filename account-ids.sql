@@ -5,8 +5,11 @@
 create table if not exists public.account_profiles (
   user_id uuid primary key references auth.users(id) on delete cascade,
   account_id text not null unique check (account_id = '1' or account_id ~ '^[A-Z0-9]{8}$'),
+  avatar_url text,
   created_at timestamptz not null default now()
 );
+
+alter table public.account_profiles add column if not exists avatar_url text;
 
 alter table public.account_profiles enable row level security;
 alter table public.account_profiles force row level security;
@@ -54,12 +57,40 @@ declare v_id text;
 begin
   if auth.uid() is null then raise exception 'Sign in required'; end if;
   v_id := public.allocate_account_id(auth.uid());
-  return jsonb_build_object('account_id', v_id);
+  return jsonb_build_object(
+    'account_id', v_id,
+    'avatar_url', (select nullif(p.avatar_url,'') from public.account_profiles p where p.user_id=auth.uid())
+  );
 end;
 $$;
 
 revoke execute on function public.get_my_account_profile() from public, anon, authenticated;
 grant execute on function public.get_my_account_profile() to authenticated;
+
+create or replace function public.set_my_profile_avatar(p_avatar_url text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if auth.uid() is null then raise exception 'Sign in required'; end if;
+  if p_avatar_url is not null and (
+    char_length(p_avatar_url) > 500000 or
+    p_avatar_url !~ '^data:image/(jpeg|png|webp);base64,'
+  ) then
+    raise exception 'Profile picture format or size is not supported';
+  end if;
+  perform public.allocate_account_id(auth.uid());
+  update public.account_profiles
+    set avatar_url = nullif(trim(p_avatar_url), '')
+    where user_id = auth.uid();
+  return public.get_my_account_profile();
+end;
+$$;
+
+revoke execute on function public.set_my_profile_avatar(text) from public, anon, authenticated;
+grant execute on function public.set_my_profile_avatar(text) to authenticated;
 revoke execute on function public.allocate_account_id(uuid) from public, anon, authenticated;
 
 -- Backfill current users once. The earliest existing user gets ID 1.
