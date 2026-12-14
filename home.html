@@ -564,9 +564,11 @@ select option{background:var(--s2);}
 /* Responsive community controls and centered overlays */
 #community-btn,#support-btn{min-height:54px;}
 @media (max-width:640px){
-  html,body{width:100%;height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
-  body{padding-bottom:env(safe-area-inset-bottom,0px);position:relative;}
-  .main{height:auto;min-height:100dvh;overflow:visible;overscroll-behavior-y:none;}
+  html{width:100%;height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y!important;}
+  body{width:100%;height:auto!important;min-height:100dvh;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y!important;padding-bottom:env(safe-area-inset-bottom,0px);position:relative;}
+  .main{height:auto!important;min-height:100dvh;overflow:visible!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important;}
+  .pc{touch-action:pan-y;}
+  .mob-drawer{touch-action:pan-y!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
   .mob-topbar{position:fixed;top:0;left:0;right:0;height:calc(56px + env(safe-area-inset-top,0px));min-height:calc(56px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);}
   .main{padding-top:calc(56px + env(safe-area-inset-top,0px));}
   .overlay{align-items:center;padding:12px;overscroll-behavior:contain;}
