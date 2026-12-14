@@ -80,14 +80,26 @@ language sql
 security definer
 set search_path = public, pg_temp
 as $$
+  with owner_info as (
+    select
+      s.id as share_id,
+      jsonb_build_object(
+        'display_name', coalesce(nullif(u.raw_user_meta_data->>'display_name',''), 'Trader'),
+        'account_id', (select p.account_id from public.account_profiles p where p.user_id = s.owner_id),
+        'avatar_url', coalesce(nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture',''))
+      ) as owner
+    from public.journal_shares s
+    left join auth.users u on u.id = s.owner_id
+  )
   select jsonb_build_object(
     'id', s.id,
     'title', s.title,
     'workspace_id', s.workspace_id,
-    'snapshot', s.snapshot,
+    'snapshot', jsonb_set(coalesce(s.snapshot, '{}'::jsonb), '{owner}', oi.owner, true),
     'updated_at', s.updated_at
   )
   from public.journal_shares s
+  left join owner_info oi on oi.share_id = s.id
   where s.token = trim(p_token)
     and s.revoked_at is null;
 $$;
