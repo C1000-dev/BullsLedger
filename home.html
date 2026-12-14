@@ -371,6 +371,10 @@ select option{background:var(--s2);}
 .auth-link{background:none;border:none;color:var(--tt);font-size:12px;cursor:pointer;font-family:inherit;padding:4px 0;outline:none;text-decoration:underline;text-underline-offset:3px;}
 .auth-link:hover{color:var(--ts);}
 .auth-guest{text-align:center;margin-top:10px;padding-top:12px;border-top:1px solid var(--b1);}
+.guest-only-lock{opacity:.42;filter:grayscale(.7);}
+.guest-only-lock::after{content:'Users only';font-size:10px;color:var(--tq);margin-left:auto;}
+.tos-consent-card{width:min(520px,100%);background:var(--s1,#151719);border:1px solid var(--b2);border-radius:14px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+.tos-consent-card h2{margin:0 0 8px;font-size:19px}.tos-consent-card p{color:var(--tq);font-size:12.5px;line-height:1.6}.tos-consent-card label{display:flex;gap:10px;align-items:flex-start;color:var(--ts);font-size:12px;line-height:1.5;margin:16px 0}.tos-consent-card input[type=checkbox]{accent-color:var(--acc);margin-top:2px}.tos-consent-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .auth-foot{text-align:center;font-size:11px;color:var(--tq);margin-top:14px;}
 .sb-profile{display:flex;align-items:center;gap:9px;padding:6px 8px;width:100%;background:none;border:none;border-radius:6px;cursor:pointer;font-family:inherit;text-align:left;color:inherit;outline:none;}
 .sb-profile:hover{background:var(--s2);}
@@ -382,7 +386,10 @@ select option{background:var(--s2);}
 .pf-picture-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
 .pf-name-line{display:flex;align-items:center;gap:7px;min-width:0;}
 .account-id-badge{display:inline-flex;align-items:center;padding:2px 6px;border:1px solid var(--b2);border-radius:5px;background:var(--s2);color:var(--tq);font-size:10px;font-weight:600;line-height:1.35;white-space:nowrap;letter-spacing:.1px;}
-.founder-badge{width:16px;height:16px;display:inline-block;object-fit:contain;vertical-align:-3px;margin-left:4px;filter:drop-shadow(0 0 3px rgba(251,191,36,.28));}
+.founder-badge-wrap{position:relative;display:inline-flex;align-items:center;margin-left:5px;vertical-align:-4px;z-index:20}
+.founder-badge{width:21px;height:21px;display:inline-block;object-fit:contain;filter:drop-shadow(0 0 4px rgba(251,191,36,.3));}
+.founder-badge-wrap::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);padding:5px 8px;border:1px solid #3a4048;border-radius:6px;background:#171a1f;color:#f5f7fa;font-size:11px;font-weight:600;line-height:1;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.founder-badge-wrap:hover::after,.founder-badge-wrap:focus-within::after{opacity:1;transform:translate(-50%,0)}
 .pf-status{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:500;}
 .pf-status.in{background:var(--greenbg);color:var(--greend);}
 .pf-status.guest{background:var(--s3);color:var(--tt);}
@@ -678,7 +685,7 @@ select option{background:var(--s2);}
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         My Rules
       </button>
-      <button class="nav-btn" id="nav-propfirm" data-page="propfirm" type="button">
+      <button class="nav-btn guest-only-lock" id="nav-propfirm" data-page="propfirm" type="button">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         Prop Firm
       </button>
@@ -693,7 +700,7 @@ select option{background:var(--s2);}
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         Weekly Review
       </button>
-      <button class="nav-btn" id="nav-import" data-page="import" type="button">
+      <button class="nav-btn guest-only-lock" id="nav-import" data-page="import" type="button">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         Import CSV
       </button>
@@ -704,7 +711,7 @@ select option{background:var(--s2);}
     </div>
     <div class="nav-section">
       <div class="nav-label">Account</div>
-      <button class="nav-btn workspace-nav-btn" id="nav-workspaces" data-page="workspaces" type="button">
+      <button class="nav-btn workspace-nav-btn guest-only-lock" id="nav-workspaces" data-page="workspaces" type="button">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
         Workspaces
         <span class="nav-badge" id="workspace-count">1</span>
@@ -808,7 +815,7 @@ select option{background:var(--s2);}
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       My Rules
     </button>
-    <button class="mob-drawer-item" data-mob-page="propfirm" type="button">
+    <button class="mob-drawer-item guest-only-lock" data-mob-page="propfirm" type="button">
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       Prop Firm
     </button>
@@ -820,7 +827,7 @@ select option{background:var(--s2);}
       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
       Weekly
     </button>
-    <button class="mob-drawer-item" data-mob-page="import" type="button">
+    <button class="mob-drawer-item guest-only-lock" data-mob-page="import" type="button">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
       Import CSV
     </button>
@@ -828,7 +835,7 @@ select option{background:var(--s2);}
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       Streaks
     </button>
-    <button class="mob-drawer-item" data-mob-page="workspaces" type="button">
+    <button class="mob-drawer-item guest-only-lock" data-mob-page="workspaces" type="button">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
       Workspaces
     </button>
@@ -1069,6 +1076,7 @@ select option{background:var(--s2);}
               <div class="fgrp"><label class="flbl" for="prop-target">Profit Target (%)</label><input type="number" id="prop-target" value="10" step="0.1"></div>
               <div class="fgrp"><label class="flbl" for="prop-consist">Consistency Rule (%)</label><input type="number" id="prop-consist" value="30"></div>
             </div>
+            <div class="fgrp" style="margin-bottom:13px;"><label class="flbl" for="prop-trailing">Trailing drawdown mode</label><select id="prop-trailing"><option value="none">No trailing rule</option><option value="eod">EOD Trail</option><option value="intraday">Intraday Trail</option></select></div>
             <div class="fgrp" style="margin-bottom:13px;"><label class="flbl" for="prop-start">Challenge start date (earlier trades don't count)</label><input type="date" id="prop-start"></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-primary" id="save-prop-btn" type="button">Save challenge</button>
@@ -1417,6 +1425,16 @@ select option{background:var(--s2);}
   </div>
 </div>
 
+<!-- TERMS CONSENT -->
+<div class="overlay hidden" id="modal-tos-consent">
+  <div class="tos-consent-card" role="dialog" aria-modal="true" aria-labelledby="tos-consent-title">
+    <h2 id="tos-consent-title">Please acknowledge the rules</h2>
+    <p>Before using BullsLedger, read the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a>. Shared journals, comments, and screenshots must remain lawful, respectful, and free of sexual content, doxxing, harassment, or private credentials.</p>
+    <label class="tos-consent-check"><input id="tos-consent-check" type="checkbox"><span>I acknowledge the rules and agree to respect the Terms of Service.</span></label>
+    <div class="tos-consent-actions"><button class="btn btn-ghost" id="tos-deny-btn" type="button">Deny</button><button class="btn btn-primary" id="tos-accept-btn" type="button" disabled>I acknowledge the rules</button></div>
+  </div>
+</div>
+
 <!-- COMMUNITY MODAL -->
 <div class="overlay hidden" id="modal-community">
   <div class="modal" style="max-width:480px;">
@@ -1548,8 +1566,12 @@ select option{background:var(--s2);}
         <div class="fgrp"><label class="flbl">Exit</label><input type="number" id="t-exit" step="0.01" placeholder="0.00"></div>
         <div class="fgrp"><label class="flbl">Size</label><input type="number" id="t-size" step="0.01" placeholder="1"></div>
       </div>
+      <div class="frow frow3" style="margin-bottom:11px;">
+        <div class="fgrp"><label class="flbl">P&amp;L ($) *</label><input type="number" id="t-pnl" step="0.01" placeholder="+500 or −200"></div>
+        <div class="fgrp"><label class="flbl">Fees ($)</label><input type="number" id="t-fees" min="0" step="0.01" placeholder="0.00"></div>
+        <div class="fgrp"><label class="flbl">Trade time</label><input type="time" id="t-time"></div>
+      </div>
       <div class="frow" style="margin-bottom:11px;">
-        <div class="fgrp"><label class="flbl">P&L ($) *</label><input type="number" id="t-pnl" step="0.01" placeholder="+500 or −200"></div>
         <div class="fgrp"><label class="flbl">R:R</label><input type="number" id="t-rr" step="0.01" placeholder="2.5"></div>
       </div>
       <div class="fgrp" style="margin-bottom:11px;">
@@ -1561,7 +1583,7 @@ select option{background:var(--s2);}
         <div style="display:flex;gap:5px;flex-wrap:wrap;" id="modal-emo"></div>
         <div id="modal-emo-panel" class="hidden"></div>
       </div>
-      <div class="fgrp" style="margin-bottom:11px;"><label class="flbl">Notes</label><textarea class="notes-editor" id="t-notes" placeholder="Entry rationale…" style="min-height:70px;"></textarea></div>
+        <div class="fgrp" style="margin-bottom:11px;"><label class="flbl">Notes</label><textarea class="notes-editor" id="t-notes" placeholder="What was your reason for taking this trade? Add context, setup logic, and what you saw." style="min-height:70px;"></textarea></div>
       <div class="fgrp">
         <label class="flbl">Chart Screenshot (optional)</label>
         <div id="screenshot-area" style="border:1px dashed var(--b2);border-radius:6px;padding:12px;text-align:center;cursor:pointer;transition:border-color .15s;min-height:60px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--tq);font-size:12px;">
@@ -1673,7 +1695,7 @@ var trades=ld(K.T,[]);
 var notes=ld(K.N,[]);
 var settings=ld(K.S,{name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']});
 var psychLog=ld(K.P,[]);
-var propCfg=ld(K.PR,{name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30});
+var propCfg=ld(K.PR,{name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30,trailing:'none'});
 var rules=ld('forge_rules',[]);var breaks=ld('forge_breaks',[]);
 
 // ── WORKSPACES ─────────────────────────────────────────────────────────────
@@ -1695,7 +1717,7 @@ function ensureWorkspaceState(){var stored=ld(WORKSPACE_INDEX_KEY,null);if(Array
 function activeWorkspace(){return workspaceRecords.filter(function(w){return w.id===activeWorkspaceId;})[0]||workspaceRecords[0];}
 function workspaceChallengeLabel(d){var p=d&&d.propCfg||{};if(!p.enabled)return'No challenge';var s=stats((d&&d.trades)||[]),target=(parseFloat(p.account)||100000)*(parseFloat(p.target)||10)/100;if(target<=0)return'Challenge active';return Math.max(0,Math.min(100,Math.round((s.totalPnl/target)*100)))+'% target';}
 function workspaceCardHtml(w){var d=w.data||emptyWorkspaceData(),s=stats(d.trades||[]),pnl=fmt(s.totalPnl,0),win=s.total?Math.round(s.winRate)+'%':'—';return'<div class="workspace-card '+(w.id===activeWorkspaceId?'active':'')+'"><button class="workspace-card-main" type="button" data-workspace-id="'+esc(w.id)+'"><div class="workspace-card-top"><div style="min-width:0;flex:1;"><div class="workspace-card-name">'+esc(w.name||'Workspace')+'</div><div class="workspace-card-bio">'+esc(w.bio||'No comment yet')+'</div></div>'+(w.id===activeWorkspaceId?'<span class="workspace-active">Active</span>':'')+'</div><div class="workspace-stats"><div><div class="workspace-stat-label">P&L</div><div class="workspace-stat-value '+cc(s.totalPnl)+'">'+pnl+'</div></div><div><div class="workspace-stat-label">Win rate</div><div class="workspace-stat-value">'+win+'</div></div><div><div class="workspace-stat-label">Challenge</div><div class="workspace-stat-value">'+esc(workspaceChallengeLabel(d))+'</div></div></div><div class="workspace-card-note">'+s.total+' trade'+(s.total===1?'':'s')+'</div></button><div class="workspace-card-actions"><button class="workspace-action" type="button" data-workspace-edit="'+esc(w.id)+'">Edit</button><button class="workspace-action delete" type="button" data-workspace-delete="'+esc(w.id)+'">Delete</button></div></div>';}
-function renderWorkspaces(){var grid=$('workspace-grid');if(!grid)return;var create=$('workspace-create-btn');if(create)create.textContent=authUser?'＋ Create workspace':'Sign in to create';if(!authUser){grid.innerHTML='<div class="workspace-empty"><div style="font-size:14px;color:var(--ts);margin-bottom:6px;">Workspaces are available after you sign in.</div><div>Keep your current guest journal here, then create separate workspaces when your account is connected.</div></div>';return;}grid.innerHTML=workspaceRecords.map(workspaceCardHtml).join('');grid.querySelectorAll('[data-workspace-id]').forEach(function(card){card.addEventListener('click',function(){switchWorkspace(card.dataset.workspaceId);});});grid.querySelectorAll('[data-workspace-edit]').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();openWorkspaceEditor(btn.dataset.workspaceEdit);});});grid.querySelectorAll('[data-workspace-delete]').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();deleteWorkspace(btn.dataset.workspaceDelete);});});}
+function renderWorkspaces(){var grid=$('workspace-grid');if(!grid)return;var create=$('workspace-create-btn');if(create){create.textContent=authUser?'＋ Create workspace':'Users only · Create workspace';create.disabled=!authUser;create.classList.toggle('guest-only-lock',!authUser);}if(!authUser){grid.innerHTML='<div class="workspace-card" style="cursor:default;opacity:.72;"><div class="workspace-card-title">Workspace #1</div><div class="workspace-card-meta">Your guest journal</div><div class="workspace-card-bio">Guests can use the default workspace. Sign in to create, edit, or switch between additional workspaces.</div><span class="badge bn">Guest workspace</span></div>';return;}grid.innerHTML=workspaceRecords.map(workspaceCardHtml).join('');grid.querySelectorAll('[data-workspace-id]').forEach(function(card){card.addEventListener('click',function(){switchWorkspace(card.dataset.workspaceId);});});grid.querySelectorAll('[data-workspace-edit]').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();openWorkspaceEditor(btn.dataset.workspaceEdit);});});grid.querySelectorAll('[data-workspace-delete]').forEach(function(btn){btn.addEventListener('click',function(e){e.stopPropagation();deleteWorkspace(btn.dataset.workspaceDelete);});});}
 function openWorkspaceCreator(){if(!authUser){openAuth('signin',true);return;}workspaceEditingId='';$('workspace-modal-title').textContent='Create workspace';$('save-workspace-btn').textContent='Create workspace';var n=workspaceRecords.length+1;$('workspace-name-input').value='Workspace #'+n;$('workspace-bio-input').value='';$('workspace-auth-msg').classList.add('hidden');$('modal-workspace').classList.remove('hidden');setTimeout(function(){$('workspace-name-input').focus();},30);}
 function openWorkspaceEditor(id){if(!authUser){openAuth('signin',true);return;}var w=workspaceRecords.filter(function(x){return x.id===id;})[0];if(!w)return;workspaceEditingId=id;$('workspace-modal-title').textContent='Edit workspace';$('save-workspace-btn').textContent='Save changes';$('workspace-name-input').value=w.name||'';$('workspace-bio-input').value=w.bio||'';$('workspace-auth-msg').classList.add('hidden');$('modal-workspace').classList.remove('hidden');setTimeout(function(){$('workspace-name-input').focus();},30);}
 function closeWorkspaceCreator(){workspaceEditingId='';$('workspace-modal-title').textContent='Create workspace';$('save-workspace-btn').textContent='Create workspace';$('modal-workspace').classList.add('hidden');}
@@ -1974,10 +1996,10 @@ function closeConfirm(){$('modal-confirm').classList.add('hidden');confirmCb=nul
 
 // ── STATS ─────────────────────────────────────────────────
 function stats(ts){
-  if(!ts||!ts.length)return{total:0,totalPnl:0,winRate:0,wins:0,losses:0,be:0,avgWin:0,avgLoss:0,pf:0,best:0,worst:0,avgRR:0,maxDD:0,streak:{cur:0,type:'',max:0}};
+  if(!ts||!ts.length)return{total:0,totalPnl:0,totalFees:0,winRate:0,wins:0,losses:0,be:0,avgWin:0,avgLoss:0,pf:0,best:0,worst:0,avgRR:0,maxDD:0,streak:{cur:0,type:'',max:0}};
   var wins=ts.filter(function(t){return t.result==='Win';}),losses=ts.filter(function(t){return t.result==='Loss';});
   var be=ts.filter(function(t){return t.result==='BE';});
-  var totalPnl=ts.reduce(function(s,t){return s+t.pnl;},0);
+  var totalPnl=ts.reduce(function(s,t){return s+t.pnl;},0),totalFees=ts.reduce(function(s,t){return s+Math.max(0,parseFloat(t.fees)||0);},0);
   var winRate=wins.length/ts.length*100;
   var avgWin=wins.length?wins.reduce(function(s,t){return s+t.pnl;},0)/wins.length:0;
   var avgLoss=losses.length?losses.reduce(function(s,t){return s+t.pnl;},0)/losses.length:0;
@@ -1992,7 +2014,7 @@ function stats(ts){
   var byDate=ts.slice().sort(function(a,b){return a.date<b.date?1:-1;});
   var cur=0,maxS=0,lastR='';
   for(var i=0;i<byDate.length;i++){var t=byDate[i];if(!lastR){lastR=t.result;cur=1;}else if(t.result===lastR)cur++;else break;if(cur>maxS)maxS=cur;}
-  return{total:ts.length,totalPnl:totalPnl,winRate:winRate,wins:wins.length,losses:losses.length,be:be.length,avgWin:avgWin,avgLoss:avgLoss,pf:pf,best:best,worst:worst,avgRR:avgRR,maxDD:maxDD,streak:{cur:cur,type:lastR,max:maxS}};
+  return{total:ts.length,totalPnl:totalPnl,totalFees:totalFees,winRate:winRate,wins:wins.length,losses:losses.length,be:be.length,avgWin:avgWin,avgLoss:avgLoss,pf:pf,best:best,worst:worst,avgRR:avgRR,maxDD:maxDD,streak:{cur:cur,type:lastR,max:maxS}};
 }
 
 function equityCurve(ts,mode){
@@ -2045,6 +2067,7 @@ var PAGE_TITLES={
 };
 
 function showPage(name){
+  if(!authUser&&(name==='propfirm'||name==='import')){toast('This feature is for signed-in users.');openAuth('signin',true);return;}
   // fade out current, fade in new
   var current=document.querySelector('[id^="page-"]:not(.hidden)');
   if(current){current.classList.add('page-exit');}
@@ -2119,7 +2142,7 @@ function renderDash(){
   if(!$('dash-metrics')){console.error('[BullsLedger] dashboard markup missing');return;}
   var s=stats(trades);
   $('dash-metrics').innerHTML=
-    '<div class="metric"><div class="metric-label">Total P&L</div><div class="metric-val '+cc(s.totalPnl)+' mono">'+fmt(s.totalPnl)+'</div><div class="metric-sub">'+s.total+' trades</div></div>'+
+    '<div class="metric"><div class="metric-label">Total P&L</div><div class="metric-val '+cc(s.totalPnl)+' mono">'+fmt(s.totalPnl)+'</div><div class="metric-sub">'+s.total+' trades · fees '+fmt(s.totalFees,2)+'</div></div>'+
     '<div class="metric"><div class="metric-label">Win Rate</div><div class="metric-val mono">'+s.winRate.toFixed(1)+'<span style="font-size:13px;color:var(--tt);">%</span></div><div class="metric-sub">'+s.wins+'W · '+s.losses+'L · '+s.be+'BE</div></div>'+
     '<div class="metric"><div class="metric-label">Profit Factor</div><div class="metric-val mono '+(s.pf>=1.5?'pnl-pos':s.pf>0&&s.pf<1?'pnl-neg':'')+'">'+(!isFinite(s.pf)?'∞':s.pf.toFixed(2))+'</div><div class="metric-sub">≥ 1.5 is healthy</div></div>'+
     '<div class="metric"><div class="metric-label">Avg Win / Loss</div><div class="metric-val mono" style="font-size:16px;">'+fmt(s.avgWin,0)+' / '+fmt(s.avgLoss,0)+'</div><div class="metric-sub">Avg R:R '+s.avgRR.toFixed(2)+'</div></div>'+
@@ -2442,7 +2465,7 @@ function addTag(){var v=$('new-tag-input').value.trim();if(!v)return;if(!setting
 function removeTag(t){settings.tags=settings.tags.filter(function(x){return x!==t;});sd(K.S,settings);renderTagList();}
 function exportData(){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(journalSnapshot(),null,2));a.download='bullsledger_backup.json';a.click();}
 function importData(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){try{var d=JSON.parse(ev.target.result);if(Array.isArray(d.workspaces)){writeJournalLocal(d);saveWorkspaceIndex();}else{if(d.trades){trades=d.trades;sd(K.T,trades);}if(d.notes){notes=d.notes;sd(K.N,notes);}if(d.settings){settings=d.settings;sd(K.S,settings);}if(d.psychLog){psychLog=d.psychLog;sd(K.P,psychLog);}if(d.propCfg){propCfg=d.propCfg;sd(K.PR,propCfg);}}showPage(currentPage);toast('Imported');}catch(err){toast('Invalid file');}};r.readAsText(f);}
-function resetAll(){for(var ri=localStorage.length-1;ri>=0;ri--){var rk=localStorage.key(ri);if(/^forge_/.test(rk)&&rk!=='forge_guest'&&rk!=='forge_schema')localStorage.removeItem(rk);}rules=[];breaks=[];weeklyReviews={};playbook=[];activeSetup=null;trades=[];notes=[];psychLog=[];propCfg={name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30};settings={name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']};workspaceRecords=[];activeWorkspaceId='ws1';ensureWorkspaceState();showPage('dashboard');toast('Reset complete');if(typeof queueCloudSave==='function')queueCloudSave();}
+function resetAll(){for(var ri=localStorage.length-1;ri>=0;ri--){var rk=localStorage.key(ri);if(/^forge_/.test(rk)&&rk!=='forge_guest'&&rk!=='forge_schema')localStorage.removeItem(rk);}rules=[];breaks=[];weeklyReviews={};playbook=[];activeSetup=null;trades=[];notes=[];psychLog=[];propCfg={name:'FTMO',account:100000,maxdd:10,daily:5,target:10,consist:30,trailing:'none'};settings={name:'Trader',currency:'USD',tags:['Planned','Clean','FOMO','Revenge','Size Up','Scaled Out','Partial','Mistake']};workspaceRecords=[];activeWorkspaceId='ws1';ensureWorkspaceState();showPage('dashboard');toast('Reset complete');if(typeof queueCloudSave==='function')queueCloudSave();}
 
 // ── TRADE MODAL ───────────────────────────────────────────
 function buildModalTags(){
@@ -2460,7 +2483,7 @@ function openAddTrade(){
   editingId=null;selTags=[];selTradeEmo='';
   $('modal-trade-title').textContent='Log Trade';
   $('save-trade-btn').textContent='Save Trade';
-  ['t-sym','t-entry','t-exit','t-size','t-pnl','t-rr','t-notes'].forEach(function(id){var el=$(id);if(el)el.value='';});
+  ['t-sym','t-entry','t-exit','t-size','t-pnl','t-fees','t-time','t-rr','t-notes'].forEach(function(id){var el=$(id);if(el)el.value='';});
   $('t-date').value=localDateStr();
   buildModalTags();buildModalEmoPicker();
   $('modal-emo-panel').classList.add('hidden');$('modal-emo-panel').innerHTML='';
@@ -2476,7 +2499,7 @@ function openEditTrade(id){
   $('t-side').value=t.side||'Long';$('t-sess').value=t.session||'New York';
   $('t-setup').value=t.setup||'';$('t-entry').value=t.entry||'';
   $('t-exit').value=t.exit||'';$('t-size').value=t.size||'';
-  $('t-pnl').value=t.pnl||'';$('t-rr').value=t.rr||'';
+  $('t-pnl').value=t.pnl||'';$('t-fees').value=t.fees||'';$('t-time').value=t.time||t.openTime||'';$('t-rr').value=t.rr||'';
   $('t-notes').value=t.notes||'';
   buildModalTags();buildModalEmoPicker();
   $('modal-emo-panel').classList.add('hidden');$('modal-emo-panel').innerHTML='';
@@ -2494,7 +2517,7 @@ function saveTrade(){
   var pnlRaw=$('t-pnl').value;
   if(!sym||!date||pnlRaw===''){toast('Symbol, date and P&L required');return;}
   var pnl=parseFloat(pnlRaw);
-  var trade={id:editingId||'t'+Date.now(),symbol:sym,date:date,side:$('t-side').value,session:$('t-sess').value,setup:$('t-setup').value,entry:parseFloat($('t-entry').value)||0,exit:parseFloat($('t-exit').value)||0,size:parseFloat($('t-size').value)||1,pnl:pnl,rr:parseFloat($('t-rr').value)||0,result:pnl>0?'Win':pnl<0?'Loss':'BE',tags:selTags,emotion:selTradeEmo,notes:$('t-notes').value,screenshot:currentScreenshot||''};
+  var trade={id:editingId||'t'+Date.now(),symbol:sym,date:date,time:$('t-time').value||'',side:$('t-side').value,session:$('t-sess').value,setup:$('t-setup').value,entry:parseFloat($('t-entry').value)||0,exit:parseFloat($('t-exit').value)||0,size:parseFloat($('t-size').value)||1,pnl:pnl,fees:Math.max(0,parseFloat($('t-fees').value)||0),rr:parseFloat($('t-rr').value)||0,result:pnl>0?'Win':pnl<0?'Loss':'BE',tags:selTags,emotion:selTradeEmo,notes:$('t-notes').value,screenshot:currentScreenshot||''};
   if(editingId){
     var idx=trades.findIndex(function(t){return t.id===editingId;});
     // keep the import timestamps unless the date itself was changed
@@ -3365,10 +3388,33 @@ function isSafeBrowserAuthKey(key){
 var AUTH_CONFIGURED = !!(SUPABASE_URL && SUPABASE_KEY && isSafeBrowserAuthKey(SUPABASE_KEY));
 var SUPABASE_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';
 var GUEST_KEY = 'forge_guest';
+var TOS_KEY = 'bullsledger_tos_accepted_v1';
 var sbClient = null, authUser = null, authMode = 'signin', authIsGate = false, authBusy = false;
 var accountProfile = null, accountProfileBusy = false;
 var authCaptcha = {a:0,b:0,solved:false};
 var profileEmailVisible = false;
+
+function tosAccepted(){
+  try{
+    if(authUser && localStorage.getItem(TOS_KEY+'_'+authUser.id)==='1')return true;
+    if(!authUser && localStorage.getItem(TOS_KEY+'_guest')==='1')return true;
+  }catch(e){}
+  return !!(authUser&&authUser.user_metadata&&authUser.user_metadata.tos_accepted_at);
+}
+function openTosConsent(){
+  var modal=$('modal-tos-consent');if(!modal)return;
+  var check=$('tos-consent-check'),accept=$('tos-accept-btn');
+  check.checked=false;accept.disabled=true;modal.classList.remove('hidden');
+  check.onchange=function(){accept.disabled=!check.checked;};
+  accept.onclick=function(){
+    if(!check.checked)return;
+    try{localStorage.setItem(TOS_KEY+(authUser?'_'+authUser.id:'_guest'),'1');}catch(e){}
+    if(authUser&&sbClient)sbClient.auth.updateUser({data:{tos_accepted_at:new Date().toISOString()}});
+    modal.classList.add('hidden');toast('Terms acknowledged');
+  };
+  $('tos-deny-btn').onclick=function(){window.location.href='https://youtu.be/98PPVJ05Mi4';};
+}
+function requireTosConsent(){if(!tosAccepted())openTosConsent();}
 
 function loadSupabaseLib(cb){
   if(window.supabase&&window.supabase.createClient){cb(true);return;}
@@ -3438,7 +3484,7 @@ function accountIdText(){
 function accountIdBadgeMarkup(){
   var aid=accountProfile&&accountProfile.account_id?String(accountProfile.account_id):'';
   if(!aid)return '';
-  var founder=aid==='1'?'<img class="founder-badge" src="/founder-badge.png" alt="Founder" title="Founder" aria-label="Founder">':'';
+  var founder=aid==='1'?'<span class="founder-badge-wrap" data-tooltip="Founder" tabindex="0"><img class="founder-badge" src="/founder-badge.png" alt="Founder" aria-label="Founder"></span>':'';
   return esc('[ID: '+aid+']')+founder;
 }
 function loadAccountProfile(){
@@ -3549,7 +3595,7 @@ function openAuth(mode,asGate){
 function closeAuth(){
   $('auth-screen').classList.add('hidden');
   // dismissing the first-visit screen = "continue as a guest" (remembered, so it isn't shown on every visit)
-  if(authIsGate){try{localStorage.setItem(GUEST_KEY,'1');}catch(e){}}
+  if(authIsGate){try{localStorage.setItem(GUEST_KEY,'1');}catch(e){}setTimeout(requireTosConsent,80);}
   authIsGate=false;
   $('auth-password').value='';$('auth-confirm').value='';
 }
@@ -3668,14 +3714,14 @@ function initAccounts(){
       if(event==='PASSWORD_RECOVERY'){openAuth('recovery');}
       else if(authUser&&!$('auth-screen').classList.contains('hidden')&&authMode!=='recovery'){authIsGate=false;closeAuth();}
       refreshAccountUI();
-      if(authUser){syncJournalAfterAuth();loadAccountProfile();}
+      if(authUser){syncJournalAfterAuth();loadAccountProfile();setTimeout(requireTosConsent,120);}
     });
     sbClient.auth.getSession().then(function(r){
       authUser=(r&&r.data&&r.data.session)?r.data.session.user:null;
       accountProfile=null;
       profileEmailVisible=false;
       refreshAccountUI();
-      if(authUser){syncJournalAfterAuth();loadAccountProfile();}
+      if(authUser){syncJournalAfterAuth();loadAccountProfile();setTimeout(requireTosConsent,120);}
       var recovering=/type=recovery/.test(window.location.hash||'');
       var guest=false;try{guest=localStorage.getItem(GUEST_KEY)==='1';}catch(e){}
       if(!authUser&&!guest&&!recovering)openAuth('signin',true);   // first visit: show sign in / sign up
@@ -3831,7 +3877,7 @@ function renderProp() {
   $('pp-intro').classList.toggle('hidden', on); $('pp-main').classList.toggle('hidden', !on);
   if (!on) return;
   $('prop-name').value = propCfg.name || 'FTMO'; $('prop-acct').value = propCfg.account || 100000; $('prop-maxdd').value = propCfg.maxdd || 10;
-  $('prop-daily').value = propCfg.daily || 5; $('prop-target').value = propCfg.target || 10; $('prop-consist').value = propCfg.consist || 30; $('prop-start').value = propCfg.startDate || localDateStr();
+  $('prop-daily').value = propCfg.daily || 5; $('prop-target').value = propCfg.target || 10; $('prop-consist').value = propCfg.consist || 30; $('prop-trailing').value = propCfg.trailing || 'none'; $('prop-start').value = propCfg.startDate || localDateStr();
   $('prop-label').textContent = (propCfg.name || 'Challenge') + ' $' + (parseFloat(propCfg.account) || 100000).toLocaleString() + ' · started ' + fmtD(propCfg.startDate || localDateStr());
   var acc = parseFloat(propCfg.account) || 100000;
   var maxDD = acc * parseFloat(propCfg.maxdd || 10) / 100, dailyLim = acc * parseFloat(propCfg.daily || 5) / 100, profTgt = acc * parseFloat(propCfg.target || 10) / 100, consist = parseFloat(propCfg.consist || 30);
@@ -3840,16 +3886,16 @@ function renderProp() {
   var posD = vals.filter(function (v) { return v > 0; }), topD = posD.length ? Math.max.apply(null, posD) : 0, totPos = posD.reduce(function (a, b) { return a + b; }, 0), cPct = totPos > 0 ? topD / totPos * 100 : 0;
   var ddR = maxDD > 0 ? s.maxDD / maxDD : 0, dayR = dailyLim > 0 ? -worst / dailyLim : 0;
   // BURNED = any limit actually passed (on any day). AT RISK = 80%+ of a limit used. Both recompute from the trades, so fixing a mistaken trade un-burns it.
-  var burned = ddR >= 1 || dayR >= 1, hit = !burned && s.totalPnl >= profTgt, risk = !burned && !hit && (ddR >= .8 || dayR >= .8), cOk = cPct <= consist;
+  var cOk = cPct <= consist, burned = ddR >= 1 || dayR >= 1 || !cOk, hit = !burned && s.totalPnl >= profTgt, risk = !burned && !hit && (ddR >= .8 || dayR >= .8);
   $('prop-badge').innerHTML = '<span class="badge ' + (burned ? 'bl' : hit ? 'bp' : risk ? 'bw' : 'bn') + '">' + (burned ? 'BURNED' : hit ? 'TARGET HIT' : risk ? 'AT RISK' : 'ON TRACK') + '</span>';
   var card = $('pp-card'); card.classList.remove('burned'); if (burned) { void card.offsetWidth; card.classList.add('burned'); }
   $('pp-burn').classList.toggle('hidden', !burned);
-  if (burned) $('pp-why').textContent = ddR >= 1 && dayR >= 1 ? 'You passed both your max drawdown and your daily loss limit.' : ddR >= 1 ? 'You passed your max drawdown limit (' + propCfg.maxdd + '%).' : 'You passed your daily loss limit (' + propCfg.daily + '%).';
+  if (burned) $('pp-why').textContent = !cOk ? 'You passed the consistency limit (' + consist + '%). The challenge is burned.' : ddR >= 1 && dayR >= 1 ? 'You passed both your max drawdown and your daily loss limit.' : ddR >= 1 ? 'You passed your max drawdown limit (' + propCfg.maxdd + '%).' : 'You passed your daily loss limit (' + propCfg.daily + '%).';
   function row(label, used, total, color, val) { return '<div class="prop-row"><div class="sdot" style="background:' + color + '"></div><div style="flex:1;"><div style="display:flex;justify-content:space-between;margin-bottom:3px;gap:8px;"><span>' + label + '</span><span class="mono" style="color:' + color + '">' + val + '</span></div><div class="prog-bar"><div class="prog-fill" style="width:' + Math.min(100, total > 0 ? used / total * 100 : 0) + '%;background:' + color + '"></div></div></div></div>'; }
   var G = 'var(--greend)', R = 'var(--redd)', Y = '#fbbf24';
   $('prop-rules').innerHTML = row('Max Drawdown (' + propCfg.maxdd + '%)', s.maxDD, maxDD, ddR >= 1 ? R : ddR >= .8 ? Y : G, fmt(-s.maxDD) + ' / ' + fmt(-maxDD)) +
     row('Daily Loss Limit (' + propCfg.daily + '%) · worst day', -worst, dailyLim, dayR >= 1 ? R : dayR >= .8 ? Y : G, fmt(worst) + ' / ' + fmt(-dailyLim)) +
-    row('Consistency (max ' + consist + '% from one day)', cPct, consist, cOk ? G : Y, cPct.toFixed(1) + '%') +
+    row('Consistency (max ' + consist + '% from one day)', cPct, consist, cOk ? G : R, cPct.toFixed(1) + '%') +
     row('Profit Target (' + propCfg.target + '%)', Math.max(0, s.totalPnl), profTgt, hit ? G : 'var(--acc)', fmt(s.totalPnl) + ' / ' + fmt(profTgt));
   var sd2 = days.sort().slice(-20).map(function (k) { return { date: k, pnl: dm[k] }; });
   mkChart('chart-prop', 'bar', { labels: sd2.map(function (d) { return fmtDs(d.date); }), datasets: [
@@ -3858,7 +3904,7 @@ function renderProp() {
 }
 function savePropCfg() {
   propCfg.name = $('prop-name').value; propCfg.account = parseFloat($('prop-acct').value) || 100000; propCfg.maxdd = parseFloat($('prop-maxdd').value) || 10;
-  propCfg.daily = parseFloat($('prop-daily').value) || 5; propCfg.target = parseFloat($('prop-target').value) || 10; propCfg.consist = parseFloat($('prop-consist').value) || 30;
+  propCfg.daily = parseFloat($('prop-daily').value) || 5; propCfg.target = parseFloat($('prop-target').value) || 10; propCfg.consist = parseFloat($('prop-consist').value) || 30; propCfg.trailing = $('prop-trailing').value || 'none';
   propCfg.startDate = $('prop-start').value || propCfg.startDate || localDateStr();
   sd(K.PR, propCfg); renderProp(); toast('Challenge saved');
 }
@@ -4166,7 +4212,7 @@ document.addEventListener('DOMContentLoaded',function(){
   $('auth-tab-signup').addEventListener('click',function(){setAuthMode('signup');});
   $('auth-forgot-link').addEventListener('click',function(){setAuthMode('forgot');});
   $('auth-back-link').addEventListener('click',function(){setAuthMode('signin');});
-  $('auth-guest-btn').addEventListener('click',closeAuth);
+  $('auth-guest-btn').addEventListener('click',function(){closeAuth();setTimeout(requireTosConsent,80);});
   $('auth-close-btn').addEventListener('click',closeAuth);
   $('auth-eye').addEventListener('click',function(){
     var i=$('auth-password'),show=i.type==='password';

@@ -40,6 +40,8 @@ create table if not exists public.journal_share_comments (
   updated_at timestamptz not null default now()
 );
 
+alter table public.journal_share_comments add column if not exists original_body text;
+
 create index if not exists journal_share_comments_share_idx on public.journal_share_comments(share_id, created_at);
 alter table public.journal_share_comments enable row level security;
 alter table public.journal_share_comments force row level security;
@@ -113,6 +115,8 @@ begin
       'user_id', c.user_id,
       'parent_id', c.parent_id,
       'body', c.body,
+      'original_body', c.original_body,
+      'edited', (c.updated_at > c.created_at),
       'display_name', coalesce(nullif(u.raw_user_meta_data->>'display_name',''), 'Trader'),
       'account_id', (select p.account_id from public.account_profiles p where p.user_id = c.user_id),
       'avatar_url', coalesce(nullif(u.raw_user_meta_data->>'avatar_url',''), nullif(u.raw_user_meta_data->>'picture','')),
@@ -122,6 +126,27 @@ begin
       'can_delete', (c.user_id = auth.uid() or exists(select 1 from public.journal_shares owner_check where owner_check.id = v_share_id and owner_check.owner_id = auth.uid()))
     ) order by c.created_at asc) from public.journal_share_comments c join auth.users u on u.id = c.user_id where c.share_id = v_share_id), '[]'::jsonb)
   );
+end;
+$$;
+
+create or replace function public.edit_public_share_comment(p_token text, p_comment_id uuid, p_body text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare v_share_id uuid; v_comment public.journal_share_comments;
+begin
+  if auth.uid() is null then raise exception 'Sign in required'; end if;
+  if char_length(trim(p_body)) < 1 then raise exception 'Comment cannot be empty'; end if;
+  select id into v_share_id from public.journal_shares where token=trim(p_token) and revoked_at is null;
+  if v_share_id is null then raise exception 'Share not found'; end if;
+  update public.journal_share_comments
+    set original_body=coalesce(original_body,body), body=left(trim(p_body),2000), updated_at=now()
+    where id=p_comment_id and share_id=v_share_id and user_id=auth.uid()
+    returning * into v_comment;
+  if v_comment.id is null then raise exception 'Only the comment author can edit this comment'; end if;
+  return jsonb_build_object('id',v_comment.id,'edited',true);
 end;
 $$;
 
@@ -205,5 +230,6 @@ grant execute on function public.get_public_journal_share(text) to anon, authent
 grant execute on function public.get_public_share_social(text) to anon, authenticated;
 grant execute on function public.create_public_share_comment(text,text,uuid) to authenticated;
 grant execute on function public.delete_public_share_comment(text,uuid) to authenticated;
+grant execute on function public.edit_public_share_comment(text,uuid,text) to authenticated;
 grant execute on function public.rate_public_share(text,integer) to authenticated;
 grant execute on function public.toggle_public_share_comment_like(text,uuid) to authenticated;
