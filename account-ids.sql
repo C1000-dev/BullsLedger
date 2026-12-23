@@ -1,3 +1,5 @@
+create extension if not exists pgcrypto with schema extensions;
+
 -- Stable public account IDs for BullsLedger.
 -- The first account by creation time receives [ID: 1]. Every other account receives
 -- a unique, non-editable eight-character public ID generated in the database.
@@ -34,7 +36,7 @@ begin
     v_id := '1';
   else
     loop
-      v_id := upper(substr(encode(gen_random_bytes(6), 'base64'), 1, 8));
+      v_id := upper(substr(encode(extensions.gen_random_bytes(6), 'base64'), 1, 8));
       v_id := regexp_replace(v_id, '[^A-Z0-9]', 'A', 'g');
       exit when v_id <> '1' and not exists (select 1 from public.account_profiles where account_id = v_id);
     end loop;
