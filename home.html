@@ -1349,6 +1349,7 @@ select option{background:var(--s2);}
           <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-ghost" id="pf-pw-btn" type="button">Update password</button>
             <button class="btn btn-danger" id="pf-signout-btn" type="button">Sign out</button>
+            <button class="btn btn-danger" id="pf-delete-btn" type="button">Delete account and data</button>
           </div>
           <div style="font-size:11.5px;color:var(--tq);margin-top:12px;line-height:1.6;">Signing out doesn't delete the journal stored in this browser.</div>
         </div>
@@ -3746,6 +3747,18 @@ function changePassword(){
     $('pf-pw').value='';$('pf-pw2').value='';msg('Password updated.','ok');
   }).catch(function(e){msg(friendlyAuthError(e));});
 }
+function deleteAccount(){
+  if(!sbClient||!authUser){toast('Sign in first');return;}
+  confirm('Permanently delete your account, cloud journal, shared journals and comments, and erase the journal on this device? This cannot be undone. Export a backup first if you want one.','Delete my account',function(){
+    var btn=$('pf-delete-btn');btn.disabled=true;
+    function failed(e){btn.disabled=false;console.warn(e);toast('Could not delete the account. Nothing was erased. Please try again or contact us.');}
+    sbClient.rpc('delete_my_account').then(function(r){
+      if(r.error){failed(r.error);return;}
+      var leave=function(){Storage.prototype.setItem=function(){};localStorage.clear();window.location.replace('/');};   // block late autosaves, then erase
+      sbClient.auth.signOut({scope:'local'}).then(leave,leave);
+    },failed);
+  });
+}
 function signOutUser(){
   if(!sbClient)return;
   var finish=function(){
@@ -4290,6 +4303,7 @@ document.addEventListener('DOMContentLoaded',function(){
   $('pf-email-view').addEventListener('click',toggleProfileEmail);
   $('pf-pw-btn').addEventListener('click',changePassword);
   $('pf-signout-btn').addEventListener('click',signOutUser);
+  $('pf-delete-btn').addEventListener('click',deleteAccount);
   $('pf-open-signin').addEventListener('click',function(){openAuth('signin');});
   $('pf-open-signup').addEventListener('click',function(){openAuth('signup');});
 
